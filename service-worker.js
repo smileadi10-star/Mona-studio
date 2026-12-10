@@ -7,6 +7,7 @@ const FILES_TO_CACHE = [
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest"
+  "./icon.svg
 ];
 
 // Instalasi dan penyimpanan file utama
