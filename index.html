@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Mona Studio - ruang kreatif untuk cerita, gambar, video, dan audio.">
+  <title>Mona Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Mona Studio beranda">
+        <span class="brand-mark">M</span><span><b>MONA</b><small>CREATIVE STUDIO</small></span>
+      </a>
+      <div class="mode-card">
+        <div class="mode-top"><span class="status-dot"></span><span id="mode-label">MONA ONLINE</span></div>
+        <p id="mode-description">Ruang kerja terhubung internet.</p>
+        <button class="mode-switch" id="mode-toggle" type="button">Ganti ke Offline</button>
+      </div>
+      <nav class="main-nav" aria-label="Menu utama">
+        <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-page="image"><span>▧</span> Image Studio</button>
+        <button class="nav-item" data-page="video"><span>▶</span> Video Studio</button>
+        <button class="nav-item" data-page="audio"><span>♫</span> Audio Studio</button>
+        <button class="nav-item" data-page="story"><span>▤</span> Story Studio</button>
+        <button class="nav-item" data-page="library"><span>▣</span> Media Library</button>
+        <button class="nav-item" data-page="tools"><span>⚙</span> SDK & Tools</button>
+        <button class="nav-item" data-page="settings"><span>☷</span> Pengaturan</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="tiny-dot"></span> Versi Web 0.1.0 · Gratis</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Buka menu">☰</button>
+        <div><div class="eyebrow">RUANG KREATIF AI</div><h1 id="page-title">Dashboard</h1></div>
+        <div class="top-actions"><span class="connection" id="connection-state">● Online</span><button class="avatar" title="Mona">M</button></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-panel">
+          <div class="welcome-copy">
+            <span class="eyebrow pale">SELAMAT DATANG DI MONA STUDIO</span>
+            <h2>Halo, Kreator!<br><em>Mari wujudkan idemu.</em></h2>
+            <p>Satu tempat untuk merancang cerita, menyiapkan aset visual, dan mengelola proyek kreatif.</p>
+            <button class="primary-button" data-go="story">Mulai proyek baru <span>→</span></button>
+          </div>
+          <div class="mona-orb" aria-label="Ilustrasi simbol Mona"><div class="orb-glow"></div><div class="orb-face">M</div><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">WORKSPACE</span><h2>Studio kreatif</h2></div><span class="muted">Pilih ruang kerja</span></div>
+        <div class="studio-grid">
+          <button class="studio-card" data-go="image"><span class="card-icon violet">▧</span><b>Image Studio</b><small>Rancang prompt dan simpan ide gambar.</small><span class="card-arrow">↗</span></button>
+          <button class="studio-card" data-go="video"><span class="card-icon blue">▶</span><b>Video Studio</b><small>Susun adegan dan rencana video.</small><span class="card-arrow">↗</span></button>
+          <button class="studio-card" data-go="audio"><span class="card-icon pink">♫</span><b>Audio Studio</b><small>Catat dialog, narasi, dan kebutuhan suara.</small><span class="card-arrow">↗</span></button>
+          <button class="studio-card" data-go="story"><span class="card-icon gold">▤</span><b>Story Studio</b><small>Tulis sinopsis, adegan, dan dialog.</small><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">AKTIVITAS</span><h2>Proyek terakhir</h2></div><button class="text-button" data-go="library">Lihat semua →</button></div>
+        <div class="project-list" id="recent-projects"><div class="empty-state">Belum ada proyek. Simpan ide pertamamu dari salah satu studio.</div></div>
+        <div class="notice"><b>Catatan tahap awal</b><span>Kerangka ini sudah dapat menyimpan proyek di perangkat. Generator AI gambar, video, dan audio memerlukan koneksi layanan AI yang akan ditambahkan pada tahap berikutnya.</span></div>
+      </section>
+
+      <section class="page" id="page-image">
+        <div class="page-intro"><span class="eyebrow">VISUAL CREATION</span><h2>Image Studio</h2><p>Rancang deskripsi gambar dan simpan prompt sebagai proyek. Mesin pembuat gambar AI belum dihubungkan.</p></div>
+        <div class="workspace-card">
+          <label for="image-prompt">Deskripsi gambar</label><textarea id="image-prompt" placeholder="Contoh: Mona berdiri di taman sakura saat senja, gaya anime sinematik..."></textarea>
+          <div class="form-row"><label class="field-label" for="image-style">Gaya visual</label><select id="image-style"><option>Anime sinematik</option><option>Realistis</option><option>Ilustrasi digital</option><option>Cat air</option><option>3D stylized</option></select></div>
+          <button class="primary-button save-project" data-kind="Gambar">Simpan prompt gambar →</button>
+        </div>
+      </section>
+
+      <section class="page" id="page-video">
+        <div class="page-intro"><span class="eyebrow">VIDEO PRODUCTION</span><h2>Video Studio</h2><p>Susun konsep video, urutan adegan, dan arahan kamera sebelum proses produksi.</p></div>
+        <div class="workspace-card">
+          <label for="video-title">Judul video</label><input id="video-title" placeholder="Contoh: Berkelana di Lembah Lebah Racun">
+          <label for="video-scenes">Rencana adegan</label><textarea id="video-scenes" placeholder="Adegan 1: Pembukaan...&#10;Adegan 2: Perjalanan..."></textarea>
+          <button class="primary-button save-project" data-kind="Video">Simpan rencana video →</button>
+        </div>
+      </section>
+
+      <section class="page" id="page-audio">
+        <div class="page-intro"><span class="eyebrow">SOUND WORKSHOP</span><h2>Audio Studio</h2><p>Siapkan dialog, narasi, dan daftar kebutuhan efek suara. Perekaman dan sintesis suara akan ditambahkan kemudian.</p></div>
+        <div class="workspace-card">
+          <label for="audio-title">Nama audio / adegan</label><input id="audio-title" placeholder="Contoh: Dialog Mona - Adegan 1">
+          <label for="audio-script">Naskah dialog atau narasi</label><textarea id="audio-script" placeholder="Mona: Kita harus melanjutkan perjalanan..."></textarea>
+          <button class="primary-button save-project" data-kind="Audio">Simpan naskah audio →</button>
+        </div>
+      </section>
+
+      <section class="page" id="page-story">
+        <div class="page-intro"><span class="eyebrow">STORY DEVELOPMENT</span><h2>Story Studio</h2><p>Tulis cerita pendek, sinopsis, karakter, dan dialog dalam satu tempat.</p></div>
+        <div class="workspace-card">
+          <label for="story-title">Judul cerita</label><input id="story-title" placeholder="Masukkan judul cerita">
+          <label for="story-content">Isi cerita / sinopsis</label><textarea id="story-content" placeholder="Tuliskan ide cerita, tokoh, konflik, dan akhir cerita..."></textarea>
+          <button class="primary-button save-project" data-kind="Cerita">Simpan cerita →</button>
+        </div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="page-intro"><span class="eyebrow">YOUR WORK</span><h2>Media Library</h2><p>Semua proyek yang kamu simpan di perangkat ini.</p></div>
+        <div class="library-toolbar"><input id="project-search" placeholder="Cari proyek..."><button class="secondary-button" id="export-data">Ekspor cadangan</button><label class="secondary-button import-label">Impor cadangan<input type="file" id="import-data" accept="application/json"></label></div>
+        <div class="project-list" id="all-projects"><div class="empty-state">Belum ada proyek tersimpan.</div></div>
+      </section>
+
+      <section class="page" id="page-tools">
+        <div class="page-intro"><span class="eyebrow">SYSTEM CENTER</span><h2>SDK & Tools</h2><p>Informasi kemampuan kerangka dan komponen yang akan dikembangkan.</p></div>
+        <div class="tool-grid">
+          <div class="tool-card"><b>Web App</b><span class="tool-status ready">Aktif</span><p>HTML, CSS, dan JavaScript.</p></div>
+          <div class="tool-card"><b>Penyimpanan lokal</b><span class="tool-status ready">Aktif</span><p>Proyek tersimpan pada browser perangkat.</p></div>
+          <div class="tool-card"><b>Mode PWA</b><span class="tool-status ready">Disiapkan</span><p>Manifest dan cache offline dasar.</p></div>
+          <div class="tool-card"><b>AI Generator</b><span class="tool-status pending">Belum terhubung</span><p>Menunggu pemilihan penyedia AI dan konfigurasi aman.</p></div>
+          <div class="tool-card"><b>Video Renderer</b><span class="tool-status pending">Tahap berikutnya</span><p>Belum tersedia pada kerangka awal.</p></div>
+          <div class="tool-card"><b>Audio Engine</b><span class="tool-status pending">Tahap berikutnya</span><p>Belum tersedia pada kerangka awal.</p></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><span class="eyebrow">PREFERENCES</span><h2>Pengaturan</h2><p>Atur pengalaman penggunaan Mona Studio.</p></div>
+        <div class="workspace-card settings-card">
+          <div class="setting-row"><div><b>Mode Mona</b><small>Online atau Offline (tampilan dan status kerja).</small></div><button class="secondary-button" id="settings-mode">Ganti mode</button></div>
+          <div class="setting-row"><div><b>Data proyek</b><small>Hapus seluruh proyek yang tersimpan pada browser ini.</small></div><button class="danger-button" id="clear-data">Hapus data</button></div>
+          <div class="setting-row"><div><b>Versi aplikasi</b><small>Mona Studio Web 0.1.0 · Kerangka awal</small></div><span class="muted">Build 001</span></div>
+        </div>
+      </section>
+
+      <footer>MONA STUDIO <span>•</span> Dibangun bertahap untuk Android dan web.</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
