@@ -85,7 +85,7 @@ test("local media preview rejects a mismatched file type and accepts matching me
   const playButton = { disabled: true, textContent: "", addEventListener: (name, callback) => { listeners["button:" + name] = callback; } };
   const status = { textContent: "" };
   let objectUrlCount = 0;
-  const context = loadSection("function setupMediaPreview(options)", "// APPLICATION EVENTS", {
+  const context = loadSection("function setupMediaPreview(options)", "// EVENT LISTENERS", {
     $: (id) => ({ "audio-file": input, "audio-file-preview": player, "audio-file-play": playButton, "audio-file-status": status }[id] || null),
     audioPreviewUrl: "",
     videoPreviewUrl: "",
