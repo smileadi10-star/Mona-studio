@@ -5,5 +5,15 @@ compatibility_date = "2026-12-11"
 [vars]
 ALLOWED_ORIGIN = "https://smileadi10-star.github.io"
 GEMINI_MODEL = "gemini-3.1-flash-lite"
+# Configure provider endpoints only after selecting and approving a provider:
+# IMAGE_API_URL = "https://provider.example/v1/images"
+# AUDIO_API_URL = "https://provider.example/v1/audio"
+# VIDEO_API_URL = "https://provider.example/v1/video"
+# Optional timeout in milliseconds (default 60000):
+# CREATIVE_TIMEOUT_MS = "60000"
 
-# Store the API key separately with: npx wrangler secret put GEMINI_API_KEY
+# Store provider credentials as Worker secrets, never in the PWA:
+# npx wrangler secret put GEMINI_API_KEY
+# npx wrangler secret put IMAGE_API_KEY
+# npx wrangler secret put AUDIO_API_KEY
+# npx wrangler secret put VIDEO_API_KEY
