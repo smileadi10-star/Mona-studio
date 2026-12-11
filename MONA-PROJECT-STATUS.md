@@ -196,3 +196,13 @@ This confirms Worker availability and bindings/configuration only. The owner has
 3. Verify export/import backup and restore using a disposable test project; download and restore the source archive.
 4. Review Gateway abuse controls and usage limits before inviting external users.
 5. Keep Audio AI/TTS and Video AI disabled until an appropriate provider and any costs are explicitly approved.
+
+
+## Beta completion pass — 2026-12-11
+
+- Disabled Audio AI and Video AI generation buttons while their public endpoints remain blank. Their status messages now direct users to the working local alternatives: save scripts, device Speech Synthesis, local audio playback, scene planning, and local video playback.
+- Added defensive endpoint checks to Audio and Video generation handlers so an unavailable generator cannot be triggered by a stale or programmatic button event.
+- Corrected SDK & Tools image status to record one successful real FLUX.1 Schnell test generation; it does not imply unlimited service or quota.
+- Corrected the Engine Registry Chat slot label to Gateway-managed via the existing `chat.js` path. No Chat request flow or Gateway behavior was changed.
+- Remaining owner-device acceptance tests: Android PWA install/update/airplane-mode launch; APK-specific configuration if separate; export/import restore and source archive restore. These cannot be certified from static repository checks alone.
+- Security limitation remains: the public Gateway has no user authentication and its in-memory rate limit is best-effort. Keep Beta restricted to trusted testing; do not invite public-scale use until durable abuse controls and authentication are designed.
