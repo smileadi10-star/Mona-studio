@@ -250,6 +250,10 @@
     </div>
     <p class="media-status" id="admin-status" role="status" aria-live="polite">Belum terhubung. Endpoint Admin akan menolak akses jika kunci belum dikonfigurasi.</p>
     <div id="admin-details" class="admin-details" hidden>
+      <div class="admin-backup">
+        <button class="secondary-button" id="admin-backup-email" type="button">Kirim backup source ke email pemulihan</button>
+        <p class="admin-note">Cadangan berisi source repository GitHub. Kunci Cloudflare dan data lokal browser tidak termasuk.</p>
+      </div>
       <h3>Status layanan Mona</h3>
       <div class="admin-status-grid">
         <div><span>Chat Gateway</span><b id="admin-chat-state">—</b></div>
