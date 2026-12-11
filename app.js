@@ -668,7 +668,7 @@ async function generateVideoFromStudio() {
   const panel = $("generated-video-panel");
   const player = $("generated-video");
   const download = $("download-generated-video");
-  const prompt = [title && title.value.trim(), scenes && scenes.value.trim()].filter(Boolean).join("\\n\\n");
+  const prompt = [title && title.value.trim(), scenes && scenes.value.trim()].filter(Boolean).join("\n\n");
   if (!prompt) {
     if (status) status.textContent = "Isi judul atau rencana adegan terlebih dahulu.";
     return;
