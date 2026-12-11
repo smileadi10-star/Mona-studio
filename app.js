@@ -684,6 +684,11 @@ function bindEvents() {
     exportButton.addEventListener("click", exportBackup);
   }
 
+  const settingsExport = $("settings-export");
+  if (settingsExport) {
+    settingsExport.addEventListener("click", exportBackup);
+  }
+
   const importInput = $("import-data");
   if (importInput) {
     importInput.addEventListener("change", importBackup);
