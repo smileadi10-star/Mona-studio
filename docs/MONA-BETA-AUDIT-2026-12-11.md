@@ -93,3 +93,12 @@ Do not begin a major upgrade until the following are complete or explicitly acce
 
 ---
 This audit distinguishes source-code availability, live service configuration, owner-reported behavior, and verified end-to-end output. A configured route is not considered fully complete until a real result has been tested.
+
+
+## Chat reliability follow-up — 2026-12-11
+
+- Online/Offline and no-internet status messaging now reflects the actual app state.
+- Offline and disconnected Chat paths use local replies without attempting the Gateway.
+- Chat history is byte-budgeted before submission to avoid exceeding the Worker request-body limit.
+- Worker error responses distinguish invalid input, timeout, and upstream model failure.
+- These are code-level fixes; a live successful inference and browser Network-panel verification remain required.
