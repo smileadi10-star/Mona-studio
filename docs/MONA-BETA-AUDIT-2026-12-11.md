@@ -121,3 +121,29 @@ This audit distinguishes source-code availability, live service configuration, o
 - SpeakScribe is not a documented public API integration. Do not describe it as Mona Core voice, do not route Chat replies to it, and do not send private scripts automatically.
 - ArboTTS remains a candidate only. Its browser/WASM demo and Android Chrome behavior, model/voice mapping, model-weight license, performance, and audio quality must be tested before considering a local adapter.
 - No Worker audio route, API key, paid plan, or change to Chat/Mona Core was made. The existing “Simpan naskah audio” control remains intact.
+
+
+## Follow-up live smoke test — 2026-12-11
+
+The following results supersede the earlier open items where they overlap:
+
+- **Navigation:** all 9 main destinations opened in the live web browser test.
+- **Chat:** a real Chat reply was received through Mona AI Gateway.
+- **Image generation:** one real test image was successfully generated with `@cf/black-forest-labs/flux-1-schnell` and displayed as a JPEG. This confirms a successful sample only; quota and repeated reliability are not established.
+- **Deployment:** the small startup initialization adjustment and service-worker cache bump to `mona-ai-studio-v26` are live. Pages run 48785618531 and Security run 48785619925 completed successfully for commit 71c52e3e.
+- **Audio:** source inspection found local save/copy, browser speech synthesis, and local file preview/playback wiring. The live audit did not click-test every control. Cloud AI/TTS remains unavailable.
+- **Video:** local scene planning and file preview/playback are present. AI video generation remains unavailable; no full timeline editor is claimed.
+- **APK:** separate device/build inspection is in progress with the project owner. Web smoke-test results do not verify APK behavior.
+
+### Revised Beta gate
+- [x] Live web navigation smoke test.
+- [x] Live Chat response through Gateway.
+- [x] One successful Image Studio generation.
+- [ ] Test each important local Audio/Video save, import, and playback control on the target Android browser.
+- [ ] Owner's APK Online/Offline and Gateway verification.
+- [ ] PWA install, update, and airplane-mode launch on Android.
+- [ ] Export/import data backup and source-archive restore test.
+- [ ] Gateway abuse-control and quota plan before public onboarding.
+- [ ] Provider and cost approval before activating cloud Audio/TTS or Video AI.
+
+The web Beta has passed a basic live smoke test, but should not yet be described as fully verified across Android PWA and APK environments.
