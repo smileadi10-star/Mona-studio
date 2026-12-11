@@ -1,39 +1,748 @@
-const $ = (id) => document.getElementById(id);
-const pageNames = {dashboard:"Dashboard",image:"Image Studio",video:"Video Studio",audio:"Audio Studio",story:"Story Studio",library:"Media Library",tools:"SDK & Tools",settings:"Pengaturan"};
-const STORAGE_KEY = "mona-studio-projects-v1";
-let currentMode = localStorage.getItem("mona-studio-mode") || "online";
-let projects = loadProjects();
 
-function loadProjects(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch{return []}}
-function saveProjects(){localStorage.setItem(STORAGE_KEY,JSON.stringify(projects));renderProjects()}
-function showToast(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),2500)}
-function setMode(mode){currentMode=mode;localStorage.setItem("mona-studio-mode",mode);const online=mode==="online";$("mode-label").textContent=online?"MONA ONLINE":"MONA OFFLINE";$("mode-description").textContent=online?"Ruang kerja terhubung internet.":"Mode lokal: proyek tersimpan di perangkat."; $("mode-toggle").textContent=online?"Ganti ke Offline":"Ganti ke Online";$("connection-state").textContent=online&&navigator.onLine?"● Online":"● Lokal / Offline";$("connection-state").style.color=online&&navigator.onLine?"#72d7a6":"#e9bf79"}
-function navigate(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+page)?.classList.add("active");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("page-title").textContent=pageNames[page]||"Dashboard";$("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});if(page==="library")renderProjects()}
-function addProject(kind,title,content){const project={id:Date.now().toString(),kind,title:title||"Proyek "+kind,content,created:new Date().toISOString()};projects.unshift(project);saveProjects();showToast("Proyek berhasil disimpan di perangkat.");navigate("library")}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function projectMarkup(p){const date=new Date(p.created).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});return `<div class="project-row"><div><b>${escapeHTML(p.title)}</b><small>${escapeHTML(p.kind)} · ${date} · ${escapeHTML((p.content||"").slice(0,85))}</small></div><div class="project-actions"><button class="small-button" data-open="${p.id}">Lihat</button><button class="small-button delete-button" data-delete="${p.id}">Hapus</button></div></div>`}
-function renderProjects(){const query=($("project-search")?.value||"").toLowerCase();const filtered=projects.filter(p=>(p.title+" "+p.kind+" "+p.content).toLowerCase().includes(query));$("all-projects").innerHTML=filtered.length?filtered.map(projectMarkup).join(""):'<div class="empty-state">Tidak ada proyek yang cocok atau belum ada proyek tersimpan.</div>';$("recent-projects").innerHTML=projects.length?projects.slice(0,3).map(projectMarkup).join(""):'<div class="empty-state">Belum ada proyek. Simpan ide pertamamu dari salah satu studio.</div>'}
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
-$("mode-toggle").addEventListener("click",()=>setMode(currentMode==="online"?"offline":"online"));
-$("settings-mode").addEventListener("click",()=>setMode(currentMode==="online"?"offline":"online"));
-$("menu-toggle").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
-document.querySelectorAll(".save-project").forEach(b=>b.addEventListener("click",()=>{
- let kind=b.dataset.kind,title="",content="";
- if(kind==="Gambar"){title="Prompt gambar: "+($("image-prompt").value.trim().slice(0,35)||"Tanpa judul");content=$("image-prompt").value.trim()+"\nGaya: "+$("image-style").value}
- if(kind==="Video"){title=$("video-title").value.trim()||"Rencana video";content=$("video-scenes").value.trim()}
- if(kind==="Audio"){title=$("audio-title").value.trim()||"Naskah audio";content=$("audio-script").value.trim()}
- if(kind==="Cerita"){title=$("story-title").value.trim()||"Cerita baru";content=$("story-content").value.trim()}
- if(!content){showToast("Isi deskripsi terlebih dahulu.");return}addProject(kind,title,content)
-}));
-$("project-search").addEventListener("input",renderProjects);
-document.addEventListener("click",e=>{
- const del=e.target.closest("[data-delete]");if(del){projects=projects.filter(p=>p.id!==del.dataset.delete);saveProjects();showToast("Proyek dihapus.");}
- const open=e.target.closest("[data-open]");if(open){const p=projects.find(x=>x.id===open.dataset.open);if(p){alert(p.title+"\n\n"+p.content)}}
-});
-$("export-data").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({app:"Mona Studio",version:"0.1.0",projects},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mona-studio-backup.json";a.click();URL.revokeObjectURL(a.href);showToast("Cadangan proyek diekspor.")});
-$("import-data").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.projects))throw Error();projects=[...data.projects,...projects];saveProjects();showToast("Cadangan berhasil diimpor.")}catch{showToast("File cadangan tidak valid.")}e.target.value=""});
-$("clear-data").addEventListener("click",()=>{if(confirm("Hapus semua proyek Mona Studio dari browser ini? Ekspor cadangan dahulu jika diperlukan.")){projects=[];saveProjects();showToast("Data proyek dihapus.")}});
-window.addEventListener("online",()=>setMode(currentMode));window.addEventListener("offline",()=>{$("connection-state").textContent="● Offline";$("connection-state").style.color="#e9bf79"});
-setMode(currentMode);renderProjects();
-if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}))}
+"use strict";
+
+// ==========================================
+// MONA STUDIO - CORE APPLICATION
+// ==========================================
+
+const $ = (id) => document.getElementById(id);
+
+const pageNames = {
+  dashboard: "Dashboard",
+  image: "Image Studio",
+  video: "Video Studio",
+  audio: "Audio Studio",
+  story: "Story Studio",
+  library: "Media Library",
+  tools: "SDK & Tools",
+  settings: "Pengaturan"
+};
+
+const STORAGE_KEY = "mona-studio-projects-v1";
+const MODE_KEY = "mona-studio-mode";
+
+let currentMode = "online";
+let projects = [];
+let toastTimer = null;
+
+// ==========================================
+// SAFE STORAGE
+// ==========================================
+
+function readStorage(key, fallback = null) {
+  try {
+    const value = localStorage.getItem(key);
+    return value === null ? fallback : value;
+  } catch (error) {
+    console.warn("Mona: penyimpanan tidak dapat dibaca.", error);
+    return fallback;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch (error) {
+    console.error("Mona: penyimpanan gagal.", error);
+    showToast("Penyimpanan gagal. Periksa ruang penyimpanan browser.");
+    return false;
+  }
+}
+
+function loadProjects() {
+  try {
+    const saved = readStorage(STORAGE_KEY, "[]");
+    const data = JSON.parse(saved);
+
+    if (!Array.isArray(data)) return [];
+
+    return data.filter((item) => {
+      return item &&
+        typeof item === "object" &&
+        typeof item.id === "string" &&
+        typeof item.title === "string" &&
+        typeof item.kind === "string" &&
+        typeof item.content === "string";
+    });
+  } catch (error) {
+    console.warn("Mona: data proyek tidak dapat dibaca.", error);
+    return [];
+  }
+}
+
+// ==========================================
+// NOTIFICATION
+// ==========================================
+
+function showToast(message) {
+  const toast = $("toast");
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  if (toastTimer) clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+    toastTimer = null;
+  }, 2800);
+}
+
+// ==========================================
+// MODE ONLINE / OFFLINE
+// ==========================================
+
+function updateConnectionState() {
+  const connection = $("connection-state");
+  if (!connection) return;
+
+  const connected = navigator.onLine;
+
+  if (currentMode === "online" && connected) {
+    connection.textContent = "● Online";
+    connection.style.color = "#72d7a6";
+  } else if (!connected) {
+    connection.textContent = "● Tidak ada internet";
+    connection.style.color = "#e9bf79";
+  } else {
+    connection.textContent = "● Mode Lokal";
+    connection.style.color = "#e9bf79";
+  }
+}
+
+function setMode(mode) {
+  currentMode = mode === "offline" ? "offline" : "online";
+
+  writeStorage(MODE_KEY, currentMode);
+
+  const online = currentMode === "online";
+
+  const label = $("mode-label");
+  const description = $("mode-description");
+  const toggle = $("mode-toggle");
+
+  if (label) {
+    label.textContent = online ? "MONA ONLINE" : "MONA OFFLINE";
+  }
+
+  if (description) {
+    description.textContent = online
+      ? "Ruang kerja terhubung internet."
+      : "Mode lokal: proyek tersimpan di perangkat.";
+  }
+
+  if (toggle) {
+    toggle.textContent = online
+      ? "Ganti ke Offline"
+      : "Ganti ke Online";
+  }
+
+  updateConnectionState();
+}
+
+function toggleMode() {
+  setMode(currentMode === "online" ? "offline" : "online");
+}
+
+// ==========================================
+// NAVIGATION
+// ==========================================
+
+function navigate(page) {
+  if (!pageNames[page]) return;
+
+  document.querySelectorAll(".page").forEach((section) => {
+    section.classList.remove("active");
+  });
+
+  const target = $("page-" + page);
+
+  if (target) {
+    target.classList.add("active");
+  } else {
+    console.warn("Mona: halaman tidak ditemukan:", page);
+    return;
+  }
+
+  document.querySelectorAll(".nav-item").forEach((button) => {
+    button.classList.toggle("active", button.dataset.page === page);
+  });
+
+  const title = $("page-title");
+  if (title) title.textContent = pageNames[page];
+
+  const sidebar = $("sidebar");
+  if (sidebar) sidebar.classList.remove("open");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  if (page === "library") {
+    renderProjects();
+  }
+}
+
+// ==========================================
+// PROJECT MANAGEMENT
+// ==========================================
+
+function saveProjects() {
+  const saved = writeStorage(STORAGE_KEY, JSON.stringify(projects));
+
+  if (saved) {
+    renderProjects();
+  }
+
+  return saved;
+}
+
+function addProject(kind, title, content) {
+  const project = {
+    id: Date.now().toString() + "-" + Math.random().toString(36).slice(2, 8),
+    kind: String(kind),
+    title: String(title || "Proyek " + kind),
+    content: String(content),
+    created: new Date().toISOString()
+  };
+
+  projects.unshift(project);
+
+  if (!saveProjects()) {
+    projects.shift();
+    return;
+  }
+
+  showToast("Proyek berhasil disimpan di perangkat.");
+  navigate("library");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (character) => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
+
+    return entities[character];
+  });
+}
+
+function projectMarkup(project) {
+  const dateValue = new Date(project.created);
+  const date = Number.isNaN(dateValue.getTime())
+    ? "Tanggal tidak diketahui"
+    : dateValue.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+
+  const id = escapeHTML(project.id);
+  const title = escapeHTML(project.title);
+  const kind = escapeHTML(project.kind);
+  const preview = escapeHTML((project.content || "").slice(0, 85));
+
+  return `
+    <div class="project-row">
+      <div>
+        <b>${title}</b>
+        <small>${kind} · ${date} · ${preview}</small>
+      </div>
+
+      <div class="project-actions">
+        <button class="small-button" type="button" data-open="${id}">Lihat</button>
+        <button class="small-button delete-button" type="button" data-delete="${id}">Hapus</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderProjects() {
+  const search = $("project-search");
+  const query = search ? search.value.trim().toLowerCase() : "";
+
+  const filtered = projects.filter((project) => {
+    const searchable = (
+      project.title + " " +
+      project.kind + " " +
+      project.content
+    ).toLowerCase();
+
+    return searchable.includes(query);
+  });
+
+  const allProjects = $("all-projects");
+  const recentProjects = $("recent-projects");
+
+  if (allProjects) {
+    allProjects.innerHTML = filtered.length
+      ? filtered.map(projectMarkup).join("")
+      : '<div class="empty-state">Tidak ada proyek yang cocok atau belum ada proyek tersimpan.</div>';
+  }
+
+  if (recentProjects) {
+    recentProjects.innerHTML = projects.length
+      ? projects.slice(0, 3).map(projectMarkup).join("")
+      : '<div class="empty-state">Belum ada proyek. Simpan ide pertamamu dari salah satu studio.</div>';
+  }
+}
+
+// ==========================================
+// SAVE BUTTONS
+// ==========================================
+
+function handleSaveProject(button) {
+  const kind = button.dataset.kind;
+
+  let title = "";
+  let content = "";
+
+  if (kind === "Gambar") {
+    const prompt = $("image-prompt");
+    const style = $("image-style");
+
+    const text = prompt ? prompt.value.trim() : "";
+    const visualStyle = style ? style.value : "";
+
+    title = "Prompt gambar: " + (text.slice(0, 35) || "Tanpa judul");
+    content = text + "\nGaya: " + visualStyle;
+  }
+
+  if (kind === "Video") {
+    const titleInput = $("video-title");
+    const scenes = $("video-scenes");
+
+    title = titleInput ? titleInput.value.trim() : "";
+    content = scenes ? scenes.value.trim() : "";
+    title = title || "Rencana video";
+  }
+
+  if (kind === "Audio") {
+    const titleInput = $("audio-title");
+    const script = $("audio-script");
+
+    title = titleInput ? titleInput.value.trim() : "";
+    content = script ? script.value.trim() : "";
+    title = title || "Naskah audio";
+  }
+
+  if (kind === "Cerita") {
+    const titleInput = $("story-title");
+    const story = $("story-content");
+
+    title = titleInput ? titleInput.value.trim() : "";
+    content = story ? story.value.trim() : "";
+    title = title || "Cerita baru";
+  }
+
+  if (!content) {
+    showToast("Isi deskripsi terlebih dahulu.");
+    return;
+  }
+
+  addProject(kind || "Proyek", title, content);
+}
+
+// ==========================================
+// PROJECT DETAILS AND DELETE
+// ==========================================
+
+function handleProjectActions(event) {
+  const deleteButton = event.target.closest("[data-delete]");
+
+  if (deleteButton) {
+    const id = deleteButton.dataset.delete;
+    const previousProjects = projects;
+
+    projects = projects.filter((project) => project.id !== id);
+
+    if (projects.length !== previousProjects.length) {
+      if (saveProjects()) {
+        showToast("Proyek dihapus.");
+      } else {
+        projects = previousProjects;
+        renderProjects();
+      }
+    }
+
+    return;
+  }
+
+  const openButton = event.target.closest("[data-open]");
+
+  if (openButton) {
+    const id = openButton.dataset.open;
+    const project = projects.find((item) => item.id === id);
+
+    if (project) {
+      alert(project.title + "\n\n" + project.content);
+    }
+  }
+}
+
+// ==========================================
+// EXPORT BACKUP
+// ==========================================
+
+function exportBackup() {
+  try {
+    const backup = {
+      app: "Mona Studio",
+      version: "0.1.0",
+      exportedAt: new Date().toISOString(),
+      projects: projects
+    };
+
+    const blob = new Blob(
+      [JSON.stringify(backup, null, 2)],
+      { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "mona-studio-backup.json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    showToast("Cadangan proyek diekspor.");
+  } catch (error) {
+    console.error("Mona: ekspor gagal.", error);
+    showToast("Cadangan gagal diekspor.");
+  }
+}
+
+// ==========================================
+// IMPORT BACKUP
+// ==========================================
+
+async function importBackup(event) {
+  const file = event.target.files && event.target.files[0];
+
+  if (!file) return;
+
+  try {
+    if (file.size > 10 * 1024 * 1024) {
+      throw new Error("Ukuran file terlalu besar.");
+    }
+
+    const text = await file.text();
+    const backup = JSON.parse(text);
+
+    if (!backup || !Array.isArray(backup.projects)) {
+      throw new Error("Format cadangan tidak sesuai.");
+    }
+
+    const imported = backup.projects
+      .filter((item) => {
+        return item &&
+          typeof item === "object" &&
+          typeof item.title === "string" &&
+          typeof item.kind === "string" &&
+          typeof item.content === "string";
+      })
+      .map((item) => ({
+        id: typeof item.id === "string"
+          ? item.id
+          : Date.now().toString() + "-" + Math.random().toString(36).slice(2, 8),
+        title: item.title.slice(0, 300),
+        kind: item.kind.slice(0, 100),
+        content: item.content,
+        created: typeof item.created === "string"
+          ? item.created
+          : new Date().toISOString()
+      }));
+
+    if (!imported.length) {
+      throw new Error("Tidak ada proyek valid di dalam cadangan.");
+    }
+
+    const existingIds = new Set(projects.map((item) => item.id));
+    const newProjects = imported.filter((item) => !existingIds.has(item.id));
+
+    if (!newProjects.length) {
+      showToast("Semua proyek dari cadangan sudah ada.");
+      return;
+    }
+
+    const previousProjects = projects;
+    projects = [...newProjects, ...projects];
+
+    if (saveProjects()) {
+      showToast(newProjects.length + " proyek berhasil diimpor.");
+    } else {
+      projects = previousProjects;
+      renderProjects();
+    }
+  } catch (error) {
+    console.error("Mona: impor gagal.", error);
+    showToast(error.message || "File cadangan tidak valid.");
+  } finally {
+    event.target.value = "";
+  }
+}
+
+// ==========================================
+// CLEAR PROJECT DATA
+// ==========================================
+
+function clearProjectData() {
+  const confirmed = confirm(
+    "Hapus semua proyek Mona Studio dari browser ini? Ekspor cadangan dahulu jika diperlukan."
+  );
+
+  if (!confirmed) return;
+
+  const previousProjects = projects;
+  projects = [];
+
+  if (saveProjects()) {
+    showToast("Data proyek dihapus.");
+  } else {
+    projects = previousProjects;
+    renderProjects();
+  }
+}
+
+// ==========================================
+// MONA AUDIO STUDIO - TEXT TO SPEECH
+// ==========================================
+
+const audioVoice = $("audio-voice");
+const audioSpeak = $("audio-speak");
+const audioStop = $("audio-stop");
+const audioStatus = $("audio-status");
+
+let monaVoices = [];
+
+function setAudioStatus(message) {
+  const status = $("audio-status");
+  if (status) status.textContent = message;
+}
+
+function loadAudioVoices() {
+  if (!audioVoice) return;
+
+  if (!("speechSynthesis" in window)) {
+    audioVoice.innerHTML = '<option value="">Suara tidak didukung browser</option>';
+    return;
+  }
+
+  monaVoices = window.speechSynthesis.getVoices();
+
+  const previousValue = audioVoice.value;
+
+  audioVoice.innerHTML = "";
+
+  const defaultOption = document.createElement("option");
+  defaultOption.value = "";
+  defaultOption.textContent = "Suara bawaan perangkat";
+  audioVoice.appendChild(defaultOption);
+
+  monaVoices.forEach((voice, index) => {
+    const option = document.createElement("option");
+
+    option.value = String(index);
+    option.textContent = voice.name + " (" + voice.lang + ")";
+
+    audioVoice.appendChild(option);
+  });
+
+  if (
+    previousValue !== "" &&
+    Number(previousValue) < monaVoices.length
+  ) {
+    audioVoice.value = previousValue;
+  }
+}
+
+function speakAudioScript() {
+  const scriptInput = $("audio-script");
+  const script = scriptInput ? scriptInput.value.trim() : "";
+
+  if (!script) {
+    setAudioStatus("Tulis naskah terlebih dahulu.");
+    return;
+  }
+
+  if (!("speechSynthesis" in window) ||
+      typeof window.SpeechSynthesisUtterance !== "function") {
+    setAudioStatus("Browser atau perangkat belum mendukung fitur suara.");
+    return;
+  }
+
+  const synthesis = window.speechSynthesis;
+
+  synthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(script);
+  utterance.lang = "id-ID";
+  utterance.rate = 1;
+  utterance.pitch = 1;
+  utterance.volume = 1;
+
+  const selectedIndex = audioVoice ? audioVoice.value : "";
+
+  if (selectedIndex !== "") {
+    const selectedVoice = monaVoices[Number(selectedIndex)];
+
+    if (selectedVoice) {
+      utterance.voice = selectedVoice;
+    }
+  }
+
+  utterance.onstart = () => {
+    setAudioStatus("Mona sedang membacakan naskah...");
+  };
+
+  utterance.onend = () => {
+    setAudioStatus("Selesai membacakan naskah.");
+  };
+
+  utterance.onerror = (event) => {
+    console.warn("Mona TTS:", event.error);
+    setAudioStatus("Suara tidak dapat diputar. Periksa mesin suara perangkat.");
+  };
+
+  try {
+    synthesis.speak(utterance);
+    setAudioStatus("Menyiapkan suara Mona...");
+  } catch (error) {
+    console.error("Mona TTS gagal:", error);
+    setAudioStatus("Gagal memulai suara. Coba lagi.");
+  }
+}
+
+function stopAudio() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  setAudioStatus("Suara dihentikan.");
+}
+
+// ==========================================
+// EVENT LISTENERS
+// ==========================================
+
+function bindEvents() {
+  document.querySelectorAll("[data-page]").forEach((button) => {
+    button.addEventListener("click", () => {
+      navigate(button.dataset.page);
+    });
+  });
+
+  document.querySelectorAll("[data-go]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      navigate(button.dataset.go);
+    });
+  });
+
+  const modeToggle = $("mode-toggle");
+  if (modeToggle) {
+    modeToggle.addEventListener("click", toggleMode);
+  }
+
+  const settingsMode = $("settings-mode");
+  if (settingsMode) {
+    settingsMode.addEventListener("click", toggleMode);
+  }
+
+  const menuToggle = $("menu-toggle");
+  if (menuToggle) {
+    menuToggle.addEventListener("click", () => {
+      const sidebar = $("sidebar");
+      if (sidebar) sidebar.classList.toggle("open");
+    });
+  }
+
+  document.querySelectorAll(".save-project").forEach((button) => {
+    button.addEventListener("click", () => {
+      handleSaveProject(button);
+    });
+  });
+
+  const projectSearch = $("project-search");
+  if (projectSearch) {
+    projectSearch.addEventListener("input", renderProjects);
+  }
+
+  document.addEventListener("click", handleProjectActions);
+
+  const exportButton = $("export-data");
+  if (exportButton) {
+    exportButton.addEventListener("click", exportBackup);
+  }
+
+  const importInput = $("import-data");
+  if (importInput) {
+    importInput.addEventListener("change", importBackup);
+  }
+
+  const clearButton = $("clear-data");
+  if (clearButton) {
+    clearButton.addEventListener("click", clearProjectData);
+  }
+
+  if (audioSpeak) {
+    audioSpeak.addEventListener("click", speakAudioScript);
+  }
+
+  if (audioStop) {
+    audioStop.addEventListener("click", stopAudio);
+  }
+}
+
+// ==========================================
+// APPLICATION STARTUP
+// ==========================================
+
+function initMonaStudio() {
+  const savedMode = readStorage(MODE_KEY, "online");
+
+  currentMode = savedMode === "offline" ? "offline" : "online";
+  projects = loadProjects();
+
+  bindEvents();
+  setMode(currentMode);
+  renderProjects();
+
+  if ("speechSynthesis" in window) {
+    loadAudioVoices();
+
+    window.speechSynthesis.onvoiceschanged = loadAudioVoices;
+  }
+
+  window.addEventListener("online", updateConnectionState);
+  window.addEventListener("offline", updateConnectionState);
+
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("./service-worker.js")
+        .catch((error) => {
+          console.warn("Mona: service worker gagal didaftarkan.", error);
+        });
+    });
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initMonaStudio);
+} else {
+  initMonaStudio();
+}
+
+// ==========================================
+// END OF MONA STUDIO
+// ==========================================

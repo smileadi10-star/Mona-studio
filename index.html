@@ -7,7 +7,7 @@
   <meta name="description" content="Mona Studio - ruang kreatif untuk cerita, gambar, video, dan audio.">
   <title>Mona Studio</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -63,12 +63,13 @@
         <div class="notice"><b>Catatan tahap awal</b><span>Kerangka ini sudah dapat menyimpan proyek di perangkat. Generator AI gambar, video, dan audio memerlukan koneksi layanan AI yang akan ditambahkan pada tahap berikutnya.</span></div>
       </section>
 
-      <section class="page" id="page-image">
+        <section class="page" id="page-image">
         <div class="page-intro"><span class="eyebrow">VISUAL CREATION</span><h2>Image Studio</h2><p>Rancang deskripsi gambar dan simpan prompt sebagai proyek. Mesin pembuat gambar AI belum dihubungkan.</p></div>
         <div class="workspace-card">
           <label for="image-prompt">Deskripsi gambar</label><textarea id="image-prompt" placeholder="Contoh: Mona berdiri di taman sakura saat senja, gaya anime sinematik..."></textarea>
           <div class="form-row"><label class="field-label" for="image-style">Gaya visual</label><select id="image-style"><option>Anime sinematik</option><option>Realistis</option><option>Ilustrasi digital</option><option>Cat air</option><option>3D stylized</option></select></div>
-          <button class="primary-button save-project" data-kind="Gambar">Simpan prompt gambar →</button>
+          <button class="primary-button save-project"
+        data-kind="Gambar">Simpan prompt gambar →</button>
         </div>
       </section>
 
@@ -81,21 +82,62 @@
         </div>
       </section>
 
-      <section class="page" id="page-audio">
-        <div class="page-intro"><span class="eyebrow">SOUND WORKSHOP</span><h2>Audio Studio</h2><p>Siapkan dialog, narasi, dan daftar kebutuhan efek suara. Perekaman dan sintesis suara akan ditambahkan kemudian.</p></div>
-        <div class="workspace-card">
-          <label for="audio-title">Nama audio / adegan</label><input id="audio-title" placeholder="Contoh: Dialog Mona - Adegan 1">
-          <label for="audio-script">Naskah dialog atau narasi</label><textarea id="audio-script" placeholder="Mona: Kita harus melanjutkan perjalanan..."></textarea>
-          <button class="primary-button save-project" data-kind="Audio">Simpan naskah audio →</button>
-        </div>
-      </section>
+      
+<section class="page" id="page-audio">
+  <div class="page-intro">
+    <span class="eyebrow">SOUND WORKSHOP</span>
+    <h2>Audio Studio</h2>
+    <p>Siapkan dialog, narasi, dan dengarkan suara Mona.</p>
+  </div>
+
+  <div class="workspace-card">
+    <label for="audio-title">Nama audio / adegan</label>
+    <input id="audio-title" placeholder="Contoh: Dialog Mona - Adegan 1">
+
+    <label for="audio-script">Naskah dialog atau narasi</label>
+    <textarea id="audio-script" placeholder="Mona: Kita harus melanjutkan perjalanan..."></textarea>
+
+    <button class="primary-button save-project" data-kind="Audio">
+      Simpan naskah audio →
+    </button>
+
+    <label for="audio-voice">Pilih suara</label>
+    <select id="audio-voice">
+      <option value="">Suara bawaan perangkat</option>
+    </select>
+
+    <button class="secondary-button" id="audio-speak" type="button">
+      ▶ Dengarkan Naskah
+    </button>
+
+    <button class="secondary-button" id="audio-stop" type="button">
+      ■ Hentikan Suara
+    </button>
+
+    <p id="audio-status" aria-live="polite"></p>
+  </div>
+</section>
+
 
       <section class="page" id="page-story">
         <div class="page-intro"><span class="eyebrow">STORY DEVELOPMENT</span><h2>Story Studio</h2><p>Tulis cerita pendek, sinopsis, karakter, dan dialog dalam satu tempat.</p></div>
         <div class="workspace-card">
           <label for="story-title">Judul cerita</label><input id="story-title" placeholder="Masukkan judul cerita">
           <label for="story-content">Isi cerita / sinopsis</label><textarea id="story-content" placeholder="Tuliskan ide cerita, tokoh, konflik, dan akhir cerita..."></textarea>
-          <button class="primary-button save-project" data-kind="Cerita">Simpan cerita →</button>
+          <button class="primary-button save-project"<label for="audio-voice">Pilih suara</label>
+<select id="audio-voice">
+  <option value="">Suara bawaan perangkat</option>
+</select>
+
+<button class="secondary-button" id="audio-speak" type="button">
+  ▶ Dengarkan Naskah
+</button>
+
+<button class="secondary-button" id="audio-stop" type="button">
+  ■ Hentikan Suara
+</button>
+
+<p id="audio-status" aria-live="polite"></p> data-kind="Cerita">Simpan cerita →</button>
         </div>
       </section>
 
@@ -117,19 +159,7 @@
         </div>
       </section>
 
-      <section class="page" id="page-settings">
+     = class="page" id="page-settings">
         <div class="page-intro"><span class="eyebrow">PREFERENCES</span><h2>Pengaturan</h2><p>Atur pengalaman penggunaan Mona Studio.</p></div>
         <div class="workspace-card settings-card">
-          <div class="setting-row"><div><b>Mode Mona</b><small>Online atau Offline (tampilan dan status kerja).</small></div><button class="secondary-button" id="settings-mode">Ganti mode</button></div>
-          <div class="setting-row"><div><b>Data proyek</b><small>Hapus seluruh proyek yang tersimpan pada browser ini.</small></div><button class="danger-button" id="clear-data">Hapus data</button></div>
-          <div class="setting-row"><div><b>Versi aplikasi</b><small>Mona Studio Web 0.1.0 · Kerangka awal</small></div><span class="muted">Build 001</span></div>
-        </div>
-      </section>
-
-      <footer>MONA STUDIO <span>•</span> Dibangun bertahap untuk Android dan web.</footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+          <div class="setting-row"><div><b>Mode Mona</b><small>Online atau Offline (tampilan dan status kerja
