@@ -3,7 +3,6 @@
 /* Admin status UI. The bearer token is held in memory only and never persisted. */
 (() => {
   const $ = (id) => document.getElementById(id);
-  let activeToken = "";
 
   const status = (message, isError = false) => {
     const node = $("admin-status");
@@ -18,7 +17,6 @@
   };
 
   const lockPanel = () => {
-    activeToken = "";
     const input = $("admin-token");
     if (input) input.value = "";
     const details = $("admin-details");
@@ -57,6 +55,7 @@
         cache: "no-store"
       });
       const data = await response.json().catch(() => ({}));
+      if (input) input.value = "";
       if (!response.ok || data.ok !== true) {
         const messages = {
           ADMIN_AUTH_NOT_CONFIGURED: "Kunci Admin belum dipasang di Cloudflare Worker Secrets.",
@@ -67,7 +66,6 @@
         return;
       }
 
-      activeToken = token;
       const engines = data.gateway && data.gateway.creativeEngines || {};
       setValue("admin-chat-state", data.gateway && data.gateway.chat ? "Aktif" : "Tidak tersedia");
       setValue("admin-image-state", engines.image ? "Aktif" : "Tidak tersedia");
@@ -96,5 +94,6 @@
   if (input) input.addEventListener("keydown", (event) => {
     if (event.key === "Enter") connectAdmin();
   });
-  window.addEventListener("pagehide", () => { activeToken = ""; });
+  window.MONA_ADMIN_LOCK = lockPanel;
+  window.addEventListener("pagehide", lockPanel);
 })();
