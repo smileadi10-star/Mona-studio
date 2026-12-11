@@ -1,12 +1,13 @@
 "use strict";
 
-const CACHE_NAME = "mona-ai-studio-v10";
+const CACHE_NAME = "mona-ai-studio-v11";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./chat.js",
+  "./config.js",
   "./core.js",
   "./manifest.webmanifest",
   "./icon.svg",

@@ -1,0 +1,9 @@
+name = "mona-ai-gateway"
+main = "worker/index.js"
+compatibility_date = "2026-12-11"
+
+[vars]
+ALLOWED_ORIGIN = "https://smileadi10-star.github.io"
+GEMINI_MODEL = "gemini-3.1-flash-lite"
+
+# Store the API key separately with: npx wrangler secret put GEMINI_API_KEY

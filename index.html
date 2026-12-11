@@ -191,18 +191,18 @@
 
 
 <section class="page" id="page-chat">
-  <div class="page-intro"><span class="eyebrow">MONA CONVERSATION</span><h2>Mona Chat</h2><p>Ruang percakapan Mona. Untuk tahap ini, antarmuka dan penyimpanan percakapan lokal sudah disiapkan; mesin AI belum dihubungkan.</p></div>
+  <div class="page-intro"><span class="eyebrow">MONA CONVERSATION</span><h2>Mona Chat</h2><p>Ruang percakapan Mona yang akan terhubung melalui AI Gateway aman setelah backend dikonfigurasi.</p></div>
   <div class="chat-layout">
-    <div class="chat-topline"><div><b>Ruang percakapan</b><small id="chat-engine-status">Mesin AI belum terhubung · Mode lokal</small></div><button class="secondary-button" id="chat-clear" type="button">Bersihkan percakapan</button></div>
+    <div class="chat-topline"><div><b>Ruang percakapan</b><small id="chat-engine-status">Memeriksa koneksi Mona Core...</small></div><button class="secondary-button" id="chat-clear" type="button">Bersihkan percakapan</button></div>
     <div class="chat-messages" id="chat-messages" aria-live="polite" aria-label="Riwayat percakapan">
-      <div class="chat-welcome"><span class="chat-avatar">M</span><div><b>Halo, aku Mona.</b><p>Rumah chat-ku sudah disiapkan. Mesin AI akan dipasang setelah backend dan penyedia model dipilih.</p></div></div>
+      <div class="chat-welcome"><span class="chat-avatar">M</span><div><b>Halo, aku Mona.</b><p>Aku Mona, rekan kreatifmu. Kirim pesan untuk mulai bekerja bersama.</p></div></div>
     </div>
     <form class="chat-composer" id="chat-form">
       <label class="sr-only" for="chat-input">Tulis pesan</label>
       <textarea id="chat-input" rows="2" maxlength="4000" placeholder="Tulis pesan untuk Mona..." required></textarea>
-      <div class="chat-compose-bottom"><span id="chat-local-note">Pesan disimpan hanya di browser perangkat ini.</span><button class="primary-button" type="submit">Kirim pesan ↑</button></div>
+      <div class="chat-compose-bottom"><span id="chat-local-note">Riwayat tersimpan di browser; pesan terbaru dikirim ke AI Gateway saat aktif.</span><button class="primary-button" type="submit">Kirim pesan ↑</button></div>
     </form>
-    <p class="chat-disclaimer">Catatan: Mona belum menghasilkan jawaban AI di halaman ini. Pesan yang dikirim akan tampil sebagai catatan lokal, bukan dikirim ke model AI.</p>
+    <p class="chat-disclaimer">Privasi: riwayat disimpan di perangkat. Saat gateway aktif, konteks percakapan dikirim ke penyedia AI untuk menghasilkan jawaban. Hindari mengirim kata sandi atau data rahasia.</p>
   </div>
   <div class="page-intro core-intro"><span class="eyebrow">IDENTITAS UTAMA</span><h2>Siapa Mona?</h2><p>Profil karakter resmi yang menjadi pedoman semua modul di Mona AI Studio.</p></div>
 
@@ -247,6 +247,7 @@
 </main>
 </div>
 <script src="app.js" defer></script>
+<script src="config.js" defer></script>
 <script src="chat.js" defer></script>
 <script src="core.js" defer></script>
 </body>
