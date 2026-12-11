@@ -249,3 +249,12 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Admin Panel now includes a recovery-code flow. Session tokens remain in page memory only and are cleared when the panel is locked, the user leaves the page, or the page is hidden.
 - Required Cloudflare Worker secrets: `ADMIN_SESSION_SECRET`, `RECOVERY_SERVICE_SECRET`, and `RECOVERY_SERVICE_URL`. The optional `ADMIN_API_TOKEN` remains a separate static access key. Never commit or send these values in chat.
 - This is limited to a short-lived session for the current read-only Admin status panel. It does not rotate the static Admin token or implement user management. Email delivery and live OTP acceptance remain pending until the owner deploys Apps Script and configures Worker secrets.
+
+
+## Gmail recovery and source-backup extension — 2026-12-11
+
+- Admin Panel now includes a protected source-backup action. With an active Admin token or 15-minute recovery session, the owner can request a ZIP of the current public GitHub `main` source to be sent to the recovery mailbox.
+- Apps Script backup delivery is limited to one request per six hours and rejects archives larger than 18 MB. The email clearly states that source archives exclude Cloudflare secrets, Admin keys, browser localStorage, and files outside the repository.
+- Worker route: `POST /api/admin/backup/email`; it requires a valid Admin bearer token or signed recovery session.
+- The Worker deployment for the recovery and backup routes completed successfully in GitHub Actions run 48802376333. This confirms deployment only; live OTP delivery and email backup remain untested because the Apps Script Web App and required Worker secrets have not yet been configured.
+- Final Pages deployment and CodeQL analysis for commit `382d7f7` were still running at the time of this status update.
