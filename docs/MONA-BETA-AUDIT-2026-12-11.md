@@ -15,8 +15,8 @@ No paid upgrade or provider activation is authorized by this audit.
 
 | Module | Current state | Evidence / qualification |
 |---|---|---|
-| GitHub Pages web app | Hosted | Previous Pages deployments succeeded. The latest interface changes are awaiting the final Pages deployment. |
-| Mona AI Gateway | Available | Live `GET /health` returned `ok: true` and `chatConfigured: true`. |
+| GitHub Pages web app | Hosted and latest update published | Chat reliability update deployed successfully in Pages run 48780211021; public page fetch confirmed the updated page is live. |
+| Mona AI Gateway | Available | Worker deployment run 48780190121 succeeded; live `GET /health` returned `ok: true` and `chatConfigured: true`. |
 | Mona Chat Online | Connected | Gateway is configured; project owner has confirmed Chat replies in the web app. |
 | Mona Chat Offline | Local fallback implemented | Offline path uses local reply patterns and should not send Chat messages to the Gateway. Live Network-panel verification is still pending. |
 | Mona ON / Mona OFF text commands | Implemented in web Chat | Commands switch the app mode locally. Separate APK behavior is not verified. |
@@ -26,7 +26,7 @@ No paid upgrade or provider activation is authorized by this audit.
 | Video local features | Available in code | Scene planning and local video-file preview/playback. These are not AI video generation. |
 | Media Library | Local storage implementation | Projects are stored in browser localStorage. Export/import controls are present; a full restore test remains open. |
 | PWA foundation | Implemented in source | Manifest, icons, service worker, and app-shell cache v23 are committed. Real Android install/update/offline testing remains open. |
-| Security workflow | Static analysis active | Latest relevant CodeQL analysis completed successfully. This is not a full penetration test or a security guarantee. |
+| Security workflow | Static analysis active | CodeQL run 48780198353 completed successfully after the Chat reliability changes. This is not a full penetration test or a security guarantee. |
 | Worker deployment | Active | Latest known Worker deployment for the updated Mona communication prompt succeeded (GitHub Actions run 48778651957). |
 
 ## 2. Not connected yet
@@ -102,3 +102,13 @@ This audit distinguishes source-code availability, live service configuration, o
 - Chat history is byte-budgeted before submission to avoid exceeding the Worker request-body limit.
 - Worker error responses distinguish invalid input, timeout, and upstream model failure.
 - These are code-level fixes; a live successful inference and browser Network-panel verification remain required.
+
+
+## Latest Chat maintenance deployment — 2026-12-11
+
+- GitHub Pages deployment: run 48780211021 — success.
+- Cloudflare Worker deployment: run 48780190121 — success.
+- CodeQL JavaScript analysis: run 48780198353 — success.
+- Live public page fetch confirmed the new Chat interface text is published.
+- Live Gateway health: `ok=true`, `chatConfigured=true`, Image available, Audio false, Video false.
+- Health status does not prove a fresh inference. A new model response was not requested during this maintenance pass to avoid consuming AI quota without fresh approval; the project owner had previously confirmed that Chat was responding in the web app.
