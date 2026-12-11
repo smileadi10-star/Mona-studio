@@ -148,13 +148,20 @@ export default {
       const result = await env.AI.run(model, {
         messages: [{ role: "system", content: PERSONA }, ...messages],
         temperature: 0.8,
-        max_completion_tokens: 900
+        max_completion_tokens: 900,
+        chat_template_kwargs: { enable_thinking: false }
       });
-      const reply = String(
+      const rawReply =
         result?.response ||
         result?.choices?.[0]?.message?.content ||
-        ""
-      ).trim();
+        result?.text ||
+        result?.output_text ||
+        "";
+      const reply = typeof rawReply === "string"
+        ? rawReply.trim()
+        : Array.isArray(rawReply)
+          ? rawReply.map(part => typeof part === "string" ? part : String(part?.text || "")).join("").trim()
+          : "";
       if (!reply) return json({ error: "Model belum memberikan jawaban teks.", code: "EMPTY_CHAT_RESULT" }, 502, origin, env);
       return json({ reply, model }, 200, origin, env);
     } catch (error) {
