@@ -22,7 +22,7 @@
         <button class="mode-switch" id="mode-toggle" type="button">Ganti ke Offline</button>
       </div>
       <nav class="main-nav" aria-label="Menu utama">
-        <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item active" data-page="dashboard" aria-current="page"><span>⌂</span> Dashboard</button>
         <button class="nav-item" data-page="chat"><span>✦</span> Mona Chat</button>
         <button class="nav-item" data-page="image"><span>▧</span> Image Studio</button>
         <button class="nav-item" data-page="video"><span>▶</span> Video Studio</button>
@@ -37,9 +37,9 @@
 
     <main class="main-content">
       <header class="topbar">
-        <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Buka menu">☰</button>
+        <button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">☰</button>
         <div><div class="eyebrow">RUANG KREATIF AI</div><h1 id="page-title">Dashboard</h1></div>
-        <div class="top-actions"><span class="connection" id="connection-state">● Online</span><button class="avatar" title="Mona">M</button></div>
+        <div class="top-actions"><span class="connection" id="connection-state">● Online</span><button class="chat-shortcut" type="button" data-page="chat" aria-label="Buka Mona Chat">✦ Chat</button><button class="avatar" title="Mona">M</button></div>
       </header>
 
       <section class="page active" id="page-dashboard">
