@@ -1,6 +1,9 @@
 "use strict";
 
-const CACHE_NAME = "mona-ai-studio-v17";
+/* Bump this version whenever frontend assets/config change so installed PWAs
+ * discard stale JavaScript and load the current gateway configuration.
+ */
+const CACHE_NAME = "mona-ai-studio-v18";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
