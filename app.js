@@ -574,6 +574,74 @@ function registerMonaImageAdapter() {
   if (!endpoint || !registry || registry.get("image").connected) return;
   registry.register("image", { run: requestMonaImage }, "Cloudflare Workers AI · FLUX.1 Schnell");
 }
+async function requestMonaAudio(input) {
+  const endpoint = window.MONA_CONFIG && window.MONA_CONFIG.audioEndpoint;
+  if (!endpoint) throw new Error("Backend audio belum dipasang. Mona Audio Engine masih menunggu penyedia TTS.");
+  if (currentMode !== "online" || !navigator.onLine) throw new Error("Aktifkan Mona Online dan periksa koneksi internet.");
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt: input.prompt, language: "id", format: "mp3" })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || "Permintaan audio gagal.");
+  const payload = result.result || result;
+  let audioUrl = payload.dataUrl || payload.audioUrl || payload.url || "";
+  if (!audioUrl && typeof payload.audio === "string" && payload.audio) {
+    audioUrl = payload.audio.startsWith("data:audio/")
+      ? payload.audio
+      : "data:audio/mpeg;base64," + payload.audio;
+  }
+  if (typeof audioUrl !== "string" || !/^data:audio\/(mpeg|mp3|wav|ogg|webm);base64,/.test(audioUrl) && !/^https:\/\//.test(audioUrl)) {
+    throw new Error("Respons penyedia belum berisi audio MP3/base64 atau URL HTTPS yang didukung.");
+  }
+  return { audioUrl, model: result.model || payload.model || "Penyedia TTS" };
+}
+
+async function generateAudioFromStudio() {
+  const scriptInput = $("audio-script");
+  const button = $("generate-audio");
+  const status = $("audio-generation-status");
+  const panel = $("generated-audio-panel");
+  const player = $("generated-audio");
+  const download = $("download-generated-audio");
+  const prompt = scriptInput ? scriptInput.value.trim() : "";
+  if (!prompt) {
+    if (status) status.textContent = "Tulis naskah dialog atau narasi terlebih dahulu.";
+    return;
+  }
+  if (prompt.length > 4000) {
+    if (status) status.textContent = "Naskah terlalu panjang. Maksimal 4.000 karakter.";
+    return;
+  }
+  if (button) button.disabled = true;
+  if (status) status.textContent = "Mona sedang mengirim naskah ke backend audio...";
+  if (panel) panel.hidden = true;
+  try {
+    const registry = window.MONA_CORE && window.MONA_CORE.engines;
+    const result = registry
+      ? await registry.run("audio", { prompt })
+      : await requestMonaAudio({ prompt });
+    if (player) {
+      player.src = result.audioUrl;
+      player.load();
+    }
+    if (download) download.href = result.audioUrl;
+    if (panel) panel.hidden = false;
+    if (status) status.textContent = "Audio berhasil dibuat oleh " + result.model + ". Putar atau unduh hasilnya.";
+  } catch (error) {
+    if (status) status.textContent = error.message || "Gagal membuat audio. Coba lagi nanti.";
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+function registerMonaAudioAdapter() {
+  const endpoint = window.MONA_CONFIG && window.MONA_CONFIG.audioEndpoint;
+  const registry = window.MONA_CORE && window.MONA_CORE.engines;
+  if (!endpoint || !registry || registry.get("audio").connected) return;
+  registry.register("audio", { run: requestMonaAudio }, "Mona Secure Gateway · TTS provider");
+}
 
 // ==========================================
 // MONA AUDIO STUDIO - TEXT TO SPEECH
@@ -900,7 +968,13 @@ function bindEvents() {
     audioSpeak.addEventListener("click", speakAudioScript);
   }
 
-  const generateImageButton = $("generate-image");\n  if (generateImageButton) generateImageButton.addEventListener("click", generateImageFromStudio);\n\n  const canvaCopyButton = $("copy-canva-script");
+  const generateImageButton = $("generate-image");
+  if (generateImageButton) generateImageButton.addEventListener("click", generateImageFromStudio);
+
+  const generateAudioButton = $("generate-audio");
+  if (generateAudioButton) generateAudioButton.addEventListener("click", generateAudioFromStudio);
+
+  const canvaCopyButton = $("copy-canva-script");
   if (canvaCopyButton) {
     canvaCopyButton.addEventListener("click", copyCanvaScript);
   }
@@ -949,6 +1023,7 @@ function initMonaStudio() {
 
   bindEvents();
   registerMonaImageAdapter();
+  registerMonaAudioAdapter();
   setMode(currentMode);
   renderProjects();
 

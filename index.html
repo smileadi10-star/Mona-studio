@@ -98,7 +98,7 @@
   <div class="page-intro">
     <span class="eyebrow">SOUND WORKSHOP</span>
     <h2>Audio Studio</h2>
-    <p>Siapkan dialog, narasi, dan dengarkan suara Mona melalui mesin suara perangkat.</p>
+    <p>Siapkan dialog, buat audio melalui backend penyedia TTS, atau gunakan suara bawaan perangkat.</p>
   </div>
   <div class="workspace-card">
     <label for="audio-title">Nama audio / adegan</label>
@@ -114,6 +114,17 @@
       </div>
       <p class="canva-steps">Setelah MP3 diunduh, kembali ke bagian “Pilih file hasil audio dari perangkat” di bawah, pilih MP3, lalu tekan Putar.</p>
       <p class="audio-status" id="canva-copy-status" aria-live="polite"></p>
+    </div>
+    <div class="audio-generation-panel">
+      <span class="eyebrow">MONA AUDIO ENGINE · BETA</span>
+      <h3>Generate audio AI</h3>
+      <p>Ubah naskah menjadi file audio melalui backend Mona. Mesin eksternal belum aktif sampai penyedia TTS yang mendukung Bahasa Indonesia dipilih dan dikonfigurasi.</p>
+      <button class="primary-button" id="generate-audio" type="button">✦ Generate audio AI</button>
+      <p class="media-status" id="audio-generation-status" aria-live="polite">Backend audio menunggu konfigurasi penyedia.</p>
+      <div class="generated-audio-panel" id="generated-audio-panel" hidden>
+        <audio id="generated-audio" controls preload="metadata"></audio>
+        <a class="secondary-button" id="download-generated-audio" download="mona-audio.mp3">Unduh audio ↧</a>
+      </div>
     </div>
     <button class="primary-button save-project" data-kind="Audio" type="button">Simpan naskah audio →</button>
     <label for="audio-file">Pilih file hasil audio dari perangkat</label>

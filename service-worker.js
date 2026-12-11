@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "mona-ai-studio-v15";
+const CACHE_NAME = "mona-ai-studio-v16";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",

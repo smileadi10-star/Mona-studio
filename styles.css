@@ -938,3 +938,17 @@ footer span{
 #generate-image:disabled{opacity:.65;cursor:wait}
 
 .generated-image-panel[hidden]{display:none}
+
+
+/* Mona Audio Engine generation panel */
+.audio-generation-panel {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid var(--border, rgba(148, 163, 184, .22));
+  border-radius: 16px;
+  background: rgba(99, 102, 241, .06);
+}
+.audio-generation-panel h3 { margin: 8px 0; }
+.audio-generation-panel p { line-height: 1.55; }
+.generated-audio-panel { display: grid; gap: 12px; margin-top: 14px; }
+.generated-audio-panel audio { width: 100%; }
