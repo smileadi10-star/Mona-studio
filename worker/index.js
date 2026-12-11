@@ -49,19 +49,75 @@ async function constantTimeTokenMatch(provided, expected) {
   return difference === 0 && provided.length === expected.length;
 }
 
+
+function b64u(bytes) { let v=""; for (const x of bytes) v+=String.fromCharCode(x); return btoa(v).replace(/=/g,"").replace(/\\+/g,"-").replace(/\\//g,"_"); }
+function unb64u(v) { const x=atob(v.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-v.length%4)%4)); return Uint8Array.from(x,c=>c.charCodeAt(0)); }
+async function makeAdminSession(env) {
+  const secret=env.ADMIN_SESSION_SECRET;
+  if(typeof secret!=="string"||secret.length<32) throw new Error("not configured");
+  const now=Math.floor(Date.now()/1000);
+  const head=b64u(new TextEncoder().encode(JSON.stringify({alg:"HS256",typ:"JWT"})));
+  const body=b64u(new TextEncoder().encode(JSON.stringify({aud:"mona-admin",iat:now,exp:now+900})));
+  const data=head+"."+body;
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  const sig=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(data));
+  return data+"."+b64u(new Uint8Array(sig));
+}
+async function validAdminSession(token,env) {
+  const secret=env.ADMIN_SESSION_SECRET;
+  if(typeof secret!=="string"||secret.length<32||typeof token!=="string") return false;
+  const p=token.split(".");
+  if(p.length!==3) return false;
+  try {
+    const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["verify"]);
+    if(!await crypto.subtle.verify("HMAC",key,unb64u(p[2]),new TextEncoder().encode(p[0]+"."+p[1]))) return false;
+    const claim=JSON.parse(new TextDecoder().decode(unb64u(p[1])));
+    const now=Math.floor(Date.now()/1000);
+    return claim.aud==="mona-admin"&&Number.isInteger(claim.exp)&&claim.exp>now&&claim.exp<=now+901;
+  } catch (_) { return false; }
+}
+async function recoveryCall(env,action,code) {
+  const endpoint=env.RECOVERY_SERVICE_URL,secret=env.RECOVERY_SERVICE_SECRET;
+  if(typeof endpoint!=="string"||typeof secret!=="string"||secret.length<32) return {ok:false,code:"RECOVERY_NOT_CONFIGURED"};
+  try {
+    const url=new URL(endpoint); if(url.protocol!=="https:") return {ok:false,code:"RECOVERY_NOT_CONFIGURED"};
+    const res=await fetch(url.toString(),{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({action,code,secret}),signal:AbortSignal.timeout(15000)});
+    const data=await res.json().catch(()=>({}));
+    return res.ok&&data.ok===true?{ok:true}:{ok:false,code:data.code||"RECOVERY_SERVICE_ERROR"};
+  } catch (_) { return {ok:false,code:"RECOVERY_SERVICE_UNAVAILABLE"}; }
+}
+async function handleAdminRecovery(request,env,origin,action) {
+  if(request.method!=="POST") return json({error:"Metode tidak didukung."},405,origin,env);
+  if(typeof env.ADMIN_SESSION_SECRET!=="string"||env.ADMIN_SESSION_SECRET.length<32) return json({error:"Sesi Admin belum dikonfigurasi.",code:"ADMIN_SESSION_NOT_CONFIGURED"},503,origin,env);
+  if(action==="request") {
+    const r=await recoveryCall(env,"request_code");
+    if(!r.ok) return json({error:"Permintaan kode pemulihan belum berhasil diproses.",code:r.code},r.code==="RECOVERY_NOT_CONFIGURED"?503:r.code==="RATE_LIMITED"?429:502,origin,env);
+    return json({ok:true,expiresIn:600},200,origin,env);
+  }
+  if(action==="verify") {
+    let data;
+    try { const raw=await request.text(); if(new TextEncoder().encode(raw).length>2048) return json({error:"Permintaan terlalu besar."},413,origin,env); data=JSON.parse(raw); }
+    catch (_) { return json({error:"Format permintaan tidak valid."},400,origin,env); }
+    if(typeof data?.code!=="string"||!/^\\d{6}$/.test(data.code.trim())) return json({error:"Masukkan kode enam digit.",code:"INVALID_CODE"},400,origin,env);
+    const r=await recoveryCall(env,"verify_code",data.code.trim());
+    if(!r.ok) return json({error:"Kode pemulihan tidak valid atau kedaluwarsa.",code:r.code},r.code==="RECOVERY_NOT_CONFIGURED"?503:r.code==="TOO_MANY_ATTEMPTS"?429:r.code==="CODE_EXPIRED"?410:401,origin,env);
+    return json({ok:true,sessionToken:await makeAdminSession(env),expiresIn:900},200,origin,env);
+  }
+  return json({error:"Endpoint tidak ditemukan."},404,origin,env);
+}
 async function handleAdmin(request, env, origin) {
   if (request.method !== "GET" || new URL(request.url).pathname !== "/api/admin/status") {
     return json({ error: "Endpoint Admin tidak ditemukan." }, 404, origin, env);
   }
   const expected = env.ADMIN_API_TOKEN;
-  if (typeof expected !== "string" || expected.length < 32) {
-    return json({ error: "Autentikasi Admin belum dikonfigurasi.", code: "ADMIN_AUTH_NOT_CONFIGURED" }, 503, origin, env);
-  }
+  const sessionConfigured = typeof env.ADMIN_SESSION_SECRET === "string" && env.ADMIN_SESSION_SECRET.length >= 32;
+  if (!(typeof expected === "string" && expected.length >= 32) && !sessionConfigured) return json({ error: "Autentikasi Admin belum dikonfigurasi.", code: "ADMIN_AUTH_NOT_CONFIGURED" }, 503, origin, env);
   const authorization = request.headers.get("Authorization") || "";
-  const match = authorization.match(/^Bearer\s+(.+)$/i);
-  if (!match || !(await constantTimeTokenMatch(match[1], expected))) {
-    return json({ error: "Akses Admin ditolak.", code: "ADMIN_UNAUTHORIZED" }, 401, origin, env);
-  }
+  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  const token = match ? match[1] : "";
+  const staticValid = typeof expected === "string" && expected.length >= 32 && await constantTimeTokenMatch(token, expected);
+  const sessionValid = !staticValid && sessionConfigured && await validAdminSession(token, env);
+  if (!staticValid && !sessionValid) return json({ error: "Akses Admin ditolak.", code: "ADMIN_UNAUTHORIZED" }, 401, origin, env);
   return json({
     ok: true,
     service: "Mona AI Admin API",
@@ -71,7 +127,7 @@ async function handleAdmin(request, env, origin) {
       creativeEngines: readCreativeStatus(env)
     },
     admin: {
-      authentication: "bearer-token",
+      authentication: "bearer-token-or-15-minute-recovery-session",
       userManagement: false,
       persistentDatabase: false,
       scope: "read-only-beta-status"
@@ -162,6 +218,10 @@ export default {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
       return json({ ok: true, service: "Mona AI Gateway", chatConfigured: Boolean(env.AI && typeof env.AI.run === "function"), creativeEngines: readCreativeStatus(env) }, 200, origin, env);
+    }
+    if (url.pathname === "/api/admin/recovery/request" || url.pathname === "/api/admin/recovery/verify") {
+      if (!allowed(request.headers.get("CF-Connecting-IP") || "unknown")) return json({ error: "Terlalu banyak permintaan. Coba lagi sebentar." }, 429, origin, env);
+      return handleAdminRecovery(request, env, origin, url.pathname.endsWith("/request") ? "request" : "verify");
     }
     if (url.pathname.startsWith("/api/admin/")) {
       if (request.method !== "GET") return json({ error: "Metode tidak didukung." }, 405, origin, env);
