@@ -78,3 +78,11 @@ The default model is gemini-3.1-flash-lite; model availability and free-tier lim
 - Studio pages can be opened directly with URL hashes such as `#chat`; the selected navigation item updates its current-page state.
 - Service Worker cache advanced to `mona-ai-studio-v13`. Navigation requests now use network-first with a cached offline fallback, reducing the chance that an older cached HTML page hides a published update.
 - This milestone improves navigation and update delivery; it does not connect an AI model or change the local-only privacy behavior.
+
+## Modular engine registry milestone
+
+- Added `engine-registry.js`, a small provider-neutral registry for Chat, Image, Audio/TTS, Video, and Storage adapters.
+- The registry exposes `list`, `get`, `register`, `unregister`, and `run` methods. An adapter must explicitly provide a `run()` function before its slot can report as connected.
+- No AI provider, account, API key, server, or paid service is activated by this milestone. Existing local Chat, browser voice, local media preview, and browser storage remain as they are.
+- Mona Core diagnostics now reports the number of available adapter slots and how many external adapters are actually active.
+- Service Worker cache advanced to `mona-ai-studio-v14` and precaches the registry module.

@@ -89,8 +89,22 @@
     supported ? "Didukung" : "Terbatas", supported ? "" : "diagnostic-pending");
   }
 
+  function checkEngineRegistry() {
+    const registry = window.MONA_CORE && window.MONA_CORE.engines;
+    if (!registry || typeof registry.list !== "function") {
+      updateRow(5, "", "Registry adapter belum dimuat.", "Tidak tersedia", "diagnostic-error");
+      return;
+    }
+    const items = registry.list();
+    const connected = items.filter(item => item.connected).length;
+    updateRow(5, "", items.length + " slot modular tersedia; " + connected +
+      " adapter eksternal aktif. Slot kosong tidak mengirim data keluar.",
+    "Siap", "");
+  }
+
   checkStorage();
   checkServiceWorker();
   checkSpeech();
   checkMedia();
+  checkEngineRegistry();
 })();
