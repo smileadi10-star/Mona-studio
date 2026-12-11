@@ -39,6 +39,7 @@ test("safe storage reads fallback and rejects malformed project records", () => 
     ])]
   ]);
   const context = loadSection("// SAFE STORAGE", "// NOTIFICATION", {
+    STORAGE_KEY: "projects",
     localStorage: {
       getItem: (key) => values.has(key) ? values.get(key) : null,
       setItem: (key, value) => values.set(key, value)
@@ -68,9 +69,10 @@ test("safe storage handles browser storage exceptions without throwing", () => {
 test("backup import merges valid projects and skips existing and duplicate IDs", async () => {
   let saved;
   const notices = [];
-  const context = loadSection("async function importBackup(event)", "// CLEAR PROJECT DATA", {
+  let context;
+  context = loadSection("async function importBackup(event)", "// CLEAR PROJECT DATA", {
     projects: [{ id: "existing", title: "Existing", kind: "Story", content: "Keep" }],
-    saveProjects() { saved = this.projects; return true; },
+    saveProjects() { saved = context.projects; return true; },
     renderProjects() {},
     showToast: (message) => notices.push(message),
     Date,
