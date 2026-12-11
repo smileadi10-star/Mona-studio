@@ -1,122 +1,44 @@
 "use strict";
-
-/* Mona Chat shell, milestone 1.
- * Local-only conversation history; no AI model is called yet.
- * A secure backend can replace the local-notice handler later.
- */
 (() => {
-  const STORAGE_KEY = "mona-chat-history-v1";
-  const $ = (id) => document.getElementById(id);
-
-  function readHistory() {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      if (!Array.isArray(parsed)) return [];
-      return parsed.filter((item) =>
-        item && typeof item.role === "string" &&
-        typeof item.text === "string" &&
-        (item.role === "user" || item.role === "system")
-      ).slice(-100);
-    } catch (error) {
-      console.warn("Mona Chat: riwayat lokal tidak dapat dibaca.", error);
-      return [];
-    }
-  }
-
-  let history = readHistory();
-
-  function persist() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(-100)));
-      return true;
-    } catch (error) {
-      console.warn("Mona Chat: penyimpanan lokal gagal.", error);
-      return false;
-    }
-  }
-
-  function addMessage(role, text) {
-    history.push({ role, text, createdAt: new Date().toISOString() });
-    history = history.slice(-100);
-    persist();
-    render();
-  }
-
+  const STORAGE_KEY = "mona-chat-history-v2";
+  const $ = id => document.getElementById(id);
+  const endpoint = typeof window.MONA_CONFIG?.chatEndpoint === "string" ? window.MONA_CONFIG.chatEndpoint.trim() : "";
+  let history = [];
+  let busy = false;
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (Array.isArray(parsed)) history = parsed.filter(x => x && ["user","assistant","system"].includes(x.role) && typeof x.text === "string" && typeof x.createdAt === "string").slice(-100);
+  } catch (error) { console.warn("Mona Chat history:", error); }
+  function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(-100))); } catch (error) { console.warn("Mona Chat storage:", error); } }
+  function add(role,text) { history.push({role,text,createdAt:new Date().toISOString()}); history=history.slice(-100); persist(); render(); }
   function render() {
-    const container = $("chat-messages");
-    if (!container) return;
-    container.replaceChildren();
-
-    if (!history.length) {
-      const welcome = document.createElement("div");
-      welcome.className = "chat-welcome";
-      const avatar = document.createElement("span");
-      avatar.className = "chat-avatar";
-      avatar.textContent = "M";
-      const copy = document.createElement("div");
-      const heading = document.createElement("b");
-      heading.textContent = "Halo, aku Mona.";
-      const paragraph = document.createElement("p");
-      paragraph.textContent = "Ruang chat siap. Mesin AI akan dipasang setelah backend aman tersedia.";
-      copy.append(heading, paragraph);
-      welcome.append(avatar, copy);
-      container.append(welcome);
-      return;
-    }
-
-    history.forEach((item) => {
-      const bubble = document.createElement("div");
-      bubble.className = "chat-message " + item.role;
-      const body = document.createElement("div");
-      body.textContent = item.text;
-      bubble.append(body);
-      const time = document.createElement("time");
-      const date = new Date(item.createdAt);
-      time.textContent = Number.isNaN(date.getTime())
-        ? ""
-        : date.toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
-      bubble.append(time);
-      container.append(bubble);
-    });
-    container.scrollTop = container.scrollHeight;
+    const box=$("chat-messages"); if(!box) return; box.replaceChildren();
+    if(!history.length){const w=document.createElement("div");w.className="chat-welcome";const av=document.createElement("span");av.className="chat-avatar";av.textContent="M";const copy=document.createElement("div");const b=document.createElement("b");b.textContent="Halo, aku Mona.";const p=document.createElement("p");p.textContent="Aku siap menemani pekerjaan kreatifmu. Kirim pesan untuk memulai.";copy.append(b,p);w.append(av,copy);box.append(w);return;}
+    history.forEach(item=>{const bubble=document.createElement("div");bubble.className="chat-message "+item.role;const body=document.createElement("div");body.textContent=item.text;bubble.append(body);const time=document.createElement("time");const date=new Date(item.createdAt);time.textContent=Number.isNaN(date.getTime())?"":date.toLocaleString("id-ID",{dateStyle:"short",timeStyle:"short"});bubble.append(time);box.append(bubble);});
+    box.scrollTop=box.scrollHeight;
   }
-
-  function init() {
-    const form = $("chat-form");
-    const input = $("chat-input");
-    const clear = $("chat-clear");
-    if (!form || !input || !clear) return;
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const message = input.value.trim();
-      if (!message) return;
-      addMessage("user", message);
-      addMessage("system", "Pesan ini tersimpan di perangkat. Mesin AI Mona belum terhubung, jadi belum ada jawaban AI yang dibuat. Setelah backend dan model dipasang, pesan dapat diteruskan ke Mona Core.");
-      input.value = "";
-      input.focus();
-    });
-
-    input.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        form.requestSubmit();
-      }
-    });
-
-    clear.addEventListener("click", () => {
-      if (!history.length) return;
-      history = [];
-      persist();
-      render();
-    });
-
+  function status(message,error=false){const el=$("chat-engine-status");if(el){el.textContent=message;el.classList.toggle("chat-status-error",error);}}
+  function setBusy(value){busy=value;const btn=$("chat-form")?.querySelector('button[type="submit"]');const input=$("chat-input");if(btn){btn.disabled=value;btn.textContent=value?"Mona berpikir...":"Kirim pesan ↑";}if(input)input.disabled=value;}
+  async function askGateway(){
+    if(!endpoint){add("system","Mona Core sudah disiapkan, tetapi alamat AI Gateway belum dikonfigurasi. Pesan belum dikirim ke layanan AI.");status("Gateway belum dikonfigurasi · Mode lokal",true);return;}
+    const messages=history.filter(x=>x.role==="user"||x.role==="assistant").slice(-12).map(x=>({role:x.role,text:x.text}));
+    setBusy(true);status("Menghubungkan ke Mona Core...");
+    try{
+      const response=await fetch(endpoint.replace(/\/$/,"")+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages})});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||"Gateway menolak permintaan ("+response.status+").");
+      if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("Gateway mengirim jawaban kosong.");
+      add("assistant",data.reply.trim());status("Terhubung · "+(data.model||"Mona Core"));
+    }catch(error){console.error("Mona Gateway:",error);add("system","Maaf, Mona belum dapat menjawab. "+(error.message||"Periksa koneksi gateway."));status("Koneksi gateway bermasalah",true);}
+    finally{setBusy(false);$("chat-input")?.focus();}
+  }
+  function init(){
+    const form=$("chat-form"),input=$("chat-input"),clear=$("chat-clear");if(!form||!input||!clear)return;
+    status(endpoint?"Gateway dikonfigurasi · siap diuji":"Gateway belum dikonfigurasi · Mode lokal");
+    form.addEventListener("submit",async event=>{event.preventDefault();const message=input.value.trim();if(!message||busy)return;add("user",message);input.value="";await askGateway();});
+    input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();form.requestSubmit();}});
+    clear.addEventListener("click",()=>{if(busy)return;history=[];persist();render();});
     render();
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init, { once: true });
-  } else {
-    init();
-  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
