@@ -50,7 +50,7 @@
         <div class="welcome-panel">
           <div class="welcome-copy">
             <span class="eyebrow pale">SELAMAT DATANG DI MONA STUDIO</span>
-            <h2>Halo, Kreator!<br><em>Mari wujudkan idemu.</em></h2>
+            <h2>Selamat datang, Kreator.<br><em>Mari wujudkan ide Anda.</em></h2>
             <p>Satu tempat untuk merancang cerita, menyiapkan aset visual, dan mengelola proyek kreatif.</p>
             <button class="primary-button" data-go="story">Mulai proyek baru <span>→</span></button>
           </div>
@@ -65,16 +65,16 @@
         </div>
         <div class="section-heading"><div><span class="eyebrow">AKTIVITAS</span><h2>Proyek terakhir</h2></div><button class="text-button" data-go="library">Lihat semua →</button></div>
         <div class="project-list" id="recent-projects"><div class="empty-state">Belum ada proyek. Simpan ide pertamamu dari salah satu studio.</div></div>
-        <div class="notice"><b>Catatan tahap awal</b><span>Kerangka ini sudah dapat menyimpan proyek di perangkat. Generator AI gambar, video, dan audio memerlukan koneksi layanan AI yang akan ditambahkan pada tahap berikutnya.</span></div>
+        <div class="notice"><b>Catatan tahap awal</b><span>Proyek dapat disimpan pada perangkat. Mona Chat dan jalur generator gambar tersedia melalui Mona AI Gateway pada Mode Online. Layanan Audio AI dan Video AI masih menunggu konfigurasi penyedia.</span></div>
       </section>
 
         <section class="page" id="page-image">
-        <div class="page-intro"><span class="eyebrow">VISUAL CREATION</span><h2>Image Studio</h2><p>Buat gambar dari prompt melalui backend Mona. Mesin akan aktif setelah Cloudflare Workers AI dihubungkan.</p></div>
+        <div class="page-intro"><span class="eyebrow">VISUAL CREATION</span><h2>Image Studio</h2><p>Buat gambar dari prompt melalui Cloudflare Workers AI melalui Mona AI Gateway. Gunakan Mode Online dan koneksi internet.</p></div>
         <div class="workspace-card">
           <label for="image-prompt">Deskripsi gambar</label><textarea id="image-prompt" placeholder="Contoh: Mona berdiri di taman sakura saat senja, gaya anime sinematik..."></textarea>
           <div class="form-row"><label class="field-label" for="image-style">Gaya visual</label><select id="image-style"><option>Anime sinematik</option><option>Realistis</option><option>Ilustrasi digital</option><option>Cat air</option><option>3D stylized</option></select></div>
           <button class="primary-button" id="generate-image" type="button">✦ Generate gambar AI</button>
-          <p class="media-status" id="image-generation-status" aria-live="polite">Mesin gambar menunggu koneksi backend.</p>
+          <p class="media-status" id="image-generation-status" aria-live="polite">Jalur backend gambar tersedia. Generator siap diuji pada Mode Online.</p>
           <div class="generated-image-panel" id="generated-image-panel" hidden>
             <img id="generated-image" alt="Hasil gambar dari Mona Image Studio">
             <a class="secondary-button" id="download-generated-image" download="mona-image.jpg">Unduh gambar ↧</a>
@@ -181,7 +181,7 @@
 </section>
 
 <section class="page" id="page-library">
-  <div class="page-intro"><span class="eyebrow">YOUR WORK</span><h2>Media Library</h2><p>Semua proyek yang kamu simpan di perangkat ini.</p></div>
+  <div class="page-intro"><span class="eyebrow">YOUR WORK</span><h2>Media Library</h2><p>Semua proyek yang Anda simpan pada perangkat ini.</p></div>
   <div class="library-toolbar">
     <input id="project-search" placeholder="Cari proyek...">
     <button class="secondary-button" id="export-data" type="button">Ekspor cadangan</button>
@@ -222,18 +222,18 @@
 
 
 <section class="page" id="page-chat">
-  <div class="page-intro"><span class="eyebrow">MONA CONVERSATION</span><h2>Mona Chat</h2><p>Ruang percakapan lokal Mona. Versi ini menyediakan bantuan dasar tanpa API Key; koneksi model AI dapat ditambahkan setelah jalurnya aman.</p></div>
+  <div class="page-intro"><span class="eyebrow">MONA CONVERSATION</span><h2>Mona Chat</h2><p>Ruang percakapan Mona. Mode Online menggunakan Mona AI Gateway; Mode Offline menggunakan fungsi lokal dan tidak mengirim pesan ke layanan eksternal.</p></div>
   <div class="chat-layout">
     <div class="chat-topline"><div><b>Ruang percakapan</b><small id="chat-engine-status">Memeriksa koneksi Mona Core...</small></div><button class="secondary-button" id="chat-clear" type="button">Bersihkan percakapan</button></div>
     <div class="chat-messages" id="chat-messages" aria-live="polite" aria-label="Riwayat percakapan">
-      <div class="chat-welcome"><span class="chat-avatar">M</span><div><b>Halo, aku Mona.</b><p>Aku Mona, rekan kreatifmu. Kirim pesan untuk mulai bekerja bersama.</p></div></div>
+      <div class="chat-welcome"><span class="chat-avatar">M</span><div><b>Selamat datang. Saya Mona.</b><p>Saya asisten dan rekan kreatif Anda. Silakan kirim pesan untuk memulai.</p></div></div>
     </div>
     <form class="chat-composer" id="chat-form">
       <label class="sr-only" for="chat-input">Tulis pesan</label>
       <textarea id="chat-input" rows="2" maxlength="4000" placeholder="Tulis pesan untuk Mona..." required></textarea>
       <div class="chat-compose-bottom"><span id="chat-local-note">Mode lokal: pesan tersimpan di browser dan tidak dikirim ke layanan luar.</span><button class="primary-button" type="submit">Kirim pesan ↑</button></div>
     </form>
-    <p class="chat-disclaimer">Privasi: mode lokal tidak mengirim pesan ke layanan luar. Jika koneksi AI Online diaktifkan pada pembaruan mendatang, data yang dikirim akan dijelaskan terlebih dahulu. Jangan masukkan kata sandi atau data rahasia.</p>
+    <p class="chat-disclaimer">Privasi: Mode Offline tidak mengirim pesan ke layanan AI eksternal. Pada Mode Online, pesan percakapan dikirim ke Mona AI Gateway di Cloudflare untuk diproses oleh model AI. Jangan masukkan kata sandi atau data rahasia.</p>
   </div>
   <div class="page-intro core-intro"><span class="eyebrow">IDENTITAS UTAMA</span><h2>Siapa Mona?</h2><p>Profil karakter resmi yang menjadi pedoman semua modul di Mona AI Studio.</p></div>
 
@@ -245,7 +245,7 @@
     <p class="identity-description" id="mona-identity-description">Ramah, cerdas, tenang, teliti, dan humoris. Membantu pemilik Studio mewujudkan ide menjadi karya nyata.</p>
     <div class="identity-facts">
       <div><b>Identitas visual</b><span id="mona-identity-visual">Anime perempuan berambut hitam panjang berkilau, mata cokelat besar, hiasan bunga biru-putih, kimono biru tua bermotif sakura biru-putih.</span></div>
-      <div><b>Gaya komunikasi</b><span id="mona-identity-voice">Bahasa Indonesia yang alami, hangat, jelas, santai, dan tidak kaku. Jujur tentang kemampuan serta keterbatasan.</span></div>
+      <div><b>Gaya komunikasi</b><span id="mona-identity-voice">Bahasa Indonesia yang sopan, santun, jelas, hangat, dan profesional. Humor mengikuti konteks dan preferensi pengguna. Jujur tentang kemampuan serta keterbatasan.</span></div>
       <div><b>Prinsip kerja</b><span id="mona-identity-principles">Utamakan hasil nyata, aman, hemat biaya, bertahap, menjaga privasi, dan tidak mengaku melakukan hal yang belum dikerjakan.</span></div>
     </div>
     <div class="identity-modes">
@@ -261,14 +261,14 @@
     <div class="diagnostic-row"><span><b>PWA / Service Worker</b><small>Memeriksa dukungan...</small></span><strong class="diagnostic-state">Memeriksa</strong></div>
     <div class="diagnostic-row"><span><b>Suara perangkat</b><small>Memeriksa Text-to-Speech...</small></span><strong class="diagnostic-state">Memeriksa</strong></div>
     <div class="diagnostic-row"><span><b>Pemutar media</b><small>Memeriksa audio dan video...</small></span><strong class="diagnostic-state">Memeriksa</strong></div>
-    <div class="diagnostic-row"><span><b>Mona AI Gateway</b><small>Backend AI belum dikonfigurasi.</small></span><strong class="diagnostic-state diagnostic-pending">Belum terhubung</strong></div>
+    <div class="diagnostic-row"><span><b>Mona AI Gateway</b><small>Memeriksa status layanan secara langsung saat Mode Online.</small></span><strong class="diagnostic-state diagnostic-pending">Memeriksa</strong></div>
     <div class="diagnostic-row"><span><b>Modul Engine</b><small>Memeriksa slot adapter modular...</small></span><strong class="diagnostic-state">Memeriksa</strong></div>
   </div>
   <div class="core-grid">
     <article class="core-card core-ready"><span>01 · FOUNDATION</span><b>Studio & navigasi</b><small>Kerangka website dan halaman studio yang sudah ada.</small><em>Fondasi tersedia</em></article>
     <article class="core-card"><span>02 · CONVERSATION</span><b>Mona Chat</b><small>Antarmuka chat dan penyimpanan percakapan lokal.</small><em>Antarmuka tahap awal</em></article>
-    <article class="core-card"><span>03 · INTELLIGENCE</span><b>Mona Core / AI Gateway</b><small>Pengatur permintaan ke model AI melalui backend aman.</small><em>Belum terhubung</em></article>
-    <article class="core-card"><span>04 · CREATIVE ENGINES</span><b>Image · Audio · Video</b><small>Modul generator terpisah; pilih satu penyedia per kebutuhan.</small><em>Pengembangan berikutnya</em></article>
+    <article class="core-card"><span>03 · INTELLIGENCE</span><b>Mona Core / AI Gateway</b><small>Pengatur permintaan ke model AI melalui backend aman.</small><em id="core-status-gateway">Memeriksa status</em></article>
+    <article class="core-card"><span>04 · CREATIVE ENGINES</span><b>Image · Audio · Video</b><small>Modul generator terpisah; pilih satu penyedia per kebutuhan.</small><em id="core-status-engines">Memeriksa status mesin</em></article>
     <article class="core-card"><span>05 · KNOWLEDGE</span><b>Mona Library</b><small>Materi dan referensi dapat ditautkan dari penyimpanan berbeda.</small><em>Rancangan</em></article>
     <article class="core-card"><span>06 · ENGINE REGISTRY</span><b>Port modul siap pakai</b><small>Slot Chat, gambar, audio, video, dan penyimpanan dapat diisi adapter tanpa mengganti rumah Mona.</small><em>Fondasi adapter tersedia</em></article>
     <article class="core-card"><span>07 · OPERATIONS</span><b>Admin & akun</b><small>Pengaturan pengguna, izin, dan pemantauan layanan.</small><em>Perlu backend</em></article>
