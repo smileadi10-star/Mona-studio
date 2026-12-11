@@ -23,6 +23,7 @@
       </div>
       <nav class="main-nav" aria-label="Menu utama">
         <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-page="chat"><span>✦</span> Mona Chat</button>
         <button class="nav-item" data-page="image"><span>▧</span> Image Studio</button>
         <button class="nav-item" data-page="video"><span>▶</span> Video Studio</button>
         <button class="nav-item" data-page="audio"><span>♫</span> Audio Studio</button>
@@ -188,10 +189,37 @@
   </div>
 </section>
 
+
+<section class="page" id="page-chat">
+  <div class="page-intro"><span class="eyebrow">MONA CONVERSATION</span><h2>Mona Chat</h2><p>Ruang percakapan Mona. Untuk tahap ini, antarmuka dan penyimpanan percakapan lokal sudah disiapkan; mesin AI belum dihubungkan.</p></div>
+  <div class="chat-layout">
+    <div class="chat-topline"><div><b>Ruang percakapan</b><small id="chat-engine-status">Mesin AI belum terhubung · Mode lokal</small></div><button class="secondary-button" id="chat-clear" type="button">Bersihkan percakapan</button></div>
+    <div class="chat-messages" id="chat-messages" aria-live="polite" aria-label="Riwayat percakapan">
+      <div class="chat-welcome"><span class="chat-avatar">M</span><div><b>Halo, aku Mona.</b><p>Rumah chat-ku sudah disiapkan. Mesin AI akan dipasang setelah backend dan penyedia model dipilih.</p></div></div>
+    </div>
+    <form class="chat-composer" id="chat-form">
+      <label class="sr-only" for="chat-input">Tulis pesan</label>
+      <textarea id="chat-input" rows="2" maxlength="4000" placeholder="Tulis pesan untuk Mona..." required></textarea>
+      <div class="chat-compose-bottom"><span id="chat-local-note">Pesan disimpan hanya di browser perangkat ini.</span><button class="primary-button" type="submit">Kirim pesan ↑</button></div>
+    </form>
+    <p class="chat-disclaimer">Catatan: Mona belum menghasilkan jawaban AI di halaman ini. Pesan yang dikirim akan tampil sebagai catatan lokal, bukan dikirim ke model AI.</p>
+  </div>
+  <div class="page-intro core-intro"><span class="eyebrow">SYSTEM FOUNDATION</span><h2>Mona Core · Peta modul</h2><p>Rumah Mona disusun modular. Mesin dapat ditambahkan atau diganti tanpa membangun ulang seluruh website.</p></div>
+  <div class="core-grid">
+    <article class="core-card core-ready"><span>01 · FOUNDATION</span><b>Studio & navigasi</b><small>Kerangka website dan halaman studio yang sudah ada.</small><em>Fondasi tersedia</em></article>
+    <article class="core-card"><span>02 · CONVERSATION</span><b>Mona Chat</b><small>Antarmuka chat dan penyimpanan percakapan lokal.</small><em>Antarmuka tahap awal</em></article>
+    <article class="core-card"><span>03 · INTELLIGENCE</span><b>Mona Core / AI Gateway</b><small>Pengatur permintaan ke model AI melalui backend aman.</small><em>Belum terhubung</em></article>
+    <article class="core-card"><span>04 · CREATIVE ENGINES</span><b>Image · Audio · Video</b><small>Modul generator terpisah; pilih satu penyedia per kebutuhan.</small><em>Pengembangan berikutnya</em></article>
+    <article class="core-card"><span>05 · KNOWLEDGE</span><b>Mona Library</b><small>Materi dan referensi dapat ditautkan dari penyimpanan berbeda.</small><em>Rancangan</em></article>
+    <article class="core-card"><span>06 · OPERATIONS</span><b>Admin & akun</b><small>Pengaturan pengguna, izin, dan pemantauan layanan.</small><em>Perlu backend</em></article>
+  </div>
+</section>
+
 <footer>MONA STUDIO <span>•</span> RUANG KREATIF ANDA</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 </div>
 <script src="app.js" defer></script>
+<script src="chat.js" defer></script>
 </body>
 </html>
