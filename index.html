@@ -107,6 +107,16 @@
     <p class="media-status" id="audio-file-status" aria-live="polite">Belum ada file audio yang dipilih.</p>
     <label for="audio-voice">Pilih suara</label>
     <select id="audio-voice"><option value="">Suara bawaan perangkat</option></select>
+    <div class="voice-control">
+      <label for="audio-rate">Kecepatan bicara <output id="audio-rate-value">0.92×</output></label>
+      <input id="audio-rate" type="range" min="0.75" max="1.15" step="0.05" value="0.92">
+      <small>Lebih pelan biasanya terdengar lebih tenang.</small>
+    </div>
+    <div class="voice-control">
+      <label for="audio-pitch">Tinggi nada <output id="audio-pitch-value">1.04</output></label>
+      <input id="audio-pitch" type="range" min="0.85" max="1.20" step="0.05" value="1.04">
+      <small>Atur sesuai suara yang paling nyaman didengar.</small>
+    </div>
     <button class="secondary-button" id="audio-speak" type="button">▶ Dengarkan Naskah</button>
     <button class="secondary-button" id="audio-stop" type="button">■ Hentikan Suara</button>
     <p class="audio-status" id="audio-status" aria-live="polite"></p>
