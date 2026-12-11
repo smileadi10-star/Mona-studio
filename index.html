@@ -87,79 +87,81 @@
   <div class="page-intro">
     <span class="eyebrow">SOUND WORKSHOP</span>
     <h2>Audio Studio</h2>
-    <p>Siapkan dialog, narasi, dan dengarkan suara Mona.</p>
+    <p>Siapkan dialog, narasi, dan dengarkan suara Mona melalui mesin suara perangkat.</p>
   </div>
-
   <div class="workspace-card">
     <label for="audio-title">Nama audio / adegan</label>
     <input id="audio-title" placeholder="Contoh: Dialog Mona - Adegan 1">
-
     <label for="audio-script">Naskah dialog atau narasi</label>
     <textarea id="audio-script" placeholder="Mona: Kita harus melanjutkan perjalanan..."></textarea>
-
-    <button class="primary-button save-project" data-kind="Audio">
-      Simpan naskah audio →
-    </button>
-
+    <button class="primary-button save-project" data-kind="Audio" type="button">Simpan naskah audio →</button>
     <label for="audio-voice">Pilih suara</label>
-    <select id="audio-voice">
-      <option value="">Suara bawaan perangkat</option>
-    </select>
-
-    <button class="secondary-button" id="audio-speak" type="button">
-      ▶ Dengarkan Naskah
-    </button>
-
-    <button class="secondary-button" id="audio-stop" type="button">
-      ■ Hentikan Suara
-    </button>
-
-    <p id="audio-status" aria-live="polite"></p>
+    <select id="audio-voice"><option value="">Suara bawaan perangkat</option></select>
+    <button class="secondary-button" id="audio-speak" type="button">▶ Dengarkan Naskah</button>
+    <button class="secondary-button" id="audio-stop" type="button">■ Hentikan Suara</button>
+    <p class="audio-status" id="audio-status" aria-live="polite"></p>
   </div>
 </section>
 
+<section class="page" id="page-story">
+  <div class="page-intro">
+    <span class="eyebrow">STORY DEVELOPMENT</span>
+    <h2>Story Studio</h2>
+    <p>Tulis cerita pendek, sinopsis, karakter, dan dialog dalam satu tempat.</p>
+  </div>
+  <div class="workspace-card">
+    <label for="story-title">Judul cerita</label>
+    <input id="story-title" placeholder="Masukkan judul cerita">
+    <label for="story-content">Isi cerita / sinopsis</label>
+    <textarea id="story-content" placeholder="Tuliskan ide cerita, tokoh, konflik, dan akhir cerita..."></textarea>
+    <button class="primary-button save-project" data-kind="Cerita" type="button">Simpan cerita →</button>
+  </div>
+</section>
 
-      <section class="page" id="page-story">
-        <div class="page-intro"><span class="eyebrow">STORY DEVELOPMENT</span><h2>Story Studio</h2><p>Tulis cerita pendek, sinopsis, karakter, dan dialog dalam satu tempat.</p></div>
-        <div class="workspace-card">
-          <label for="story-title">Judul cerita</label><input id="story-title" placeholder="Masukkan judul cerita">
-          <label for="story-content">Isi cerita / sinopsis</label><textarea id="story-content" placeholder="Tuliskan ide cerita, tokoh, konflik, dan akhir cerita..."></textarea>
-          <button class="primary-button save-project"<label for="audio-voice">Pilih suara</label>
-<select id="audio-voice">
-  <option value="">Suara bawaan perangkat</option>
-</select>
+<section class="page" id="page-library">
+  <div class="page-intro"><span class="eyebrow">YOUR WORK</span><h2>Media Library</h2><p>Semua proyek yang kamu simpan di perangkat ini.</p></div>
+  <div class="library-toolbar">
+    <input id="project-search" placeholder="Cari proyek...">
+    <button class="secondary-button" id="export-data" type="button">Ekspor cadangan</button>
+    <label class="secondary-button import-label">Impor cadangan<input type="file" id="import-data" accept="application/json"></label>
+  </div>
+  <div class="project-list" id="all-projects"><div class="empty-state">Belum ada proyek tersimpan.</div></div>
+</section>
 
-<button class="secondary-button" id="audio-speak" type="button">
-  ▶ Dengarkan Naskah
-</button>
+<section class="page" id="page-tools">
+  <div class="page-intro"><span class="eyebrow">SYSTEM CENTER</span><h2>SDK &amp; Tools</h2><p>Informasi kemampuan kerangka dan komponen yang akan dikembangkan.</p></div>
+  <div class="tool-grid">
+    <div class="tool-card"><b>Web App</b><span class="tool-status ready">Aktif</span><p>HTML, CSS, dan JavaScript.</p></div>
+    <div class="tool-card"><b>Penyimpanan lokal</b><span class="tool-status ready">Aktif</span><p>Proyek tersimpan pada browser perangkat.</p></div>
+    <div class="tool-card"><b>Mode PWA</b><span class="tool-status ready">Diperbaiki</span><p>Manifest dan cache offline dasar.</p></div>
+    <div class="tool-card"><b>AI Generator</b><span class="tool-status pending">Belum terhubung</span><p>Menunggu pemilihan penyedia AI dan konfigurasi aman.</p></div>
+    <div class="tool-card"><b>Video Renderer</b><span class="tool-status pending">Tahap berikutnya</span><p>Belum tersedia pada kerangka awal.</p></div>
+    <div class="tool-card"><b>Audio Engine</b><span class="tool-status pending">Tahap berikutnya</span><p>Pembacaan naskah memakai fitur suara bawaan perangkat.</p></div>
+  </div>
+</section>
 
-<button class="secondary-button" id="audio-stop" type="button">
-  ■ Hentikan Suara
-</button>
+<section class="page" id="page-settings">
+  <div class="page-intro"><span class="eyebrow">PREFERENCES</span><h2>Pengaturan</h2><p>Atur pengalaman penggunaan Mona Studio.</p></div>
+  <div class="workspace-card settings-card">
+    <div class="setting-row">
+      <div><b>Mode Mona</b><small>Ganti tampilan status kerja online atau lokal.</small></div>
+      <button class="secondary-button" id="settings-mode" type="button">Ganti Mode</button>
+    </div>
+    <div class="setting-row">
+      <div><b>Cadangan proyek</b><small>Ekspor proyek sebelum membersihkan data browser.</small></div>
+      <button class="secondary-button" id="settings-export" type="button">Ekspor cadangan</button>
+    </div>
+    <div class="setting-row">
+      <div><b>Hapus semua proyek lokal</b><small>Tindakan ini menghapus proyek dari browser perangkat ini.</small></div>
+      <button class="danger-button" id="clear-data" type="button">Hapus data</button>
+    </div>
+  </div>
+</section>
 
-<p id="audio-status" aria-live="polite"></p> data-kind="Cerita">Simpan cerita →</button>
-        </div>
-      </section>
-
-      <section class="page" id="page-library">
-        <div class="page-intro"><span class="eyebrow">YOUR WORK</span><h2>Media Library</h2><p>Semua proyek yang kamu simpan di perangkat ini.</p></div>
-        <div class="library-toolbar"><input id="project-search" placeholder="Cari proyek..."><button class="secondary-button" id="export-data">Ekspor cadangan</button><label class="secondary-button import-label">Impor cadangan<input type="file" id="import-data" accept="application/json"></label></div>
-        <div class="project-list" id="all-projects"><div class="empty-state">Belum ada proyek tersimpan.</div></div>
-      </section>
-
-      <section class="page" id="page-tools">
-        <div class="page-intro"><span class="eyebrow">SYSTEM CENTER</span><h2>SDK & Tools</h2><p>Informasi kemampuan kerangka dan komponen yang akan dikembangkan.</p></div>
-        <div class="tool-grid">
-          <div class="tool-card"><b>Web App</b><span class="tool-status ready">Aktif</span><p>HTML, CSS, dan JavaScript.</p></div>
-          <div class="tool-card"><b>Penyimpanan lokal</b><span class="tool-status ready">Aktif</span><p>Proyek tersimpan pada browser perangkat.</p></div>
-          <div class="tool-card"><b>Mode PWA</b><span class="tool-status ready">Disiapkan</span><p>Manifest dan cache offline dasar.</p></div>
-          <div class="tool-card"><b>AI Generator</b><span class="tool-status pending">Belum terhubung</span><p>Menunggu pemilihan penyedia AI dan konfigurasi aman.</p></div>
-          <div class="tool-card"><b>Video Renderer</b><span class="tool-status pending">Tahap berikutnya</span><p>Belum tersedia pada kerangka awal.</p></div>
-          <div class="tool-card"><b>Audio Engine</b><span class="tool-status pending">Tahap berikutnya</span><p>Belum tersedia pada kerangka awal.</p></div>
-        </div>
-      </section>
-
-     = class="page" id="page-settings">
-        <div class="page-intro"><span class="eyebrow">PREFERENCES</span><h2>Pengaturan</h2><p>Atur pengalaman penggunaan Mona Studio.</p></div>
-        <div class="workspace-card settings-card">
-          <div class="setting-row"><div><b>Mode Mona</b><small>Online atau Offline (tampilan dan status kerja
+<footer>MONA STUDIO <span>•</span> RUANG KREATIF ANDA</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>
