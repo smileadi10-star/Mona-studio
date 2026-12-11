@@ -490,8 +490,12 @@ async function importBackup(event) {
       throw new Error("Tidak ada proyek valid di dalam cadangan.");
     }
 
-    const existingIds = new Set(projects.map((item) => item.id));
-    const newProjects = imported.filter((item) => !existingIds.has(item.id));
+    const seenIds = new Set(projects.map((item) => item.id));
+    const newProjects = imported.filter((item) => {
+      if (seenIds.has(item.id)) return false;
+      seenIds.add(item.id);
+      return true;
+    });
 
     if (!newProjects.length) {
       showToast("Semua proyek dari cadangan sudah ada.");
@@ -1116,8 +1120,8 @@ function bindEvents() {
   const scriptCount = $("audio-script-count");
   if (audioScript && scriptCount) {
     const updateScriptCount = () => {
-      scriptCount.textContent = audioScript.value.length.toLocaleString("id-ID") + " / 1.000 karakter";
-      scriptCount.classList.toggle("over-limit", audioScript.value.length > 1000);
+      scriptCount.textContent = audioScript.value.length.toLocaleString("id-ID") + " karakter";
+      scriptCount.classList.remove("over-limit");
     };
     audioScript.addEventListener("input", updateScriptCount);
     updateScriptCount();
