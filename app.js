@@ -147,6 +147,12 @@ function toggleMode() {
   setMode(currentMode === "online" ? "offline" : "online");
 }
 
+// Shared mode API for modules that must respect the app network boundary.
+window.MONA_APP_MODE = Object.freeze({
+  get: () => currentMode,
+  set: setMode
+});
+
 // ==========================================
 // NAVIGATION
 // ==========================================
