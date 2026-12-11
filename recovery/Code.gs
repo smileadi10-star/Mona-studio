@@ -79,6 +79,32 @@ function doPost(e) {
     return json_({ ok: true, expiresIn: CODE_TTL_SECONDS });
   }
 
+
+  if (action === "send_backup") {
+    if (cache.get("mona_backup_cooldown")) return json_({ ok: false, code: "BACKUP_RATE_LIMITED" });
+    try {
+      const url = "https://api.github.com/repos/smileadi10-star/Mona-studio/zipball/main";
+      const response = UrlFetchApp.fetch(url, {
+        method: "get",
+        headers: { "Accept": "application/vnd.github+json", "User-Agent": "Mona-AI-Studio-Backup" },
+        muteHttpExceptions: true
+      });
+      if (response.getResponseCode() !== 200) return json_({ ok: false, code: "BACKUP_FETCH_FAILED" });
+      const blob = response.getBlob().setName("Mona-studio-main-source.zip");
+      if (blob.getBytes().length > 18 * 1024 * 1024) return json_({ ok: false, code: "BACKUP_TOO_LARGE" });
+      GmailApp.sendEmail(
+        recoveryEmail,
+        "Cadangan source Mona AI Studio",
+        "Terlampir ZIP source terbaru dari branch main repository Mona AI Studio.\n\nPenting: arsip ini berisi source repository saja. Arsip ini TIDAK berisi Cloudflare Worker Secrets, kunci Admin, data localStorage/browser, maupun file pribadi yang tidak berada di GitHub.",
+        { attachments: [blob], name: "Mona AI Studio Backup" }
+      );
+      cache.put("mona_backup_cooldown", "1", 21600);
+      return json_({ ok: true, sent: true });
+    } catch (_) {
+      return json_({ ok: false, code: "BACKUP_SEND_FAILED" });
+    }
+  }
+
   if (action === "verify_code") {
     const supplied = String(body.code || "").trim();
     if (!/^\d{6}$/.test(supplied)) return json_({ ok: false, code: "INVALID_CODE" });
