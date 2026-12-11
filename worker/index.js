@@ -105,19 +105,30 @@ async function handleAdminRecovery(request,env,origin,action) {
   }
   return json({error:"Endpoint tidak ditemukan."},404,origin,env);
 }
+
+async function adminAuthorized(request,env) {
+  const expected=env.ADMIN_API_TOKEN;
+  const sessionConfigured=typeof env.ADMIN_SESSION_SECRET==="string"&&env.ADMIN_SESSION_SECRET.length>=32;
+  const auth=request.headers.get("Authorization")||"";
+  const match=auth.match(/^Bearer\\s+(.+)$/i);
+  const token=match?match[1]:"";
+  const staticValid=typeof expected==="string"&&expected.length>=32&&await constantTimeTokenMatch(token,expected);
+  return staticValid||(!staticValid&&sessionConfigured&&await validAdminSession(token,env));
+}
+async function handleAdminBackup(request,env,origin) {
+  if(request.method!=="POST") return json({error:"Metode tidak didukung."},405,origin,env);
+  if(!await adminAuthorized(request,env)) return json({error:"Akses Admin ditolak.",code:"ADMIN_UNAUTHORIZED"},401,origin,env);
+  const result=await recoveryCall(env,"send_backup");
+  if(!result.ok) return json({error:"Cadangan belum dapat dikirim.",code:result.code},result.code==="RECOVERY_NOT_CONFIGURED"?503:result.code==="BACKUP_RATE_LIMITED"?429:502,origin,env);
+  return json({ok:true,sent:true,message:"Cadangan source repository telah dikirim ke email pemulihan."},200,origin,env);
+}
 async function handleAdmin(request, env, origin) {
   if (request.method !== "GET" || new URL(request.url).pathname !== "/api/admin/status") {
     return json({ error: "Endpoint Admin tidak ditemukan." }, 404, origin, env);
   }
-  const expected = env.ADMIN_API_TOKEN;
   const sessionConfigured = typeof env.ADMIN_SESSION_SECRET === "string" && env.ADMIN_SESSION_SECRET.length >= 32;
-  if (!(typeof expected === "string" && expected.length >= 32) && !sessionConfigured) return json({ error: "Autentikasi Admin belum dikonfigurasi.", code: "ADMIN_AUTH_NOT_CONFIGURED" }, 503, origin, env);
-  const authorization = request.headers.get("Authorization") || "";
-  const match = authorization.match(/^Bearer\s+(.+)$/i);
-  const token = match ? match[1] : "";
-  const staticValid = typeof expected === "string" && expected.length >= 32 && await constantTimeTokenMatch(token, expected);
-  const sessionValid = !staticValid && sessionConfigured && await validAdminSession(token, env);
-  if (!staticValid && !sessionValid) return json({ error: "Akses Admin ditolak.", code: "ADMIN_UNAUTHORIZED" }, 401, origin, env);
+  if (!(typeof env.ADMIN_API_TOKEN === "string" && env.ADMIN_API_TOKEN.length >= 32) && !sessionConfigured) return json({ error: "Autentikasi Admin belum dikonfigurasi.", code: "ADMIN_AUTH_NOT_CONFIGURED" }, 503, origin, env);
+  if (!await adminAuthorized(request, env)) return json({ error: "Akses Admin ditolak.", code: "ADMIN_UNAUTHORIZED" }, 401, origin, env);
   return json({
     ok: true,
     service: "Mona AI Admin API",
@@ -218,6 +229,10 @@ export default {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
       return json({ ok: true, service: "Mona AI Gateway", chatConfigured: Boolean(env.AI && typeof env.AI.run === "function"), creativeEngines: readCreativeStatus(env) }, 200, origin, env);
+    }
+    if (url.pathname === "/api/admin/backup/email") {
+      if (!allowed(request.headers.get("CF-Connecting-IP") || "unknown")) return json({ error: "Terlalu banyak permintaan. Coba lagi sebentar." }, 429, origin, env);
+      return handleAdminBackup(request, env, origin);
     }
     if (url.pathname === "/api/admin/recovery/request" || url.pathname === "/api/admin/recovery/verify") {
       if (!allowed(request.headers.get("CF-Connecting-IP") || "unknown")) return json({ error: "Terlalu banyak permintaan. Coba lagi sebentar." }, 429, origin, env);
