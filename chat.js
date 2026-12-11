@@ -38,7 +38,7 @@
       const title = document.createElement("b");
       title.textContent = "Selamat datang. Saya Mona.";
       const paragraph = document.createElement("p");
-      paragraph.textContent = "Mode lokal siap. Saya dapat membantu melalui panduan dan fungsi dasar tanpa mengirim pesan ke layanan AI eksternal.";
+      paragraph.textContent = isOfflineMode() ? "Mode Offline aktif. Saya dapat membantu melalui panduan dan fungsi dasar secara lokal." : (navigator.onLine && endpoint ? "Mode Online aktif. Pesan Anda akan diproses melalui Mona AI Gateway." : "Gateway belum dapat digunakan. Fungsi lokal tetap tersedia.");
       copy.append(title, paragraph);
       welcome.append(avatar, copy);
       box.append(welcome);
@@ -74,9 +74,31 @@
     const input = $("chat-input");
     if (button) {
       button.disabled = value;
-      button.textContent = value ? "Mona menyiapkan..." : "Kirim pesan ↑";
+      button.textContent = value ? "Mona sedang menyiapkan..." : "Kirim pesan ↑";
     }
     if (input) input.disabled = value;
+    const clear = $("chat-clear");
+    if (clear) clear.disabled = value;
+    const modeToggle = $("mode-toggle");
+    if (modeToggle) modeToggle.disabled = value;
+  }
+
+  function syncChatMode() {
+    const note = $("chat-local-note");
+    if (isOfflineMode()) {
+      if (note) note.textContent = "Mode Offline: pesan diproses secara lokal dan tidak dikirim ke Mona AI Gateway.";
+      status("Mode Offline aktif · Gateway tidak digunakan");
+    } else if (!navigator.onLine) {
+      if (note) note.textContent = "Koneksi internet tidak tersedia. Pesan akan diproses secara lokal.";
+      status("Tidak ada internet · fungsi lokal tersedia", true);
+    } else if (!endpoint) {
+      if (note) note.textContent = "Gateway belum dikonfigurasi. Hanya fungsi lokal yang tersedia.";
+      status("Gateway belum dikonfigurasi", true);
+    } else {
+      if (note) note.textContent = "Mode Online: pesan percakapan dikirim ke Mona AI Gateway untuk diproses.";
+      status("Mode Online · Gateway dikonfigurasi; respons diverifikasi saat pesan dikirim");
+    }
+    if (!history.length) render();
   }
 
   function localReply(message) {
@@ -125,17 +147,29 @@
   }
 
   async function askGateway(userMessage) {
-    // Offline is a hard network boundary: do not call fetch or the AI gateway.
-    if (isOfflineMode() || !endpoint) {
+    // Offline and disconnected states must never attempt a Gateway request.
+    if (isOfflineMode() || !navigator.onLine || !endpoint) {
       add("assistant", localReply(userMessage));
-      status("Mode lokal aktif · tanpa pengiriman ke AI Gateway");
+      syncChatMode();
       return;
     }
 
-    const messages = history.filter(x => x.role === "user" || x.role === "assistant")
-      .slice(-12).map(x => ({ role: x.role, text: x.text }));
+    // Keep the latest messages while staying safely below the Worker 24 KB body limit.
+    const recent = history.filter(x => x.role === "user" || x.role === "assistant").slice(-12);
+    const encoder = new TextEncoder();
+    const messages = [];
+    let remainingBytes = 18000;
+    for (let i = recent.length - 1; i >= 0; i--) {
+      const item = { role: recent[i].role, text: recent[i].text };
+      const size = encoder.encode(JSON.stringify(item)).length + 2;
+      if (messages.length && size > remainingBytes) break;
+      if (size > remainingBytes) continue;
+      messages.unshift(item);
+      remainingBytes -= size;
+    }
+
     setBusy(true);
-    status("Menghubungkan ke Mona Core...");
+    status("Menghubungkan ke Mona AI Gateway...");
     try {
       const response = await fetch(endpoint.replace(/\/$/, "") + "/api/chat", {
         method: "POST",
@@ -146,13 +180,13 @@
       if (!response.ok) throw new Error(data.error || "Gateway menolak permintaan (" + response.status + ").");
       if (typeof data.reply !== "string" || !data.reply.trim()) throw new Error("Gateway mengirim jawaban kosong.");
       add("assistant", data.reply.trim());
-      status("Terhubung · " + (data.model || "Mona Core"));
+      status("Terhubung · " + (data.model || "Mona AI Gateway"));
     } catch (error) {
       console.error("Mona Gateway:", error);
       const detail = String(error?.message || "Kesalahan jaringan tidak diketahui.").slice(0, 240);
       add("system", "Koneksi AI gagal: " + detail + ". Pesan ini tidak dikirim ulang otomatis; Mona beralih ke jawaban lokal.");
       add("assistant", localReply(userMessage));
-      status("Mode lokal · " + detail, true);
+      status("Gateway bermasalah · respons lokal digunakan", true);
     } finally {
       setBusy(false);
       $("chat-input")?.focus();
@@ -165,9 +199,10 @@
     const clear = $("chat-clear");
     if (!form || !input || !clear) return;
 
-    status(isOfflineMode()
-      ? "Mode lokal aktif · gateway diblokir"
-      : endpoint ? "Gateway dikonfigurasi · siap diuji" : "Mode lokal aktif · tanpa API");
+    syncChatMode();
+    window.addEventListener("mona:modechange", syncChatMode);
+    window.addEventListener("online", syncChatMode);
+    window.addEventListener("offline", syncChatMode);
     form.addEventListener("submit", async event => {
       event.preventDefault();
       const message = input.value.trim();
