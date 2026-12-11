@@ -17,6 +17,7 @@ CHAT_MODEL = "@cf/zai-org/glm-4.7-flash"
 # CREATIVE_TIMEOUT_MS = "60000"
 
 # Store provider credentials as Worker secrets, never in the PWA:
+# npx wrangler secret put ADMIN_API_TOKEN  (minimum 32 characters; keep private)
 # npx wrangler secret put IMAGE_API_KEY
 # npx wrangler secret put AUDIO_API_KEY
 # npx wrangler secret put VIDEO_API_KEY
