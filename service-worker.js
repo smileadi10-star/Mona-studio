@@ -1,10 +1,8 @@
 "use strict";
 
-/* Bump this version whenever frontend assets/config change so installed PWAs
- * discard stale JavaScript and load the current gateway configuration.
- */
-const CACHE_NAME = "mona-ai-studio-v19";
-const FILES_TO_CACHE = [
+/* Bump this version whenever a cached frontend asset changes. */
+const CACHE_NAME = "mona-ai-studio-v20";
+const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
@@ -20,58 +18,67 @@ const FILES_TO_CACHE = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(FILES_TO_CACHE))
-  );
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(APP_SHELL);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key.startsWith("mona-ai-studio-") && key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key.startsWith("mona-ai-studio-") && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  const url = new URL(event.request.url);
+  const request = event.request;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (event.request.mode === "navigate") {
-    event.respondWith(
-      fetch(event.request).then(response => {
-        if (response && response.ok && response.type === "basic") {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          cache.put(request, response.clone());
         }
         return response;
-      }).catch(() =>
-        caches.match(event.request).then(cached => cached || caches.match("./index.html"))
-      )
-    );
+      } catch {
+        return (await caches.match(request)) ||
+          (await caches.match("./index.html")) ||
+          new Response("Mona Studio belum tersedia di cache. Buka aplikasi sekali saat online.", {
+            status: 503,
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          });
+      }
+    })());
     return;
   }
 
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(response => {
-        if (response && response.ok && response.type === "basic") {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-        }
-        return response;
-      }).catch(() => new Response("Koneksi tidak tersedia.", {
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+
+    try {
+      const response = await fetch(request);
+      if (response.ok && response.type === "basic") {
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(request, response.clone());
+      }
+      return response;
+    } catch {
+      return new Response("Koneksi tidak tersedia.", {
         status: 503,
         headers: { "Content-Type": "text/plain; charset=utf-8" }
-      }));
-    })
-  );
+      });
+    }
+  })());
 });
