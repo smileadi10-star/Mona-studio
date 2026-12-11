@@ -116,7 +116,7 @@ This initial adapter contract assumes a provider accepting a Bearer token and JS
 
 `GET /health` reports only whether each engine has its endpoint and secret configured; it does not claim that a provider is reachable or that generation succeeded. Requests are size-limited, prompt-validated, origin-checked, rate-limited best-effort per Worker isolate, and timed out. Provider calls may incur charges; do not add provider credentials or activate a paid provider without owner approval.
 
-This is backend scaffolding only. The public PWA still has no generation UI connected to these routes, no provider credentials are configured, and no image/audio/video generation is active yet. Next: select one approved provider with a suitable free/low-cost allowance, implement its exact adapter, then connect and test one engine at a time.
+This generic adapter scaffolding now applies to Audio and Video only. Image generation has a separate Cloudflare Workers AI implementation and is connected to the public PWA through Image Studio. Audio/TTS and Video remain inactive until a suitable provider and its exact adapter are approved, configured, and tested.
 
 
 ## Image Engine milestone — FLUX.1 Schnell
