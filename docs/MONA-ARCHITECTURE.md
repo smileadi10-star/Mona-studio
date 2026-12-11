@@ -1,9 +1,19 @@
 # Mona AI Studio — modular architecture
 
-## Current milestone: Mona Chat shell
+## Historical starting point: Mona Chat shell
 
-This repository is a static PWA hosted on GitHub Pages. The chat page added in this milestone is an interface prototype with local-only conversation history. It does not send messages to an AI model and must not be presented as a functioning AI assistant yet.
+This section records the original prototype stage, when the chat page had local-only conversation history and did not yet send messages to an AI model. It is historical and superseded by the implementation update below.
 
+## Current implementation update — 2026-12-11
+
+- The static web PWA is hosted on GitHub Pages and connects Mona Chat to a Cloudflare Worker through the public `chatEndpoint` in `config.js`.
+- The Worker handles `POST /api/chat` using the Cloudflare Workers AI binding and configured chat model. The owner has confirmed that Mona Chat now returns AI answers in the opened app.
+- Chat history remains in browser localStorage; there is no server-side conversation database or cross-device synchronization.
+- Image generation has a configured frontend route and Cloudflare Workers AI implementation, but an actual generated image has not yet been confirmed.
+- Audio/TTS and Video are not configured. Their provider-neutral routes are scaffolding only.
+- The installed APK-specific build/configuration is not represented by native Android project files in this repository and must be checked separately if it is a distinct wrapper/build.
+- PWA installation and offline launch still require testing on the owner's Android device.
+- Important Online/Offline note: the current web `chat.js` sends to the configured chat gateway whenever `chatEndpoint` is present. The app's mode label/toggle must not be assumed to block network requests until an explicit OFF guard is implemented and tested.
 ## Target architecture
 
 - Web client (GitHub Pages): navigation, studio interfaces, chat interface, local drafts, and media preview.
