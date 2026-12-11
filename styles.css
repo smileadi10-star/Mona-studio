@@ -794,3 +794,41 @@ footer span{
   color: var(--muted);
   font-size: 10px;
 }
+
+
+/* Canva AI Voice workflow */
+.script-meta{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  color:var(--muted);
+  font-size:10px;
+}
+.script-meta #audio-script-count{color:var(--cyan);font-weight:700}
+.script-meta #audio-script-count.over-limit{color:var(--gold)}
+.canva-voice-panel{
+  display:grid;
+  gap:12px;
+  padding:16px;
+  border:1px solid #3b5575;
+  border-radius:12px;
+  background:linear-gradient(145deg,#1b2d47,#192338);
+}
+.canva-voice-panel h3{
+  margin:6px 0;
+  font:700 16px Manrope,sans-serif;
+}
+.canva-voice-panel p{
+  margin:0;
+  color:#b7c7dc;
+  font-size:11px;
+  line-height:1.6;
+}
+.canva-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.canva-actions .primary-button{margin:0}
+.canva-link{display:inline-flex;align-items:center;text-decoration:none}
+.canva-voice-panel .canva-steps{
+  padding-top:10px;
+  border-top:1px solid var(--line);
+}
