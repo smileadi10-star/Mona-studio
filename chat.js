@@ -36,9 +36,9 @@
       avatar.textContent = "M";
       const copy = document.createElement("div");
       const title = document.createElement("b");
-      title.textContent = "Halo, aku Mona.";
+      title.textContent = "Selamat datang. Saya Mona.";
       const paragraph = document.createElement("p");
-      paragraph.textContent = "Mode lokal siap. Aku bisa membantu lewat panduan dan pola kerja sederhana tanpa mengirim pesan ke layanan luar.";
+      paragraph.textContent = "Mode lokal siap. Saya dapat membantu melalui panduan dan fungsi dasar tanpa mengirim pesan ke layanan AI eksternal.";
       copy.append(title, paragraph);
       welcome.append(avatar, copy);
       box.append(welcome);
@@ -86,38 +86,38 @@
     const name = identity?.name || "Mona";
 
     if (/^(hai|halo|hello|hi|pagi|siang|sore|malam|assalamualaikum)[!. ]*$/i.test(lower)) {
-      return "Halo juga! 😊 Aku " + name + ". Mode lokal sedang aktif, jadi percakapan tetap tersimpan di perangkat dan tidak dikirim ke layanan AI luar. Mau kita kerjakan apa hari ini?";
+      return "Halo, selamat datang. Saya " + name + ". Mode lokal sedang aktif. Percakapan disimpan pada perangkat ini dan tidak dikirim ke layanan AI eksternal. Ada hal yang ingin Anda kerjakan hari ini?";
     }
 
     if (/(siapa kamu|kamu siapa|identitas|profil mona)/i.test(lower)) {
-      return "Aku " + name + ", " + (identity?.role || "asisten dan rekan kreatif") + ". Kepribadianku ramah, cerdas, tenang, teliti, dan sedikit humoris. Aku mengikuti identitas Mona Core. Saat ini aku berjalan dalam mode lokal sederhana, belum memakai model AI mandiri.";
+      return "Saya " + name + ", " + (identity?.role || "asisten dan rekan kreatif") + ". Saya dirancang untuk bersikap ramah, cerdas, tenang, teliti, dan profesional. Saya mengikuti identitas Mona Core. Saat ini saya berjalan dalam mode lokal sederhana dan belum menggunakan model AI mandiri.";
     }
 
     if (/(status|sudah terhubung|koneksi|online|offline|api|gateway)/i.test(lower)) {
-      return "Status Mona saat ini:\n• Chat lokal: aktif.\n• Riwayat percakapan: disimpan di browser perangkat ini.\n• API Key dan kartu pembayaran: tidak diperlukan untuk mode ini.\n• Model AI Online: belum dihubungkan.\n• Voice dan generator gambar/video: masih tahap pembaruan.\n\nJadi fungsi dasar bisa dipakai, tetapi kemampuan memahami pertanyaan bebas masih terbatas sampai model AI yang aman tersedia.";
+      return "Status Mona saat ini:\n• Mode aktif: Offline (pemrosesan lokal).\n• Riwayat percakapan: disimpan pada browser perangkat ini.\n• Mona AI Gateway: endpoint telah dikonfigurasi dan dapat digunakan saat Mode Online.\n• Generator gambar: jalur Cloudflare Workers AI tersedia; hasil perlu diuji dari Studio.\n• Audio AI dan Video AI: belum dikonfigurasi.\n• Suara bawaan perangkat: tersedia jika didukung browser.\n\nMode Offline tidak mengirim pesan ke gateway. Untuk memakai layanan AI yang telah tersedia, aktifkan Mode Online.";
     }
 
     if (/(buat|tulis|susun).*(cerita|sinopsis|naskah|dialog)/i.test(lower) || /(cerita|sinopsis|naskah|dialog)/i.test(lower)) {
-      return "Siap, kita susun bahan ceritanya. Kerangka yang bisa dipakai:\n\nJudul:\nGenre dan suasana:\nTokoh utama:\nTujuan tokoh:\nKonflik:\nAdegan pembuka:\nDialog penting:\nAkhir cerita:\n\nKirim ide mentahmu, nanti kita rapikan bertahap. Catatan: mode lokal ini memberi kerangka bantuan, belum menghasilkan penulisan bebas seperti model AI.";
+      return "Baik, saya dapat membantu menyusun bahan cerita. Berikut kerangka yang dapat digunakan:\n\nJudul:\nGenre dan suasana:\nTokoh utama:\nTujuan tokoh:\nKonflik:\nAdegan pembuka:\nDialog penting:\nAkhir cerita:\n\nSilakan kirim ide awal Anda. Kita dapat merapikannya secara bertahap. Catatan: mode lokal ini menyediakan kerangka bantuan, belum menghasilkan penulisan bebas seperti model AI.";
     }
 
     if (/(prompt|gambar|ilustrasi|visual)/i.test(lower)) {
-      return "Untuk menyiapkan prompt gambar, gunakan susunan ini:\n\nSubjek utama + ciri visual + aksi + lokasi + pencahayaan + suasana + gaya visual + komposisi + rasio gambar.\n\nJika memakai Mona, pertahankan identitas visual resminya: rambut hitam panjang berkilau, mata cokelat besar, bunga biru-putih, dan kimono biru tua bermotif sakura biru-putih. Mesin pembuat gambar belum aktif di versi ini.";
+      return "Untuk menyiapkan prompt gambar, gunakan susunan berikut:\n\nSubjek utama + ciri visual + aksi + lokasi + pencahayaan + suasana + gaya visual + komposisi + rasio gambar.\n\nJika menggunakan karakter Mona, pertahankan identitas visual resminya: rambut hitam panjang berkilau, mata cokelat besar, hiasan bunga biru-putih, dan kimono biru tua bermotif sakura biru-putih. Jalur generator gambar telah tersedia melalui Cloudflare Workers AI pada Mode Online. Mode Offline hanya menyiapkan prompt.";
     }
 
     if (/(video|adegan|scene|kamera|storyboard)/i.test(lower)) {
-      return "Kita bisa menyiapkan rencana video dengan format:\n\nAdegan 1 — lokasi dan waktu:\nAksi tokoh:\nDialog/narasi:\nGerakan kamera:\nSuasana dan pencahayaan:\nDurasi perkiraan:\nTransisi ke adegan berikutnya.\n\nStudio saat ini membantu menyimpan rencana; renderer video AI belum terhubung.";
+      return "Kita dapat menyiapkan rencana video dengan format berikut:\n\nAdegan 1 — lokasi dan waktu:\nAksi tokoh:\nDialog/narasi:\nGerakan kamera:\nSuasana dan pencahayaan:\nDurasi perkiraan:\nTransisi ke adegan berikutnya.\n\nStudio saat ini dapat menyimpan rencana produksi dan memutar file video lokal. Generator video AI belum terhubung.";
     }
 
     if (/(audio|suara|voice|bicara|tts)/i.test(lower)) {
-      return "Audio Studio sudah bisa menyimpan naskah, memutar file audio lokal, dan memakai suara bawaan perangkat jika browser mendukungnya. Suara neural yang lebih alami belum diaktifkan. Kita jadikan itu pembaruan setelah fondasi utama stabil.";
+      return "Audio Studio dapat menyimpan naskah, memutar file audio lokal, dan membacakan teks menggunakan mesin suara bawaan perangkat jika browser mendukungnya. Layanan Audio AI/TTS eksternal belum dikonfigurasi. Pengaktifan layanan tersebut menunggu pemilihan penyedia dan persetujuan biaya.";
     }
 
     if (/(bantu|fitur|bisa apa|cara pakai|mulai)/i.test(lower)) {
-      return "Aku bisa membantu melalui fungsi dasar Mona Studio:\n1. Menyusun kerangka cerita dan dialog.\n2. Menyiapkan struktur prompt gambar.\n3. Membuat kerangka adegan video.\n4. Menyiapkan naskah audio.\n5. Menjelaskan status fitur dan cara memakai Studio.\n\nKetik topik yang ingin dikerjakan. Untuk jawaban bebas dan penalaran lebih luas, kita perlu menambahkan model AI nanti.";
+      return "Saya dapat membantu melalui fungsi Mona Studio yang tersedia:\n1. Menyusun kerangka cerita dan dialog.\n2. Menyiapkan struktur prompt gambar.\n3. Membuat kerangka adegan video.\n4. Menyiapkan naskah audio.\n5. Menjelaskan status fitur dan cara menggunakan Studio.\n\nSilakan sampaikan pekerjaan yang ingin Anda mulai. Untuk bantuan berbasis AI, aktifkan Mode Online.";
     }
 
-    return "Pesanmu sudah tersimpan. 😊 Saat ini aku berjalan dalam mode lokal sederhana, bukan model AI penuh, jadi belum bisa memahami semua pertanyaan atau membuat jawaban bebas.\n\nCoba minta bantuan untuk kerangka cerita, prompt gambar, rencana adegan video, naskah audio, atau ketik “fitur” untuk melihat kemampuan yang tersedia. Pesanmu tidak dikirim ke layanan luar.";
+    return "Pesan Anda telah tersimpan. Saat ini saya berjalan dalam mode lokal sederhana, bukan model AI penuh. Karena itu, kemampuan memahami pertanyaan umum dan menyusun jawaban bebas masih terbatas.\n\nSaya dapat membantu menyiapkan kerangka cerita, prompt gambar, rencana adegan video, dan naskah audio. Ketik “fitur” untuk melihat kemampuan yang tersedia. Pesan Anda tidak dikirim ke layanan AI eksternal.";
   }
 
   function isOfflineMode() {
@@ -178,15 +178,15 @@
       // Exact natural-language commands switch modes locally, without a gateway request.
       if (/^mona\s+off$/i.test(message)) {
         window.MONA_APP_MODE?.set?.("offline");
-        add("assistant", "Mona OFF. Mode Offline aktif. Pesan berikutnya diproses secara lokal dan tidak dikirim ke AI Gateway.");
+        add("assistant", "Mona OFF. Mode Offline telah diaktifkan. Pesan berikutnya diproses secara lokal dan tidak dikirim ke AI Gateway.");
         status("Mode lokal aktif · gateway diblokir");
         return;
       }
       if (/^mona\s+on$/i.test(message)) {
         window.MONA_APP_MODE?.set?.("online");
         add("assistant", endpoint
-          ? "Mona ON. Mode Online aktif. Pesan berikutnya dapat menggunakan AI Gateway."
-          : "Mona ON. Mode Online dipilih, tetapi endpoint AI belum dikonfigurasi. Aku tetap memakai jawaban lokal.");
+          ? "Mona ON. Mode Online telah diaktifkan. Pesan berikutnya dapat menggunakan AI Gateway."
+          : "Mona ON. Mode Online telah dipilih, tetapi endpoint AI belum dikonfigurasi. Untuk sementara, saya tetap menggunakan jawaban lokal.");
         status(endpoint ? "Mode Online · gateway tersedia" : "Mode Online · endpoint belum tersedia");
         return;
       }
