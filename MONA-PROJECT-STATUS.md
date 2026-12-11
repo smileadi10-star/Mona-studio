@@ -54,7 +54,7 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - `videoEndpoint`: blank — no approved video provider configured.
 
 ### Next actions
-1. Retest chat stability with several prompts and verify that Chat OFF truly prevents requests to the AI Gateway; the current web chat.js sends to the configured gateway whenever the endpoint exists, so the Online/Offline mode label alone must not be treated as a confirmed network lock. Check the separate APK command-control behavior too.
+1. Web Online/Offline network gating has been patched: chat now checks the app mode before calling the gateway, and exact chat commands “Mona OFF” / “Mona ON” switch the local mode. This is a source-code change only; verify on the live web app with network inspection before marking the behavior tested. Check the separate APK command-control behavior too.
 2. Generate one small test image and confirm a valid image result; the Worker route and frontend adapter are present, but output is not yet verified.
 3. Test PWA installation, home-screen icon, update, and airplane-mode launch on Android.
 4. Verify the source-backup archive can be downloaded and restored. The artifact exists, but restore has not been tested.
@@ -81,7 +81,7 @@ This confirms Worker availability and bindings/configuration only. The owner has
 
 ## Owner testing and remaining scope — 2026-12-11
 
-- Owner reports that Mona Chat now answers in the opened app and that the Chat ON/OFF command behavior appears normal. Treat this as owner-reported device testing; do not infer that every APK integration path or network-gating behavior is verified from repository code alone.
+- Owner reports that Mona Chat now answers in the opened app and that the Chat ON/OFF command behavior appears normal. A subsequent source review found that the web chat did not enforce Offline mode before fetch. The web source has now been patched to gate gateway requests and recognize exact “Mona OFF” / “Mona ON” chat commands. Live network-block verification and separate APK verification are still pending.
 - The latest GitHub Pages deployment run 48764859893 completed successfully.
 - The latest CodeQL run 48764812229 completed successfully.
 - The source backup artifact is present, but it has not been downloaded or restored in a test.
@@ -122,3 +122,11 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Never request or expose passwords, API tokens, or other secrets in chat.
 - Be explicit about what is committed, deployed, and tested. A successful upload is not the same as a successful deployment.
 - Project documentation should capture milestones, decisions, configurations, tools, and verified results — not repetitive drag-and-drop or copy/paste troubleshooting.
+
+
+## Online / Offline network boundary patch — 2026-12-11
+
+- `app.js` exposes a small mode API so other frontend modules can read and change the same persisted app mode.
+- `chat.js` now checks the current mode before any gateway request. Offline mode uses local replies and does not call `fetch` for chat.
+- Exact chat commands `Mona OFF` and `Mona ON` switch the app mode locally and are acknowledged without sending those command messages to the gateway.
+- This is a source-level safeguard, not yet a verified live network test. Confirm by testing in the published web app and inspecting Network requests. The separate APK build is not included in this repository and remains unverified.
