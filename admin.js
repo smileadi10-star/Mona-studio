@@ -69,6 +69,26 @@
       if (button) button.disabled = false;
     }
   }
+  async function sendSourceBackup() {
+    const button = $("admin-backup-email");
+    if (!sessionToken) return status("Sesi Admin tidak aktif. Verifikasi akses terlebih dahulu.", true);
+    if (button) button.disabled = true;
+    status("Menyiapkan dan mengirim arsip source ke email pemulihan…");
+    try {
+      const response = await fetch(apiBase() + "/api/admin/backup/email", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + sessionToken },
+        cache: "no-store"
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.ok !== true) throw new Error(data.code === "BACKUP_RATE_LIMITED" ? "Backup sudah diminta baru-baru ini. Coba lagi beberapa jam lagi." : data.error || "Pengiriman backup gagal.");
+      status("Permintaan backup berhasil. Periksa email pemulihan. Arsip ini berisi source GitHub, bukan secrets atau data browser.");
+    } catch (error) {
+      status(error.message || "Pengiriman backup gagal.", true);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
   async function requestRecoveryCode() {
     const button = $("admin-request-code");
     if (!navigator.onLine) return status("Koneksi internet diperlukan untuk pemulihan.", true);
@@ -129,6 +149,7 @@
 
   $("admin-connect")?.addEventListener("click", connectAdmin);
   $("admin-request-code")?.addEventListener("click", requestRecoveryCode);
+  $("admin-backup-email")?.addEventListener("click", sendSourceBackup);
   $("admin-verify-code")?.addEventListener("click", verifyRecoveryCode);
   $("admin-lock")?.addEventListener("click", lockPanel);
   $("admin-token")?.addEventListener("keydown", (event) => { if (event.key === "Enter") connectAdmin(); });
