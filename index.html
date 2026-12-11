@@ -96,8 +96,8 @@
           <div class="audio-generation-panel">
             <span class="eyebrow">MONA VIDEO ENGINE · BETA</span>
             <h3>Generate video AI</h3>
-            <p>Kirim judul dan rencana adegan ke backend Mona. Penyedia video belum dipilih atau dikonfigurasi; tombol akan aktif setelah endpoint resmi dipasang.</p>
-            <button class="primary-button" id="generate-video" type="button">✦ Generate video AI</button>
+            <p>Generator Video AI belum dikonfigurasi. Anda tetap dapat menyusun rencana adegan dan memutar video dari perangkat.</p>
+            <button class="primary-button" id="generate-video" type="button" disabled>Video AI belum tersedia</button>
             <p class="media-status" id="video-generation-status" aria-live="polite">Backend video menunggu konfigurasi penyedia.</p>
             <div class="generated-audio-panel" id="generated-video-panel" hidden>
               <video id="generated-video" controls playsinline preload="metadata"></video>
@@ -141,8 +141,8 @@
     <div class="audio-generation-panel">
       <span class="eyebrow">MONA AUDIO ENGINE · BETA</span>
       <h3>Generate audio AI</h3>
-      <p>Ubah naskah menjadi file audio melalui backend Mona. Mesin eksternal belum aktif sampai penyedia TTS yang mendukung Bahasa Indonesia dipilih dan dikonfigurasi.</p>
-      <button class="primary-button" id="generate-audio" type="button">✦ Generate audio AI</button>
+      <p>Audio AI/TTS belum aktif karena penyedia belum dikonfigurasi. Simpan naskah, gunakan suara bawaan perangkat, atau impor file audio lokal.</p>
+      <button class="primary-button" id="generate-audio" type="button" disabled>Audio AI belum tersedia</button>
       <p class="media-status" id="audio-generation-status" aria-live="polite">Backend audio menunggu konfigurasi penyedia.</p>
       <div class="generated-audio-panel" id="generated-audio-panel" hidden>
         <audio id="generated-audio" controls preload="metadata"></audio>
@@ -205,7 +205,7 @@
     <div class="tool-card"><b>Penyimpanan lokal</b><span class="tool-status ready">Aktif</span><p>Proyek tersimpan pada browser perangkat.</p></div>
     <div class="tool-card"><b>Mode PWA</b><span class="tool-status ready">Diperbaiki</span><p>Manifest dan cache offline dasar.</p></div>
     <div class="tool-card"><b>Mona AI Gateway</b><span class="tool-status ready">Terhubung</span><p>Chat Online melalui Cloudflare Workers AI.</p></div>
-    <div class="tool-card"><b>Image Generator</b><span class="tool-status ready">Jalur tersedia</span><p>Cloudflare Workers AI · FLUX.1 Schnell. Hasil gambar masih perlu diuji.</p></div>
+    <div class="tool-card"><b>Image Generator</b><span class="tool-status ready">Jalur tersedia</span><p>Cloudflare Workers AI · FLUX.1 Schnell. Satu uji generasi berhasil; kuota layanan tetap terbatas.</p></div>
     <div class="tool-card"><b>Video Renderer</b><span class="tool-status pending">Belum terhubung</span><p>Belum ada penyedia video yang dikonfigurasi.</p></div>
     <div class="tool-card"><b>Audio Engine</b><span class="tool-status ready">Fitur lokal tersedia</span><p>Suara bawaan perangkat tersedia; Audio AI/TTS eksternal belum dikonfigurasi.</p></div>
   </div>
