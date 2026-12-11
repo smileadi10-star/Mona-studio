@@ -878,3 +878,18 @@ footer span{
 .diagnostic-state.diagnostic-pending{color:var(--gold)}
 .diagnostic-state.diagnostic-error{color:var(--danger)}
 @media(max-width:480px){.diagnostic-row{align-items:flex-start}.diagnostic-state{max-width:42%;white-space:normal}}
+
+
+/* MONA IDENTITY PROFILE */
+.mona-identity-card{max-width:1000px;padding:18px;background:linear-gradient(145deg,#1b2d47,#172236);border:1px solid #405675;border-radius:15px}
+.identity-heading{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.identity-emblem{width:48px;height:48px;flex:0 0 48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(140deg,#8de6f0,#8584e8);color:#101827;font-size:25px;font-weight:800;box-shadow:0 0 24px #8de6f033}
+.identity-heading h3{font:700 19px Manrope,sans-serif;margin:4px 0}
+.identity-heading p{font-size:11px;color:#b8c8dc;margin:0}
+.identity-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.identity-fields>div{padding:12px;background:#101c2d;border:1px solid #344966;border-radius:9px}
+.identity-fields b,.identity-fields span{display:block}
+.identity-fields b{font-size:11px;color:#9edee8;margin-bottom:5px}
+.identity-fields span{font-size:11px;line-height:1.6;color:#d1dced}
+.identity-note{margin:13px 0 0;color:#9de5c2;font-size:10px;line-height:1.5}
+@media(max-width:600px){.mona-identity-card{padding:14px}.identity-fields{grid-template-columns:1fr}}
