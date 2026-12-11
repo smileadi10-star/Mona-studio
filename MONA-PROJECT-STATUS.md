@@ -45,7 +45,7 @@ GET `/health` returned HTTP 200:
   }
 }
 ```
-This confirms Worker availability and bindings/configuration only. The owner has separately confirmed a successful chat reply. Image generation still requires an actual output test.
+This confirms Worker availability and bindings/configuration only. The owner has separately confirmed a successful Chat reply. A separate live smoke test subsequently confirmed one real Image Studio generation; this health response alone does not prove generation output.
 
 ### Current frontend configuration
 - `chatEndpoint`: `https://mona-ai-gateway.smileadi10.workers.dev`
@@ -55,7 +55,7 @@ This confirms Worker availability and bindings/configuration only. The owner has
 
 ### Next actions
 1. Web Online/Offline network gating has been patched: chat now checks the app mode before calling the gateway, and exact chat commands “Mona OFF” / “Mona ON” switch the local mode. This is a source-code change only; verify on the live web app with network inspection before marking the behavior tested. Check the separate APK command-control behavior too.
-2. Generate one small test image and confirm a valid image result; the Worker route and frontend adapter are present, but output is not yet verified.
+2. One real Image Studio generation has since been confirmed in the Beta smoke test. Repeat only if needed; monitor Workers AI quota and do not treat one success as unlimited availability.
 3. Test PWA installation, home-screen icon, update, and airplane-mode launch on Android.
 4. Verify the source-backup archive can be downloaded and restored. The artifact exists, but restore has not been tested.
 5. Make an independent off-GitHub backup copy; Git history and 30-day Actions artifacts are not a permanent independent backup.
@@ -85,7 +85,7 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - The latest GitHub Pages deployment run 48764859893 completed successfully.
 - The latest CodeQL run 48764812229 completed successfully.
 - The source backup artifact is present, but it has not been downloaded or restored in a test.
-- Image generation has a configured Cloudflare Workers AI route and frontend adapter, but no successful generated image has yet been confirmed.
+- Image generation has a configured Cloudflare Workers AI route and frontend adapter; one real FLUX.1 Schnell image was successfully generated during the later Beta smoke test.
 - PWA implementation is committed; Android install, icon appearance, update behavior, and airplane-mode launch remain device tests.
 - No APK/native Android project files are present in this GitHub repository tree. If the installed APK is a separate build or WebView wrapper, its backend URL/configuration and release build must be checked in that separate project.
 - Chat history and saved projects currently use browser localStorage; there is no server-side database or cross-device sync.
