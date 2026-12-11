@@ -89,6 +89,17 @@
           <button class="secondary-button" id="video-play" type="button" disabled>▶ Putar hasil video</button>
           <video id="video-preview" class="media-preview" controls playsinline preload="metadata" hidden></video>
           <p class="media-status" id="video-status" aria-live="polite">Belum ada file video yang dipilih.</p>
+          <div class="audio-generation-panel">
+            <span class="eyebrow">MONA VIDEO ENGINE · BETA</span>
+            <h3>Generate video AI</h3>
+            <p>Kirim judul dan rencana adegan ke backend Mona. Penyedia video belum dipilih atau dikonfigurasi; tombol akan aktif setelah endpoint resmi dipasang.</p>
+            <button class="primary-button" id="generate-video" type="button">✦ Generate video AI</button>
+            <p class="media-status" id="video-generation-status" aria-live="polite">Backend video menunggu konfigurasi penyedia.</p>
+            <div class="generated-audio-panel" id="generated-video-panel" hidden>
+              <video id="generated-video" controls playsinline preload="metadata"></video>
+              <a class="secondary-button" id="download-generated-video" download="mona-video.mp4">Unduh video ↧</a>
+            </div>
+          </div>
           <button class="primary-button save-project" data-kind="Video">Simpan rencana video →</button>
         </div>
       </section>

@@ -134,3 +134,13 @@ Audio Studio now has a generation workflow connected to the modular engine regis
 - The Audio adapter registers only when `audioEndpoint` is explicitly configured. The backend health status reports configuration only, not provider reachability or generation success.
 
 No TTS provider is selected or activated in this milestone. Cloudflare's MeloTTS model is not selected because its current model page marks it deprecated (Nov 20, 2026), and community reports document unreliable non-English output. English-only Aura models are not a suitable default for Mona's Indonesian voice. Choose a provider only after checking Indonesian quality, terms, and free/paid quota; do not configure credentials or incur charges without owner approval. Browser Speech Synthesis and the manual Canva workflow remain available as fallbacks.
+
+
+## Video Engine milestone — provider-neutral Beta UI
+
+- Video Studio now has a dedicated Generate Video AI workflow using the existing secure Worker route `POST /api/generate/video`.
+- The browser sends only the scene prompt and requested output preferences; provider URL and secret remain server-side as `VIDEO_API_URL` and `VIDEO_API_KEY`.
+- The browser accepts a direct HTTPS video URL or a base64 MP4/WebM data URL from the provider and exposes playback and download.
+- The generic Worker adapter currently supports synchronous JSON providers only. Providers that return asynchronous job IDs, require polling, or deliver binary/multipart responses need a dedicated server-side adapter before activation.
+- `videoEndpoint` remains blank until a provider is explicitly approved and deployed. No provider, account, key, paid service, or generation is activated by this milestone.
+- Service Worker cache advances to `mona-ai-studio-v17` because the application shell changed.

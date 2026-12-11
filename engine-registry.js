@@ -8,7 +8,7 @@
     chat: { label: "Chat AI", state: "local-fallback", provider: "Mona Local Chat" },
     image: { label: "Image Generator", state: "backend-pending", provider: "Cloudflare Workers AI · FLUX.1 Schnell" },
     audio: { label: "Audio / TTS", state: "backend-pending", provider: "Provider TTS menunggu persetujuan" },
-    video: { label: "Video Generator", state: "local-preview", provider: "Device file preview" },
+    video: { label: "Video Generator", state: "backend-pending", provider: "Video provider menunggu konfigurasi" },
     storage: { label: "Conversation Storage", state: "browser-local", provider: "Browser localStorage" }
   };
 
