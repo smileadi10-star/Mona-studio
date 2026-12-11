@@ -214,3 +214,11 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - ZIP integrity test passed. The nested `mona-ai-studio-source.tar.gz` was extracted and its TAR listing validated.
 - Extracted 24 source files into a temporary test directory; `app.js`, `index.html`, `worker/index.js`, and `MONA-PROJECT-STATUS.md` were present and non-empty.
 - This proves the historical backup artifact can be restored. It does not include the latest Beta readiness commits. A new post-acceptance backup and independent storage outside GitHub remain pending.
+
+
+## Chat-to-Image additive Beta feature — 2026-12-11
+
+- Mona Chat now recognizes explicit image-generation requests (e.g. “buatkan gambar …”) in Online mode and sends them to the existing Image Studio endpoint. Ordinary chat messages and prompt-writing requests continue through the existing Chat path.
+- Generated images appear in the Chat response with a direct download link. Image bytes remain in session memory and are deliberately excluded from localStorage chat history to avoid filling browser storage; users should download the image to keep it.
+- Offline mode does not call the image endpoint; it retains the local prompt-help response. This feature reuses the existing Worker image route and does not modify the Worker, Chat Gateway request format, or Mona Core architecture.
+- Actual image-generation quota and live Chat-to-Image end-to-end behavior still need a small owner-device acceptance test after deployment.
