@@ -29,7 +29,56 @@ function configured(env, engine) {
   try { return new URL(endpoint).protocol === "https:"; } catch { return false; }
 }
 function readCreativeStatus(env) {
-  return Object.fromEntries(Object.keys(CREATIVE_ENGINES).map(engine => [engine, configured(env, engine)]));
+  return {
+    image: Boolean(env.AI && typeof env.AI.run === "function"),
+    audio: configured(env, "audio"),
+    video: configured(env, "video")
+  };
+}
+
+const IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell";
+
+async function handleImageGeneration(request, env, origin) {
+  if (!env.AI || typeof env.AI.run !== "function") {
+    return json({ error: "Cloudflare Workers AI binding belum diaktifkan.", code: "IMAGE_ENGINE_NOT_CONFIGURED" }, 503, origin, env);
+  }
+  if (Number(request.headers.get("Content-Length") || 0) > 12000) {
+    return json({ error: "Prompt terlalu besar." }, 413, origin, env);
+  }
+  try {
+    const raw = await request.text();
+    if (new TextEncoder().encode(raw).length > 12000) {
+      return json({ error: "Prompt terlalu besar." }, 413, origin, env);
+    }
+    const payload = JSON.parse(raw);
+    if (!payload || typeof payload !== "object" || Array.isArray(payload) || typeof payload.prompt !== "string") {
+      return json({ error: "Format wajib berupa JSON dengan prompt teks." }, 400, origin, env);
+    }
+    const prompt = payload.prompt.trim();
+    if (!prompt || prompt.length > 2048) {
+      return json({ error: "Prompt harus berisi 1–2048 karakter." }, 400, origin, env);
+    }
+    // Keep the Beta default deliberately small to protect the daily free allowance.
+    const steps = Number.isInteger(payload.steps) ? Math.min(4, Math.max(1, payload.steps)) : 4;
+    const options = { prompt, steps };
+    if (Number.isInteger(payload.seed) && payload.seed >= 0) options.seed = payload.seed;
+    const result = await env.AI.run(IMAGE_MODEL, options);
+    if (!result || typeof result.image !== "string" || !result.image) {
+      return json({ error: "Mesin gambar tidak mengembalikan file gambar.", code: "EMPTY_IMAGE_RESULT" }, 502, origin, env);
+    }
+    return json({
+      ok: true,
+      engine: "image",
+      model: IMAGE_MODEL,
+      mimeType: "image/jpeg",
+      dataUrl: "data:image/jpeg;base64," + result.image
+    }, 200, origin, env);
+  } catch (error) {
+    return json({
+      error: String(error?.message || "Mesin gambar sedang tidak tersedia.").slice(0, 300),
+      code: "IMAGE_GENERATION_FAILED"
+    }, 502, origin, env);
+  }
 }
 async function handleCreative(request, env, origin, engine) {
   if (!configured(env, engine)) return json({ error: "Mesin " + engine + " belum dikonfigurasi di backend.", code: "ENGINE_NOT_CONFIGURED" }, 503, origin, env);
@@ -75,7 +124,10 @@ export default {
     if (!allowed(request.headers.get("CF-Connecting-IP") || "unknown")) return json({ error: "Terlalu banyak permintaan. Coba lagi sebentar." }, 429, origin, env);
 
     const creativeMatch = url.pathname.match(/^\/api\/generate\/(image|audio|video)$/);
-    if (creativeMatch) return handleCreative(request, env, origin, creativeMatch[1]);
+    if (creativeMatch) {
+      if (creativeMatch[1] === "image") return handleImageGeneration(request, env, origin);
+      return handleCreative(request, env, origin, creativeMatch[1]);
+    }
 
     if (url.pathname !== "/api/chat") return json({ error: "Endpoint tidak ditemukan." }, 404, origin, env);
     if (!env.GEMINI_API_KEY) return json({ error: "Kunci model belum dipasang di backend." }, 503, origin, env);

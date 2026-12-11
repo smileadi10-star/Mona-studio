@@ -65,12 +65,17 @@
       </section>
 
         <section class="page" id="page-image">
-        <div class="page-intro"><span class="eyebrow">VISUAL CREATION</span><h2>Image Studio</h2><p>Rancang deskripsi gambar dan simpan prompt sebagai proyek. Mesin pembuat gambar AI belum dihubungkan.</p></div>
+        <div class="page-intro"><span class="eyebrow">VISUAL CREATION</span><h2>Image Studio</h2><p>Buat gambar dari prompt melalui backend Mona. Mesin akan aktif setelah Cloudflare Workers AI dihubungkan.</p></div>
         <div class="workspace-card">
           <label for="image-prompt">Deskripsi gambar</label><textarea id="image-prompt" placeholder="Contoh: Mona berdiri di taman sakura saat senja, gaya anime sinematik..."></textarea>
           <div class="form-row"><label class="field-label" for="image-style">Gaya visual</label><select id="image-style"><option>Anime sinematik</option><option>Realistis</option><option>Ilustrasi digital</option><option>Cat air</option><option>3D stylized</option></select></div>
-          <button class="primary-button save-project"
-        data-kind="Gambar">Simpan prompt gambar →</button>
+          <button class="primary-button" id="generate-image" type="button">✦ Generate gambar AI</button>
+          <p class="media-status" id="image-generation-status" aria-live="polite">Mesin gambar menunggu koneksi backend.</p>
+          <div class="generated-image-panel" id="generated-image-panel" hidden>
+            <img id="generated-image" alt="Hasil gambar dari Mona Image Studio">
+            <a class="secondary-button" id="download-generated-image" download="mona-image.jpg">Unduh gambar ↧</a>
+          </div>
+          <button class="secondary-button save-project" data-kind="Gambar">Simpan prompt gambar →</button>
         </div>
       </section>
 

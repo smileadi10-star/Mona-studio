@@ -107,3 +107,18 @@ This initial adapter contract assumes a provider accepting a Bearer token and JS
 `GET /health` reports only whether each engine has its endpoint and secret configured; it does not claim that a provider is reachable or that generation succeeded. Requests are size-limited, prompt-validated, origin-checked, rate-limited best-effort per Worker isolate, and timed out. Provider calls may incur charges; do not add provider credentials or activate a paid provider without owner approval.
 
 This is backend scaffolding only. The public PWA still has no generation UI connected to these routes, no provider credentials are configured, and no image/audio/video generation is active yet. Next: select one approved provider with a suitable free/low-cost allowance, implement its exact adapter, then connect and test one engine at a time.
+
+
+## Image Engine milestone — FLUX.1 Schnell
+
+The Image Studio now has a real backend integration path using the Cloudflare Workers AI binding:
+- Route: `POST /api/generate/image`
+- Model: `@cf/black-forest-labs/flux-1-schnell`
+- Binding: `AI` in `wrangler.toml`; no image-provider API key is placed in the browser.
+- Request: JSON `{ "prompt": "...", "steps": 4 }`; prompt is limited to 2,048 characters and steps are capped at four in the Beta default.
+- Response: a JPEG data URL for preview and download in Image Studio.
+- The browser only registers the Image Engine adapter when `imageEndpoint` is explicitly configured in `config.js`.
+- The Worker health response reports whether the AI binding exists. This does not prove the provider is enabled, quota is available, or generation has succeeded.
+- Cloudflare documents a 10,000-Neuron daily free allocation for Workers AI on Free plans. Usage above that allocation requires a Paid plan; this project does not enable billing or automatically upgrade. Stop generation when free quota is exhausted.
+
+Activation still requires the owner to enable Workers AI for the Cloudflare account, deploy the Worker with the AI binding, set `imageEndpoint` to the deployed Worker route, and perform a real generation test. Until those owner-side steps are complete, the UI reports that the backend is waiting and no generation is claimed.

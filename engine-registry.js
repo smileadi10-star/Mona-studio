@@ -6,7 +6,7 @@
 (() => {
   const definitions = {
     chat: { label: "Chat AI", state: "local-fallback", provider: "Mona Local Chat" },
-    image: { label: "Image Generator", state: "not-configured", provider: null },
+    image: { label: "Image Generator", state: "backend-pending", provider: "Cloudflare Workers AI · FLUX.1 Schnell" },
     audio: { label: "Audio / TTS", state: "device-native", provider: "Browser Speech Synthesis" },
     video: { label: "Video Generator", state: "local-preview", provider: "Device file preview" },
     storage: { label: "Conversation Storage", state: "browser-local", provider: "Browser localStorage" }
