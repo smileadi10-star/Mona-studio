@@ -1,0 +1,26 @@
+name: Mona Beta Storage Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app.js"
+      - "tests/storage.test.cjs"
+      - ".github/workflows/beta-storage-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  storage-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test storage and backup workflows
+        run: node --test tests/storage.test.cjs
