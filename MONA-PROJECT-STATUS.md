@@ -164,3 +164,8 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - While a request is in flight, the Chat input, clear-history control, and mode toggle are disabled to avoid conflicting actions.
 - Worker Chat errors now distinguish invalid requests (400), timeouts (504), and model/upstream failures (502) instead of labeling all model failures as malformed user requests.
 - This is a source-code reliability patch. A successful live inference and browser Network-panel verification are still required before marking end-to-end Chat tests complete.
+
+
+- Final Chat reliability deployment completed: Pages run 48780211021 succeeded; Worker deployment run 48780190121 succeeded; CodeQL run 48780198353 succeeded.
+- Live public checks after deployment confirmed the latest Mona Studio page is published and Gateway `/health` returns `ok=true`, `chatConfigured=true`, Image available, Audio unavailable, Video unavailable.
+- The live health endpoint verifies Gateway configuration, not a new Chat inference. The owner had previously confirmed that Chat replies in the web app; no additional inference was sent during this maintenance pass to avoid consuming AI quota without a fresh approval.
