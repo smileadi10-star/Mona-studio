@@ -20,31 +20,26 @@
     }
   }
 
+  function snapshot(name) {
+    known(name);
+    const item = definitions[name];
+    const adapter = adapters[name];
+    return Object.freeze({
+      id: name,
+      label: item.label,
+      state: adapter ? "ready" : item.state,
+      provider: adapter ? adapter.provider : item.provider,
+      connected: Boolean(adapter)
+    });
+  }
+
   const registry = {
     list() {
-      return Object.keys(definitions).map(name => {
-        const item = definitions[name];
-        return Object.freeze({
-          id: name,
-          label: item.label,
-          state: adapters[name] ? "ready" : item.state,
-          provider: adapters[name] ? adapters[name].provider : item.provider,
-          connected: Boolean(adapters[name])
-        });
-      });
+      return Object.keys(definitions).map(snapshot);
     },
 
     get(name) {
-      known(name);
-      const item = definitions[name];
-      const adapter = adapters[name];
-      return Object.freeze({
-        id: name,
-        label: item.label,
-        state: adapter ? "ready" : item.state,
-        provider: adapter ? adapter.provider : item.provider,
-        connected: Boolean(adapter)
-      });
+      return snapshot(name);
     },
 
     register(name, adapter, provider) {
@@ -56,7 +51,7 @@
         run: adapter.run,
         provider: String(provider || "Adapter eksternal").slice(0, 80)
       });
-      return this.get(name);
+      return snapshot(name);
     },
 
     unregister(name) {
