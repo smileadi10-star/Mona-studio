@@ -122,3 +122,15 @@ The Image Studio now has a real backend integration path using the Cloudflare Wo
 - Cloudflare documents a 10,000-Neuron daily free allocation for Workers AI on Free plans. Usage above that allocation requires a Paid plan; this project does not enable billing or automatically upgrade. Stop generation when free quota is exhausted.
 
 Activation still requires the owner to enable Workers AI for the Cloudflare account, deploy the Worker with the AI binding, set `imageEndpoint` to the deployed Worker route, and perform a real generation test. Until those owner-side steps are complete, the UI reports that the backend is waiting and no generation is claimed.
+
+
+## Audio Engine milestone — provider-neutral TTS route
+
+Audio Studio now has a generation workflow connected to the modular engine registry:
+- Route: `POST /api/generate/audio` (the Worker validates and forwards requests through the server-side `AUDIO_API_URL` and `AUDIO_API_KEY` configuration).
+- Browser endpoint: `audioEndpoint` in `config.js`, deliberately blank until a Worker route and approved TTS provider are ready.
+- Request contract: JSON `{ "prompt": "...", "language": "id", "format": "mp3" }`; the gateway forwards the prompt and options to the configured HTTPS provider.
+- Supported response contract: JSON containing base64 `audio` (MP3), `dataUrl`, or an HTTPS `audioUrl`/ `url`. The PWA displays an audio player and download link.
+- The Audio adapter registers only when `audioEndpoint` is explicitly configured. The backend health status reports configuration only, not provider reachability or generation success.
+
+No TTS provider is selected or activated in this milestone. Cloudflare's MeloTTS model is not selected because its current model page marks it deprecated (Nov 20, 2026), and community reports document unreliable non-English output. English-only Aura models are not a suitable default for Mona's Indonesian voice. Choose a provider only after checking Indonesian quality, terms, and free/paid quota; do not configure credentials or incur charges without owner approval. Browser Speech Synthesis and the manual Canva workflow remain available as fallbacks.
