@@ -153,3 +153,14 @@ This confirms Worker availability and bindings/configuration only. The owner has
 
 - A final Chat fallback wording adjustment avoids claiming that a message was never sent when an Online Gateway request may have reached the Worker but returned an error. The local fallback now describes only the response method, not the network delivery of the original request.
 - Service Worker cache advanced to `mona-ai-studio-v23` after this final Chat text update.
+
+
+## Mona Chat reliability patch — 2026-12-11
+
+- Chat welcome text and privacy/status note now reflect the actual Online, Offline, and no-internet state instead of always claiming local mode.
+- Chat listens for app mode and browser connectivity changes and updates its status immediately.
+- When Offline or disconnected, Chat uses local fallback without attempting a Gateway request.
+- Online chat history is limited by UTF-8 byte size before submission, retaining the newest messages and staying below the Worker request-body limit.
+- While a request is in flight, the Chat input, clear-history control, and mode toggle are disabled to avoid conflicting actions.
+- Worker Chat errors now distinguish invalid requests (400), timeouts (504), and model/upstream failures (502) instead of labeling all model failures as malformed user requests.
+- This is a source-code reliability patch. A successful live inference and browser Network-panel verification are still required before marking end-to-end Chat tests complete.
