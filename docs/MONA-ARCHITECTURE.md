@@ -54,3 +54,19 @@ The canonical character identity is defined in `core.js` as the immutable `windo
 - Principles: tangible progress, safety, low cost, incremental upgrades, privacy, and transparency.
 
 This profile defines the character and product behavior; it does not itself connect an AI model or generate responses.
+
+
+## Mona Chat Gateway milestone
+
+The chat client sends recent conversation context to a configurable backend endpoint only when window.MONA_CONFIG.chatEndpoint is set. Conversation history remains in browser localStorage; no server-side conversation database is added.
+
+A Cloudflare Worker implementation lives at worker/index.js. It accepts POST /api/chat and GET /health, uses the canonical Mona persona as a system instruction, forwards text requests to Gemini Developer API using the server-side GEMINI_API_KEY secret, validates input, limits recent context and request size, applies a best-effort per-isolate rate limit, and times out upstream requests. It never returns the provider key to the browser.
+
+### Activation required
+
+1. Create a Gemini API key in Google AI Studio and set it as a Cloudflare Worker secret named GEMINI_API_KEY.
+2. Deploy worker/index.js as a Cloudflare Worker. Set ALLOWED_ORIGIN to the exact GitHub Pages origin if it differs from the default.
+3. Set chatEndpoint in config.js to the deployed Worker base URL.
+4. Test /health and a real chat response before calling the gateway connected.
+
+The default model is gemini-3.1-flash-lite; model availability and free-tier limits depend on the Google AI Studio account and can change. Google's free tier may use submitted content to improve products. Do not send secrets or sensitive personal information. The gateway is not live until the owner supplies the API key and deploys the Worker. Voice/TTS is deliberately deferred.
