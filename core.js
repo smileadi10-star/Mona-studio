@@ -153,8 +153,10 @@
     }
     const items = registry.list();
     const connected = items.filter(item => item.connected).length;
+    const gatewayManaged = items.filter(item => item.state === "gateway-managed").length;
     updateRow(5, "", items.length + " slot modular tersedia; " + connected +
-      " adapter eksternal aktif. Slot kosong tidak mengirim data keluar.",
+      " adapter eksternal aktif dan " + gatewayManaged +
+      " jalur dikelola Gateway. Slot yang belum aktif tidak mengirim data keluar.",
     "Siap", "");
   }
 
