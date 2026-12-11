@@ -237,6 +237,13 @@
     <div class="notice"><b>Akses khusus pemilik</b><span>Masukkan kunci Admin yang telah dikonfigurasi secara rahasia di Cloudflare. Kunci hanya digunakan selama halaman ini terbuka dan tidak disimpan ke browser.</span></div>
     <label for="admin-token">Kunci Admin</label>
     <input id="admin-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Masukkan kunci Admin (minimal 32 karakter)">
+    <div class="admin-recovery">
+      <p><b>Lupa kunci Admin?</b> Minta kode sekali pakai ke email pemulihan yang sudah didaftarkan.</p>
+      <button class="secondary-button" id="admin-request-code" type="button">Kirim kode pemulihan</button>
+      <label for="admin-recovery-code">Kode enam digit</label>
+      <input id="admin-recovery-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000">
+      <button class="primary-button" id="admin-verify-code" type="button">Verifikasi kode & buka panel</button>
+    </div>
     <div class="admin-actions">
       <button class="primary-button" id="admin-connect" type="button">Verifikasi akses</button>
       <button class="secondary-button" id="admin-lock" type="button" disabled>Kunci kembali</button>
