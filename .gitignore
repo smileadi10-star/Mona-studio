@@ -1,0 +1,27 @@
+# Local operating-system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Dependencies and local tool caches
+node_modules/
+.wrangler/
+.cache/
+.parcel-cache/
+.vite/
+
+# Temporary files and test output
+tmp/
+temp/
+*.log
+coverage/
+playwright-report/
+test-results/
