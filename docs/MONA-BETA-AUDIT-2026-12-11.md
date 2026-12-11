@@ -25,7 +25,7 @@ No paid upgrade or provider activation is authorized by this audit.
 | Audio local features | Available in code | Script storage, local audio playback, and browser/device speech synthesis when supported. These are not the same as a cloud TTS service. |
 | Video local features | Available in code | Scene planning and local video-file preview/playback. These are not AI video generation. |
 | Media Library | Local storage implementation | Projects are stored in browser localStorage. Export/import controls are present; a full restore test remains open. |
-| PWA foundation | Implemented in source | Manifest, icons, service worker, and app-shell cache v22 are committed. Real Android install/update/offline testing remains open. |
+| PWA foundation | Implemented in source | Manifest, icons, service worker, and app-shell cache v23 are committed. Real Android install/update/offline testing remains open. |
 | Security workflow | Static analysis active | Latest relevant CodeQL analysis completed successfully. This is not a full penetration test or a security guarantee. |
 | Worker deployment | Active | Latest known Worker deployment for the updated Mona communication prompt succeeded (GitHub Actions run 48778651957). |
 
