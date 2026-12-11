@@ -911,3 +911,28 @@ footer span{
 @media(max-width:380px){
   .chat-shortcut{padding:7px 8px;font-size:10px}
 }
+
+
+.generated-image-panel{
+  display:grid;
+  gap:12px;
+  margin-top:8px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#0e1828;
+}
+.generated-image-panel img{
+  display:block;
+  width:100%;
+  max-width:768px;
+  max-height:620px;
+  object-fit:contain;
+  border-radius:9px;
+  background:#080e18;
+}
+.generated-image-panel .secondary-button{
+  justify-self:start;
+  text-decoration:none;
+}
+#generate-image:disabled{opacity:.65;cursor:wait}
