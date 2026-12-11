@@ -266,3 +266,11 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Automated checks cover storage fallback and browser-storage exceptions, malformed saved records, backup export JSON, import validation, duplicate-ID handling, merge behavior, rollback when saving fails, oversized files, and invalid JSON.
 - GitHub Actions run 48808517300 completed successfully. All storage/backup test cases passed.
 - This verifies the tested application logic in CI. It does not replace the owner's Android browser acceptance test for downloading a backup file and restoring it through the live PWA.
+
+
+## Beta local storage and creative fallback regression suite — 2026-12-11
+
+- Expanded the isolated CI suite to cover the existing Audio and Video Beta workflows without enabling unavailable AI providers.
+- Tests verify Audio/Video draft-save mapping, safe AI-unavailable messages with blank endpoints (no network request), and local media preview MIME validation plus valid-file preview setup.
+- Combined GitHub Actions run 48808933989 completed successfully: 11 assertions passed, 0 failed across storage, backup, Audio, and Video fallback tests.
+- These are automated logic tests. Real Android playback, browser Speech Synthesis voice availability, and PWA install/offline behavior remain device-level acceptance checks and are not claimed as verified by CI.
