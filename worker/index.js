@@ -58,7 +58,7 @@ async function handleAdmin(request, env, origin) {
     return json({ error: "Autentikasi Admin belum dikonfigurasi.", code: "ADMIN_AUTH_NOT_CONFIGURED" }, 503, origin, env);
   }
   const authorization = request.headers.get("Authorization") || "";
-  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  const match = authorization.match(/^Bearer\s+(.+)$/i);
   if (!match || !(await constantTimeTokenMatch(match[1], expected))) {
     return json({ error: "Akses Admin ditolak.", code: "ADMIN_UNAUTHORIZED" }, 401, origin, env);
   }
