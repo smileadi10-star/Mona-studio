@@ -23,8 +23,9 @@ Last updated: 2026-12-11
 
 ### Latest deployment result — SUCCESS
 - Workflow: Deploy Mona AI Gateway.
-- GitHub Actions run: https://github.com/smileadi10-star/Mona-studio/actions/runs/48730332635
-- Latest attempt job: `149841977027`, conclusion: `success`.
+- GitHub Actions run: https://github.com/smileadi10-star/Mona-studio/actions/runs/48758935139
+- Latest attempt job: `149893531260`, conclusion: `success`.
+- This deployment includes the chat response extraction update and `enable_thinking: false`. The update is deployed, but a successful real chat completion has not yet been confirmed.
 - Wrangler deployed Worker `mona-ai-gateway` to:
   https://mona-ai-gateway.smileadi10.workers.dev
 - Worker version ID: `65eb3642-a4b5-40ef-b44c-e7b14c4456c6`.
@@ -53,12 +54,20 @@ This confirms Worker availability and bindings/configuration only. It does not y
 - `videoEndpoint`: blank — no approved video provider configured.
 
 ### Next actions
-1. Verify the GitHub Pages frontend has picked up the latest `config.js`.
-2. Send a real test message through Mona Chat and confirm a model response.
-3. Generate one small test image and confirm a valid image result.
-4. Repair any frontend status/diagnostic labels that still say the gateway is unconfigured.
-5. Keep Audio/TTS and Video disabled until a suitable provider and adapter are selected and approved.
-6. Update this file after each verified milestone.
+1. Test a real chat completion after the latest Worker deployment; do not mark chat complete until a model reply is confirmed.
+2. Generate one small test image and confirm a valid image result.
+3. Review CodeQL findings and resolve any verified security issues.
+4. Run the source-backup workflow once and verify that its archive artifact can be downloaded and restored.
+5. Plan an independent off-GitHub backup copy; Git history and Actions artifacts are not a substitute for an independently stored backup.
+6. Design database storage only after deciding which user data must persist and how privacy/deletion will work.
+7. Keep Audio/TTS and Video disabled until a suitable provider and adapter are selected and approved.
+8. Update this file after each verified milestone.
+
+## Supporting security and backup project
+- Added `.github/workflows/security-check.yml`: scheduled and change-triggered CodeQL analysis for JavaScript/TypeScript. This is static code analysis, not a full antivirus or guarantee that the website is secure.
+- Added `.github/workflows/backup-source.yml`: weekly source archive workflow plus manual dispatch, storing an Actions artifact for 30 days. It is committed but must be run and its artifact verified before backup is considered operational.
+- GitHub repository history remains the primary version history. A separate off-GitHub backup copy and tested restore procedure are still pending.
+- No database has been configured yet. Do not claim chat history or user data is backed up until persistent storage exists and its backup/restore process is tested.
 
 ## Cost and provider constraints
 - Keep the project on free options wherever possible.
