@@ -1,0 +1,31 @@
+name: Mona Source Backup
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 2 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    name: Create source archive
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create compressed source backup
+        run: |
+          tar --exclude=.git -czf /tmp/mona-ai-studio-source.tar.gz -C "$GITHUB_WORKSPACE" .
+
+      - name: Upload backup archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: mona-ai-studio-source-${{ github.run_id }}
+          path: /tmp/mona-ai-studio-source.tar.gz
+          if-no-files-found: error
+          retention-days: 30
