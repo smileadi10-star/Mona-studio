@@ -9,6 +9,7 @@ const $ = (id) => document.getElementById(id);
 
 const pageNames = {
   dashboard: "Dashboard",
+  chat: "Mona Chat",
   image: "Image Studio",
   video: "Video Studio",
   audio: "Audio Studio",

@@ -878,3 +878,20 @@ footer span{
 .diagnostic-state.diagnostic-pending{color:var(--gold)}
 .diagnostic-state.diagnostic-error{color:var(--danger)}
 @media(max-width:480px){.diagnostic-row{align-items:flex-start}.diagnostic-state{max-width:42%;white-space:normal}}
+
+
+/* CANONICAL MONA PERSONA PROFILE */
+.mona-identity-card{max-width:900px;padding:18px;background:linear-gradient(145deg,#182a43,#171f34);border:1px solid #3b5273;border-radius:15px;display:grid;gap:15px}
+.identity-heading{display:flex;align-items:center;gap:12px}
+.identity-avatar{width:52px;height:52px;flex:0 0 52px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(140deg,#8de6f0,#777bff);color:#101827;font:800 26px Manrope,sans-serif;box-shadow:0 0 24px #7b9cff33}
+.identity-heading h3{margin:4px 0 2px;font:800 20px Manrope,sans-serif}
+.identity-heading p,.identity-description{margin:0;color:#b9c9df;font-size:11px;line-height:1.6}
+.identity-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.identity-facts>div,.identity-mode{padding:12px;border:1px solid #334761;background:#111d30;border-radius:10px}
+.identity-facts b,.identity-facts span,.identity-mode b,.identity-mode span{display:block}
+.identity-facts b,.identity-mode b{font-size:11px;margin-bottom:6px;color:#e5efff}
+.identity-facts span,.identity-mode span{font-size:10px;line-height:1.6;color:#aebed3}
+.identity-modes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.identity-mode.online{border-color:#3d6680}.identity-mode.offline{border-color:#5c4c82}
+.identity-footnote{margin:0;padding-top:11px;border-top:1px solid #34445d;color:#8edeea;font-size:10px;line-height:1.6}
+@media(max-width:650px){.identity-facts{grid-template-columns:1fr}.identity-modes{grid-template-columns:1fr}.mona-identity-card{padding:14px}}
