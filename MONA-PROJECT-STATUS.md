@@ -57,11 +57,21 @@ This confirms Worker availability and bindings/configuration only. It does not y
 1. Test a real chat completion after the latest Worker deployment; do not mark chat complete until a model reply is confirmed.
 2. Generate one small test image and confirm a valid image result.
 3. Review CodeQL findings and resolve any verified security issues.
-4. Run the source-backup workflow once and verify that its archive artifact can be downloaded and restored.
-5. Plan an independent off-GitHub backup copy; Git history and Actions artifacts are not a substitute for an independently stored backup.
-6. Design database storage only after deciding which user data must persist and how privacy/deletion will work.
-7. Keep Audio/TTS and Video disabled until a suitable provider and adapter are selected and approved.
-8. Update this file after each verified milestone.
+4. Verify the successful source-backup run artifact can be downloaded and restored.
+5. Test PWA installation, home-screen icon, update, and offline launch on Android.
+6. Plan an independent off-GitHub backup copy; Git history and Actions artifacts are not a substitute for an independently stored backup.
+7. Design database storage only after deciding which user data must persist and how privacy/deletion will work.
+8. Keep Audio/TTS and Video disabled until a suitable provider and adapter are selected and approved.
+9. Update this file after each verified milestone.
+
+## PWA implementation milestone — committed, device testing pending
+
+- `manifest.webmanifest` defines the installable standalone app, root-relative GitHub Pages scope, and PNG/SVG icon variants.
+- Replaced `icon-192.png` and `icon-512.png` with matching Mona app icons; both PNG sizes are included in the app shell cache.
+- `index.html` now includes the web app manifest, Apple home-screen metadata, and Apple touch icon.
+- `app.js` registers the service worker with `updateViaCache: "none"` so stale HTTP caching is less likely to delay updates.
+- `service-worker.js` cache is now `mona-ai-studio-v21`; it precaches the app shell and icons, removes older Mona caches on activation, and serves the cached app shell when navigation is offline.
+- This is implementation committed to GitHub. Actual install prompt, icon appearance on Android, and airplane-mode launch still require a live-device test. PWA offline support covers cached app files, not online AI inference or uncached external resources.
 
 ## Supporting security and backup project
 - Added `.github/workflows/security-check.yml`: scheduled and change-triggered CodeQL analysis for JavaScript/TypeScript. This is static code analysis, not a full antivirus or guarantee that the website is secure.
