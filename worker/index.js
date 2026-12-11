@@ -10,7 +10,7 @@ const CREATIVE_ENGINES = Object.freeze({
 });
 
 function cors(origin, allowed) {
-  return { "Access-Control-Allow-Origin": allowed, "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" };
+  return { "Access-Control-Allow-Origin": allowed, "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization", "Vary": "Origin" };
 }
 function json(data, status, origin, env) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...cors(origin, env.ALLOWED_ORIGIN || "https://smileadi10-star.github.io") } });
@@ -34,6 +34,49 @@ function readCreativeStatus(env) {
     audio: configured(env, "audio"),
     video: configured(env, "video")
   };
+}
+
+async function constantTimeTokenMatch(provided, expected) {
+  if (typeof provided !== "string" || typeof expected !== "string" || !provided || provided.length > 4096) return false;
+  const encoder = new TextEncoder();
+  const [left, right] = await Promise.all([
+    crypto.subtle.digest("SHA-256", encoder.encode(provided)),
+    crypto.subtle.digest("SHA-256", encoder.encode(expected))
+  ]);
+  const a = new Uint8Array(left), b = new Uint8Array(right);
+  let difference = 0;
+  for (let i = 0; i < a.length; i++) difference |= a[i] ^ b[i];
+  return difference === 0 && provided.length === expected.length;
+}
+
+async function handleAdmin(request, env, origin) {
+  if (request.method !== "GET" || new URL(request.url).pathname !== "/api/admin/status") {
+    return json({ error: "Endpoint Admin tidak ditemukan." }, 404, origin, env);
+  }
+  const expected = env.ADMIN_API_TOKEN;
+  if (typeof expected !== "string" || expected.length < 32) {
+    return json({ error: "Autentikasi Admin belum dikonfigurasi.", code: "ADMIN_AUTH_NOT_CONFIGURED" }, 503, origin, env);
+  }
+  const authorization = request.headers.get("Authorization") || "";
+  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  if (!match || !(await constantTimeTokenMatch(match[1], expected))) {
+    return json({ error: "Akses Admin ditolak.", code: "ADMIN_UNAUTHORIZED" }, 401, origin, env);
+  }
+  return json({
+    ok: true,
+    service: "Mona AI Admin API",
+    checkedAt: new Date().toISOString(),
+    gateway: {
+      chat: Boolean(env.AI && typeof env.AI.run === "function"),
+      creativeEngines: readCreativeStatus(env)
+    },
+    admin: {
+      authentication: "bearer-token",
+      userManagement: false,
+      persistentDatabase: false,
+      scope: "read-only-beta-status"
+    }
+  }, 200, origin, env);
 }
 
 const IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell";
@@ -119,6 +162,11 @@ export default {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
       return json({ ok: true, service: "Mona AI Gateway", chatConfigured: Boolean(env.AI && typeof env.AI.run === "function"), creativeEngines: readCreativeStatus(env) }, 200, origin, env);
+    }
+    if (url.pathname.startsWith("/api/admin/")) {
+      if (request.method !== "GET") return json({ error: "Metode tidak didukung." }, 405, origin, env);
+      if (!allowed(request.headers.get("CF-Connecting-IP") || "unknown")) return json({ error: "Terlalu banyak permintaan. Coba lagi sebentar." }, 429, origin, env);
+      return handleAdmin(request, env, origin);
     }
     if (request.method !== "POST") return json({ error: "Metode tidak didukung." }, 405, origin, env);
     if (!allowed(request.headers.get("CF-Connecting-IP") || "unknown")) return json({ error: "Terlalu banyak permintaan. Coba lagi sebentar." }, 429, origin, env);
