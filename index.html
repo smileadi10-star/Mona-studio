@@ -35,6 +35,7 @@
         <button class="nav-item" data-page="library"><span>▣</span> Media Library</button>
         <button class="nav-item" data-page="tools"><span>⚙</span> SDK & Tools</button>
         <button class="nav-item" data-page="settings"><span>☷</span> Pengaturan</button>
+        <button class="nav-item" data-page="admin"><span>⌑</span> Admin Panel</button>
       </nav>
       <div class="sidebar-bottom"><span class="tiny-dot"></span> Versi Web 0.1.0 · Gratis</div>
     </aside>
@@ -230,6 +231,33 @@
 </section>
 
 
+<section class="page" id="page-admin">
+  <div class="page-intro"><span class="eyebrow">OWNER CONTROL ROOM</span><h2>Admin Panel</h2><p>Pemeriksaan status sistem yang dilindungi. Fitur ini masih tahap fondasi Beta dan belum menyediakan pengelolaan akun atau pengguna.</p></div>
+  <div class="workspace-card admin-card">
+    <div class="notice"><b>Akses khusus pemilik</b><span>Masukkan kunci Admin yang telah dikonfigurasi secara rahasia di Cloudflare. Kunci hanya digunakan selama halaman ini terbuka dan tidak disimpan ke browser.</span></div>
+    <label for="admin-token">Kunci Admin</label>
+    <input id="admin-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Masukkan kunci Admin (minimal 32 karakter)">
+    <div class="admin-actions">
+      <button class="primary-button" id="admin-connect" type="button">Verifikasi akses</button>
+      <button class="secondary-button" id="admin-lock" type="button" disabled>Kunci kembali</button>
+    </div>
+    <p class="media-status" id="admin-status" role="status" aria-live="polite">Belum terhubung. Endpoint Admin akan menolak akses jika kunci belum dikonfigurasi.</p>
+    <div id="admin-details" class="admin-details" hidden>
+      <h3>Status layanan Mona</h3>
+      <div class="admin-status-grid">
+        <div><span>Chat Gateway</span><b id="admin-chat-state">—</b></div>
+        <div><span>Image Engine</span><b id="admin-image-state">—</b></div>
+        <div><span>Audio Engine</span><b id="admin-audio-state">—</b></div>
+        <div><span>Video Engine</span><b id="admin-video-state">—</b></div>
+        <div><span>Manajemen pengguna</span><b id="admin-users-state">—</b></div>
+        <div><span>Database persisten</span><b id="admin-database-state">—</b></div>
+      </div>
+      <p class="admin-note" id="admin-checked-at"></p>
+    </div>
+  </div>
+</section>
+
+
 <section class="page" id="page-chat">
   <div class="page-intro"><span class="eyebrow">MONA CONVERSATION</span><h2>Mona Chat</h2><p>Ruang percakapan Mona. Mode Online menggunakan Mona AI Gateway; Mode Offline menggunakan fungsi lokal dan tidak mengirim pesan ke layanan eksternal.</p></div>
   <div class="chat-layout">
@@ -293,5 +321,6 @@
 <script src="chat.js" defer></script>
 <script src="engine-registry.js" defer></script>
 <script src="core.js" defer></script>
+<script src="admin.js" defer></script>
 </body>
 </html>
