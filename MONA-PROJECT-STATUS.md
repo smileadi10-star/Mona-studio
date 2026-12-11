@@ -130,3 +130,13 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - `chat.js` now checks the current mode before any gateway request. Offline mode uses local replies and does not call `fetch` for chat.
 - Exact chat commands `Mona OFF` and `Mona ON` switch the app mode locally and are acknowledged without sending those command messages to the gateway.
 - This is a source-level safeguard, not yet a verified live network test. Confirm by testing in the published web app and inspecting Network requests. The separate APK build is not included in this repository and remains unverified.
+
+
+## Connectivity and communication alignment — 2026-12-11
+
+- Live GET `/health` check from the published site confirmed: `ok=true`, Chat Gateway configured, Image engine available, Audio unavailable, Video unavailable.
+- The website still contained stale text saying Image Studio was waiting for the Cloudflare connection and that Chat AI could only be connected in a future update. These labels are being corrected to match the live health result.
+- Added a browser-side Gateway health diagnostic for Mona Core. It runs only in Mona Online; in Mona Offline it skips network access. The diagnostic reports Chat, Image, Audio, and Video availability from the Worker health response.
+- Mona's default communication standard is now polite, professional Indonesian using `saya/Anda`. Slang, written laughter, and unsolicited jokes are avoided in initial greetings. Humor remains optional and context-dependent.
+- Audio AI/TTS and Video AI remain unconfigured. Local audio playback, device speech synthesis, video-file preview, and project planning are separate local features and must not be confused with cloud AI generation.
+- Image generation has a live healthy route and configured adapter, but an actual generated image output has not yet been verified. Keep this as a test item until a successful output is confirmed.
