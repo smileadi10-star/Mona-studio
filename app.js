@@ -151,37 +151,36 @@ function toggleMode() {
 // NAVIGATION
 // ==========================================
 
-function navigate(page) {
+function navigate(page, syncLocation = true) {
   if (!pageNames[page]) return;
-
-  document.querySelectorAll(".page").forEach((section) => {
-    section.classList.remove("active");
-  });
-
   const target = $("page-" + page);
-
-  if (target) {
-    target.classList.add("active");
-  } else {
+  if (!target) {
     console.warn("Mona: halaman tidak ditemukan:", page);
     return;
   }
 
+  document.querySelectorAll(".page").forEach((section) => {
+    section.classList.toggle("active", section === target);
+  });
   document.querySelectorAll(".nav-item").forEach((button) => {
-    button.classList.toggle("active", button.dataset.page === page);
+    const selected = button.dataset.page === page;
+    button.classList.toggle("active", selected);
+    if (selected) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
   });
 
   const title = $("page-title");
   if (title) title.textContent = pageNames[page];
-
   const sidebar = $("sidebar");
   if (sidebar) sidebar.classList.remove("open");
+  const menuToggle = $("menu-toggle");
+  if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
-
-  if (page === "library") {
-    renderProjects();
+  if (syncLocation && window.history && window.history.replaceState) {
+    window.history.replaceState(null, "", "#" + page);
   }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (page === "library") renderProjects();
 }
 
 // ==========================================
@@ -781,10 +780,24 @@ function bindEvents() {
   }
 
   const menuToggle = $("menu-toggle");
-  if (menuToggle) {
+  const sidebar = $("sidebar");
+  if (menuToggle && sidebar) {
     menuToggle.addEventListener("click", () => {
-      const sidebar = $("sidebar");
-      if (sidebar) sidebar.classList.toggle("open");
+      const isOpen = sidebar.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.addEventListener("click", (event) => {
+      if (!sidebar.classList.contains("open")) return;
+      if (sidebar.contains(event.target) || menuToggle.contains(event.target)) return;
+      sidebar.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && sidebar.classList.contains("open")) {
+        sidebar.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.focus();
+      }
     });
   }
 
@@ -875,6 +888,9 @@ function initMonaStudio() {
   bindEvents();
   setMode(currentMode);
   renderProjects();
+
+  const requestedPage = window.location.hash.replace(/^#/, "");
+  if (pageNames[requestedPage]) navigate(requestedPage, false);
 
   if ("speechSynthesis" in window) {
     loadAudioVoices();
