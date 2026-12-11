@@ -970,3 +970,16 @@ footer span{
   font-weight: 600;
   text-decoration: underline;
 }
+
+
+/* Owner-only Admin status panel */
+.admin-card{max-width:850px}
+.admin-actions{display:flex;flex-wrap:wrap;gap:9px}
+.admin-status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.admin-status-grid>div{display:flex;flex-direction:column;gap:6px;padding:13px;background:#0e1828;border:1px solid var(--line);border-radius:9px}
+.admin-status-grid span{font-size:11px;color:var(--muted)}
+.admin-status-grid b{font-size:13px;color:var(--cyan)}
+.admin-details h3{font-size:15px;margin:8px 0 12px}
+.admin-note{font-size:11px;color:var(--muted);line-height:1.5}
+#admin-token{max-width:100%;font-family:monospace}
+#admin-connect:disabled,#admin-lock:disabled{opacity:.55;cursor:not-allowed}
