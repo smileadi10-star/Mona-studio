@@ -144,9 +144,10 @@
       status("Terhubung · " + (data.model || "Mona Core"));
     } catch (error) {
       console.error("Mona Gateway:", error);
-      add("system", "Gateway belum dapat dijangkau. Aku beralih ke mode lokal; pesan berikutnya tidak akan dikirim ulang secara otomatis.");
+      const detail = String(error?.message || "Kesalahan jaringan tidak diketahui.").slice(0, 240);
+      add("system", "Koneksi AI gagal: " + detail + ". Pesan ini tidak dikirim ulang otomatis; Mona beralih ke jawaban lokal.");
       add("assistant", localReply(userMessage));
-      status("Mode lokal · gateway belum tersedia", true);
+      status("Mode lokal · " + detail, true);
     } finally {
       setBusy(false);
       $("chat-input")?.focus();
