@@ -57,7 +57,7 @@
     unregister(name) {
       known(name);
       delete adapters[name];
-      return this.get(name);
+      return snapshot(name);
     },
 
     async run(name, input, context) {
