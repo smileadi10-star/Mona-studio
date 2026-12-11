@@ -120,10 +120,15 @@
     return "Pesanmu sudah tersimpan. 😊 Saat ini aku berjalan dalam mode lokal sederhana, bukan model AI penuh, jadi belum bisa memahami semua pertanyaan atau membuat jawaban bebas.\n\nCoba minta bantuan untuk kerangka cerita, prompt gambar, rencana adegan video, naskah audio, atau ketik “fitur” untuk melihat kemampuan yang tersedia. Pesanmu tidak dikirim ke layanan luar.";
   }
 
+  function isOfflineMode() {
+    return window.MONA_APP_MODE?.get?.() === "offline";
+  }
+
   async function askGateway(userMessage) {
-    if (!endpoint) {
+    // Offline is a hard network boundary: do not call fetch or the AI gateway.
+    if (isOfflineMode() || !endpoint) {
       add("assistant", localReply(userMessage));
-      status("Mode lokal aktif · tanpa API dan tanpa pengiriman data keluar");
+      status("Mode lokal aktif · tanpa pengiriman ke AI Gateway");
       return;
     }
 
@@ -160,13 +165,32 @@
     const clear = $("chat-clear");
     if (!form || !input || !clear) return;
 
-    status(endpoint ? "Gateway dikonfigurasi · siap diuji" : "Mode lokal aktif · tanpa API");
+    status(isOfflineMode()
+      ? "Mode lokal aktif · gateway diblokir"
+      : endpoint ? "Gateway dikonfigurasi · siap diuji" : "Mode lokal aktif · tanpa API");
     form.addEventListener("submit", async event => {
       event.preventDefault();
       const message = input.value.trim();
       if (!message || busy) return;
       add("user", message);
       input.value = "";
+
+      // Exact natural-language commands switch modes locally, without a gateway request.
+      if (/^mona\s+off$/i.test(message)) {
+        window.MONA_APP_MODE?.set?.("offline");
+        add("assistant", "Mona OFF. Mode Offline aktif. Pesan berikutnya diproses secara lokal dan tidak dikirim ke AI Gateway.");
+        status("Mode lokal aktif · gateway diblokir");
+        return;
+      }
+      if (/^mona\s+on$/i.test(message)) {
+        window.MONA_APP_MODE?.set?.("online");
+        add("assistant", endpoint
+          ? "Mona ON. Mode Online aktif. Pesan berikutnya dapat menggunakan AI Gateway."
+          : "Mona ON. Mode Online dipilih, tetapi endpoint AI belum dikonfigurasi. Aku tetap memakai jawaban lokal.");
+        status(endpoint ? "Mode Online · gateway tersedia" : "Mode Online · endpoint belum tersedia");
+        return;
+      }
+
       await askGateway(message);
     });
     input.addEventListener("keydown", event => {
