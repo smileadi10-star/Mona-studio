@@ -20,7 +20,7 @@ FITUR YANG SUDAH TERSEDIA
 
 STATUS KONEKSI AI
 - Chat AI: Gateway telah dikonfigurasi dan pemilik proyek telah mengonfirmasi jawaban Chat pada aplikasi.
-- Image AI: jalur Cloudflare Workers AI tersedia; hasil gambar nyata masih harus diuji.
+- Image AI: satu uji generasi nyata berhasil melalui Cloudflare Workers AI (FLUX.1 Schnell); ketersediaan tetap bergantung pada kuota dan layanan.
 - Audio AI/TTS: belum dikonfigurasi. Suara perangkat dan alur manual tetap tersedia.
 - Video AI: belum dikonfigurasi. Perencanaan dan pemutaran file lokal tersedia.
 
@@ -29,7 +29,7 @@ BATASAN PENTING
 - Riwayat Chat dan proyek tersimpan di localStorage pada browser/perangkat yang digunakan. Belum ada database server atau sinkronisasi lintas perangkat.
 - PWA menyimpan berkas aplikasi yang di-cache, bukan layanan AI online atau semua file eksternal.
 - APK/native Android belum diverifikasi melalui repositori ini. Jika APK merupakan proyek terpisah, konfigurasi Gateway perlu diperiksa di proyek tersebut.
-- Generator gambar telah memiliki jalur backend, tetapi hasil generasi nyata belum dikonfirmasi.
+- Generator gambar telah berhasil menghasilkan satu gambar uji. Ini bukan jaminan ketersediaan tanpa batas.
 - Jangan menaruh API key atau token rahasia di file JavaScript browser atau GitHub. Rahasia layanan harus disimpan di backend.
 - Jangan mengaktifkan layanan berbayar atau menaikkan paket tanpa persetujuan pemilik proyek.
 
@@ -41,7 +41,7 @@ CARA MENGGUNAKAN
 5. Ekspor cadangan secara berkala karena data proyek dan riwayat chat masih tersimpan di browser.
 
 PENGEMBANGAN SELANJUTNYA
-1. Uji hasil generasi gambar dari Image Studio.
+1. Uji ulang hasil generasi gambar seperlunya dan pantau kuota Workers AI.
 2. Uji PWA pada HP Android: instalasi, ikon, pembaruan, dan pembukaan saat mode pesawat.
 3. Unduh dan uji pemulihan arsip cadangan; buat salinan independen di luar GitHub.
 4. Verifikasi konfigurasi Gateway pada APK jika APK merupakan proyek terpisah.
