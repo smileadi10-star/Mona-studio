@@ -16,7 +16,8 @@ const pageNames = {
   story: "Story Studio",
   library: "Media Library",
   tools: "SDK & Tools",
-  settings: "Pengaturan"
+  settings: "Pengaturan",
+  admin: "Admin Panel"
 };
 
 const STORAGE_KEY = "mona-studio-projects-v1";
