@@ -274,3 +274,10 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Tests verify Audio/Video draft-save mapping, safe AI-unavailable messages with blank endpoints (no network request), and local media preview MIME validation plus valid-file preview setup.
 - Combined GitHub Actions run 48808933989 completed successfully: 11 assertions passed, 0 failed across storage, backup, Audio, and Video fallback tests.
 - These are automated logic tests. Real Android playback, browser Speech Synthesis voice availability, and PWA install/offline behavior remain device-level acceptance checks and are not claimed as verified by CI.
+
+
+## Beta PWA and local workflow contract tests — 2026-12-11
+
+- Added CI checks for PWA manifest validity, standalone launch settings, local icon existence, Service Worker app-shell file existence, and navigation offline fallback wiring.
+- The combined Beta test run 48809102616 passed all 13 assertions across storage/backup, Audio/Video local fallbacks, and PWA static contracts.
+- This is source-level verification only. Android installation, update propagation, and airplane-mode launch still require the actual target device; no device-level result is claimed.
