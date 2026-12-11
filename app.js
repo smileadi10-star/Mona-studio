@@ -631,6 +631,89 @@ function stopAudio() {
 }
 
 // ==========================================
+// LOCAL AUDIO / VIDEO FILE PREVIEW
+// ==========================================
+
+let audioPreviewUrl = null;
+let videoPreviewUrl = null;
+
+function setupMediaPreview(options) {
+  const input = $(options.inputId);
+  const player = $(options.playerId);
+  const playButton = $(options.playButtonId);
+  const status = $(options.statusId);
+
+  if (!input || !player || !playButton || !status) return;
+
+  input.addEventListener("change", () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+
+    if (!file.type || !file.type.startsWith(options.type + "/")) {
+      status.textContent = "Format file tidak sesuai.";
+      input.value = "";
+      return;
+    }
+
+    if (options.type === "audio" && audioPreviewUrl) {
+      URL.revokeObjectURL(audioPreviewUrl);
+    }
+    if (options.type === "video" && videoPreviewUrl) {
+      URL.revokeObjectURL(videoPreviewUrl);
+    }
+
+    const url = URL.createObjectURL(file);
+    if (options.type === "audio") audioPreviewUrl = url;
+    if (options.type === "video") videoPreviewUrl = url;
+
+    player.src = url;
+    player.hidden = false;
+    player.load();
+    playButton.disabled = false;
+    status.textContent = file.name + " siap diputar.";
+  });
+
+  playButton.addEventListener("click", async () => {
+    if (!player.src) {
+      status.textContent = "Pilih file terlebih dahulu.";
+      return;
+    }
+
+    if (player.paused) {
+      try {
+        await player.play();
+        status.textContent = "Sedang diputar.";
+      } catch (error) {
+        console.warn("Mona: pemutaran media gagal.", error);
+        status.textContent = "Tidak dapat memutar file ini di browser.";
+      }
+    } else {
+      player.pause();
+      status.textContent = "Pemutaran dijeda.";
+    }
+  });
+
+  player.addEventListener("ended", () => {
+    status.textContent = "Pemutaran selesai.";
+    playButton.textContent = options.type === "audio"
+      ? "▶ Putar hasil audio"
+      : "▶ Putar hasil video";
+  });
+
+  player.addEventListener("play", () => {
+    playButton.textContent = options.type === "audio"
+      ? "Ⅱ Jeda hasil audio"
+      : "Ⅱ Jeda hasil video";
+  });
+
+  player.addEventListener("pause", () => {
+    playButton.textContent = options.type === "audio"
+      ? "▶ Putar hasil audio"
+      : "▶ Putar hasil video";
+  });
+}
+
+// ==========================================
 // EVENT LISTENERS
 // ==========================================
 
@@ -706,6 +789,22 @@ function bindEvents() {
   if (audioStop) {
     audioStop.addEventListener("click", stopAudio);
   }
+
+  setupMediaPreview({
+    inputId: "audio-file",
+    playerId: "audio-file-preview",
+    playButtonId: "audio-file-play",
+    statusId: "audio-file-status",
+    type: "audio"
+  });
+
+  setupMediaPreview({
+    inputId: "video-file",
+    playerId: "video-preview",
+    playButtonId: "video-play",
+    statusId: "video-status",
+    type: "video"
+  });
 }
 
 // ==========================================
