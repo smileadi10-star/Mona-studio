@@ -972,7 +972,9 @@ function bindEvents() {
   if (generateImageButton) generateImageButton.addEventListener("click", generateImageFromStudio);
 
   const generateAudioButton = $("generate-audio");
-  if (generateAudioButton) generateAudioButton.addEventListener("click", generateAudioFromStudio);\n\n  const canvaCopyButton = $("copy-canva-script");
+  if (generateAudioButton) generateAudioButton.addEventListener("click", generateAudioFromStudio);
+
+  const canvaCopyButton = $("copy-canva-script");
   if (canvaCopyButton) {
     canvaCopyButton.addEventListener("click", copyCanvaScript);
   }
