@@ -205,6 +205,14 @@
     <p class="chat-disclaimer">Catatan: Mona belum menghasilkan jawaban AI di halaman ini. Pesan yang dikirim akan tampil sebagai catatan lokal, bukan dikirim ke model AI.</p>
   </div>
   <div class="page-intro core-intro"><span class="eyebrow">SYSTEM FOUNDATION</span><h2>Mona Core · Peta modul</h2><p>Rumah Mona disusun modular. Mesin dapat ditambahkan atau diganti tanpa membangun ulang seluruh website.</p></div>
+  <div class="page-intro core-intro"><span class="eyebrow">LIVE CHECK</span><h2>Pemeriksaan sistem</h2><p>Status dibaca langsung dari kemampuan browser dan aplikasi pada perangkat ini. Pemeriksaan tidak mengirim data keluar.</p></div>
+  <div class="core-diagnostics" id="core-diagnostics" aria-live="polite">
+    <div class="diagnostic-row"><span><b>Penyimpanan lokal</b><small>Memeriksa browser...</small></span><strong class="diagnostic-state">Memeriksa</strong></div>
+    <div class="diagnostic-row"><span><b>PWA / Service Worker</b><small>Memeriksa dukungan...</small></span><strong class="diagnostic-state">Memeriksa</strong></div>
+    <div class="diagnostic-row"><span><b>Suara perangkat</b><small>Memeriksa Text-to-Speech...</small></span><strong class="diagnostic-state">Memeriksa</strong></div>
+    <div class="diagnostic-row"><span><b>Pemutar media</b><small>Memeriksa audio dan video...</small></span><strong class="diagnostic-state">Memeriksa</strong></div>
+    <div class="diagnostic-row"><span><b>Mona AI Gateway</b><small>Backend AI belum dikonfigurasi.</small></span><strong class="diagnostic-state diagnostic-pending">Belum terhubung</strong></div>
+  </div>
   <div class="core-grid">
     <article class="core-card core-ready"><span>01 · FOUNDATION</span><b>Studio & navigasi</b><small>Kerangka website dan halaman studio yang sudah ada.</small><em>Fondasi tersedia</em></article>
     <article class="core-card"><span>02 · CONVERSATION</span><b>Mona Chat</b><small>Antarmuka chat dan penyimpanan percakapan lokal.</small><em>Antarmuka tahap awal</em></article>
@@ -221,5 +229,6 @@
 </div>
 <script src="app.js" defer></script>
 <script src="chat.js" defer></script>
+<script src="core.js" defer></script>
 </body>
 </html>
