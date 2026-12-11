@@ -141,6 +141,22 @@ function setMode(mode) {
   }
 
   updateConnectionState();
+
+  const imageStatus = $("image-generation-status");
+  if (imageStatus && !imageStatus.dataset.generating) {
+    imageStatus.textContent = online
+      ? (window.MONA_CONFIG?.imageEndpoint ? "Jalur generator gambar tersedia. Siap diuji melalui Mode Online." : "Endpoint generator gambar belum dikonfigurasi.")
+      : "Generator gambar memerlukan Mode Online dan koneksi internet.";
+  }
+
+  const chatNote = $("chat-local-note");
+  if (chatNote) {
+    chatNote.textContent = online
+      ? "Mode Online: pesan dikirim ke Mona AI Gateway untuk diproses."
+      : "Mode Offline: pesan disimpan pada perangkat dan tidak dikirim ke layanan eksternal.";
+  }
+
+  window.dispatchEvent(new CustomEvent("mona:modechange", { detail: { mode: currentMode } }));
 }
 
 function toggleMode() {
