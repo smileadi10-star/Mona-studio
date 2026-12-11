@@ -2,64 +2,67 @@ MONA STUDIO WEB 0.1.0
 ====================
 
 TUJUAN
-Kerangka awal Web Mona Studio yang bisa dibuka di HP Android, dipasang sebagai PWA,
-dan kelak dikembangkan menjadi APK Android.
+Mona Studio adalah ruang kreatif berbasis web yang dapat dibuka di HP Android
+dan dipasang sebagai PWA. Proyek ini dikembangkan bertahap menuju Beta penuh.
 
-FITUR YANG SUDAH ADA
-- Dashboard responsif untuk layar HP.
-- Menu Image Studio, Video Studio, Audio Studio, Story Studio.
+FITUR YANG SUDAH TERSEDIA
+- Dashboard responsif dan navigasi studio.
+- Mona Chat melalui Mona AI Gateway pada Mode Online.
+- Mode Offline untuk fungsi lokal; tidak mengirim pesan chat ke Gateway.
+- Image Studio memiliki jalur generator Cloudflare Workers AI (FLUX.1 Schnell).
+- Story Studio untuk menyimpan naskah, sinopsis, dan dialog.
+- Audio Studio untuk menyimpan naskah, memutar audio lokal, dan memakai suara bawaan perangkat jika didukung.
+- Video Studio untuk menyusun adegan dan memutar file video lokal.
 - Media Library untuk menyimpan proyek di browser.
 - Ekspor dan impor cadangan JSON.
-- Mode Online/Offline sebagai status kerja.
-- Manifest PWA dan Service Worker untuk cache dasar.
-- Tidak membutuhkan API key untuk menjalankan kerangka ini.
+- Manifest PWA dan Service Worker untuk cache dasar offline.
+- Pemeriksaan sistem untuk penyimpanan, PWA, suara, media, adapter, dan status Gateway.
 
-BATASAN
-- Tombol simpan menyimpan teks/proyek secara lokal, bukan menghasilkan gambar/video/audio AI.
-- Mode Offline tidak menjalankan model AI lokal; ia hanya mengizinkan pengelolaan proyek lokal.
-- Data localStorage hanya ada pada browser/perangkat tersebut. Ekspor cadangan secara berkala.
-- Jangan memasukkan API key rahasia ke file JavaScript di browser. Integrasi AI kelak harus memakai backend/proxy yang aman.
+STATUS KONEKSI AI
+- Chat AI: Gateway telah dikonfigurasi dan pemilik proyek telah mengonfirmasi jawaban Chat pada aplikasi.
+- Image AI: jalur Cloudflare Workers AI tersedia; hasil gambar nyata masih harus diuji.
+- Audio AI/TTS: belum dikonfigurasi. Suara perangkat dan alur manual tetap tersedia.
+- Video AI: belum dikonfigurasi. Perencanaan dan pemutaran file lokal tersedia.
 
-CARA MENJALANKAN DI HP
-Pilihan paling mudah:
-1. Unggah isi folder ini ke repositori GitHub baru.
-2. Buka Settings > Pages.
-3. Pada Build and deployment, pilih Deploy from a branch.
-4. Pilih branch main dan folder /(root), lalu Save.
-5. Tunggu URL GitHub Pages muncul.
-6. Buka URL itu di Chrome Android.
-7. Pilih menu Chrome > Tambahkan ke layar utama / Install app.
-Catatan: PWA dan Service Worker memerlukan HTTPS; GitHub Pages menyediakan HTTPS.
-
-CARA MENGUJI SEBELUM HOSTING
-- Ekstrak ZIP.
-- Buka index.html untuk melihat tampilan dasar. Beberapa fitur PWA/offline
-  tidak aktif jika dibuka langsung sebagai file://.
-- Untuk uji penuh, jalankan melalui server lokal atau hosting HTTPS.
+BATASAN PENTING
+- Mode Offline tidak menjalankan model AI lokal; mode ini hanya menggunakan fungsi perangkat dan data lokal yang tersedia.
+- Riwayat Chat dan proyek tersimpan di localStorage pada browser/perangkat yang digunakan. Belum ada database server atau sinkronisasi lintas perangkat.
+- PWA menyimpan berkas aplikasi yang di-cache, bukan layanan AI online atau semua file eksternal.
+- APK/native Android belum diverifikasi melalui repositori ini. Jika APK merupakan proyek terpisah, konfigurasi Gateway perlu diperiksa di proyek tersebut.
+- Generator gambar telah memiliki jalur backend, tetapi hasil generasi nyata belum dikonfirmasi.
+- Jangan menaruh API key atau token rahasia di file JavaScript browser atau GitHub. Rahasia layanan harus disimpan di backend.
+- Jangan mengaktifkan layanan berbayar atau menaikkan paket tanpa persetujuan pemilik proyek.
 
 CARA MENGGUNAKAN
-1. Buka dashboard.
-2. Pilih Story Studio / Image Studio / Video Studio / Audio Studio.
-3. Isi judul dan deskripsi.
-4. Tekan tombol Simpan.
-5. Buka Media Library untuk melihat, menghapus, mengekspor, atau mengimpor proyek.
+1. Buka URL GitHub Pages Mona Studio.
+2. Pilih Mona Online untuk menggunakan Chat AI dan jalur Image AI yang tersedia.
+3. Pilih Mona Offline untuk menggunakan fungsi lokal tanpa mengirim pesan Chat ke Gateway.
+4. Gunakan Story Studio, Audio Studio, Video Studio, dan Media Library untuk mengelola proyek.
+5. Ekspor cadangan secara berkala karena data proyek dan riwayat chat masih tersimpan di browser.
 
-STRUKTUR FOLDER
+PENGEMBANGAN SELANJUTNYA
+1. Uji hasil generasi gambar dari Image Studio.
+2. Uji PWA pada HP Android: instalasi, ikon, pembaruan, dan pembukaan saat mode pesawat.
+3. Unduh dan uji pemulihan arsip cadangan; buat salinan independen di luar GitHub.
+4. Verifikasi konfigurasi Gateway pada APK jika APK merupakan proyek terpisah.
+5. Tambahkan database dan sinkronisasi hanya setelah kebutuhan akun dan privasi ditetapkan.
+6. Pilih penyedia Audio/TTS dan Video setelah kualitas, batas gratis, biaya, dan persyaratan teknis diperiksa.
+7. Lengkapi dokumentasi Beta dan lakukan audit keamanan sebelum peningkatan besar.
+
+STRUKTUR UTAMA
 index.html            Halaman aplikasi
 styles.css            Tampilan dan responsif
-app.js                Navigasi, simpan proyek, ekspor/impor
+app.js                Navigasi, mode, proyek, media, dan adapter kreatif
+chat.js               Chat Online/Offline
+config.js             URL Gateway publik (tanpa rahasia)
+core.js               Identitas Mona dan pemeriksaan sistem
+engine-registry.js    Registry adapter modul
+worker/index.js       Cloudflare Worker dan endpoint AI
+wrangler.toml         Konfigurasi Worker
 manifest.webmanifest  Identitas PWA
 service-worker.js     Cache dasar offline
-assets/icon.svg       Ikon aplikasi
 README-ID.txt         Panduan bahasa Indonesia
 
-TAHAP PENGEMBANGAN SELANJUTNYA
-1. Uji web di realme Note 70.
-2. Rapikan UI berdasarkan tangkapan layar perangkat.
-3. Tambahkan backend aman untuk integrasi AI teks/gambar.
-4. Tambahkan layanan video/audio setelah biaya, batas, dan dukungan jelas.
-5. Bungkus sebagai APK dengan Capacitor atau Trusted Web Activity setelah web stabil.
-
-HOSTING GRATIS
-GitHub Pages: https://docs.github.com/en/pages
-Dokumentasi PWA: https://developer.mozilla.org/docs/Web/Progressive_web_apps
+HOSTING
+GitHub Pages: https://smileadi10-star.github.io/Mona-studio/
+Gateway: https://mona-ai-gateway.smileadi10.workers.dev/health
