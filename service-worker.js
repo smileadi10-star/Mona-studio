@@ -7,6 +7,7 @@ const FILES_TO_CACHE = [
   "./styles.css",
   "./app.js",
   "./chat.js",
+  "./config.js",
   "./core.js",
   "./manifest.webmanifest",
   "./icon.svg",
