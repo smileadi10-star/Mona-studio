@@ -70,3 +70,11 @@ A Cloudflare Worker implementation lives at worker/index.js. It accepts POST /ap
 4. Test /health and a real chat response before calling the gateway connected.
 
 The default model is gemini-3.1-flash-lite; model availability and free-tier limits depend on the Google AI Studio account and can change. Google's free tier may use submitted content to improve products. Do not send secrets or sensitive personal information. The gateway is not live until the owner supplies the API key and deploys the Worker. Voice/TTS is deliberately deferred.
+
+## Beta stabilization milestone
+
+- Added a persistent Chat shortcut in the top bar so Mona Chat is reachable without first opening the mobile drawer.
+- Mobile navigation now exposes its expanded state to assistive technology, closes after choosing a page, and closes on outside tap or Escape.
+- Studio pages can be opened directly with URL hashes such as `#chat`; the selected navigation item updates its current-page state.
+- Service Worker cache advanced to `mona-ai-studio-v13`. Navigation requests now use network-first with a cached offline fallback, reducing the chance that an older cached HTML page hides a published update.
+- This milestone improves navigation and update delivery; it does not connect an AI model or change the local-only privacy behavior.
