@@ -78,6 +78,11 @@
         <div class="workspace-card">
           <label for="video-title">Judul video</label><input id="video-title" placeholder="Contoh: Berkelana di Lembah Lebah Racun">
           <label for="video-scenes">Rencana adegan</label><textarea id="video-scenes" placeholder="Adegan 1: Pembukaan...&#10;Adegan 2: Perjalanan..."></textarea>
+          <label for="video-file">Pilih file hasil video dari perangkat</label>
+          <input id="video-file" type="file" accept="video/*">
+          <button class="secondary-button" id="video-play" type="button" disabled>▶ Putar hasil video</button>
+          <video id="video-preview" class="media-preview" controls playsinline preload="metadata" hidden></video>
+          <p class="media-status" id="video-status" aria-live="polite">Belum ada file video yang dipilih.</p>
           <button class="primary-button save-project" data-kind="Video">Simpan rencana video →</button>
         </div>
       </section>
@@ -95,6 +100,11 @@
     <label for="audio-script">Naskah dialog atau narasi</label>
     <textarea id="audio-script" placeholder="Mona: Kita harus melanjutkan perjalanan..."></textarea>
     <button class="primary-button save-project" data-kind="Audio" type="button">Simpan naskah audio →</button>
+    <label for="audio-file">Pilih file hasil audio dari perangkat</label>
+    <input id="audio-file" type="file" accept="audio/*">
+    <button class="secondary-button" id="audio-file-play" type="button" disabled>▶ Putar hasil audio</button>
+    <audio id="audio-file-preview" class="media-preview" controls preload="metadata" hidden></audio>
+    <p class="media-status" id="audio-file-status" aria-live="polite">Belum ada file audio yang dipilih.</p>
     <label for="audio-voice">Pilih suara</label>
     <select id="audio-voice"><option value="">Suara bawaan perangkat</option></select>
     <button class="secondary-button" id="audio-speak" type="button">▶ Dengarkan Naskah</button>
