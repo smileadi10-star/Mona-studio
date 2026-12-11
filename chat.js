@@ -86,11 +86,11 @@
     const name = identity?.name || "Mona";
 
     if (/^(hai|halo|hello|hi|pagi|siang|sore|malam|assalamualaikum)[!. ]*$/i.test(lower)) {
-      return "Halo, selamat datang. Saya " + name + ". Mode lokal sedang aktif. Percakapan disimpan pada perangkat ini dan tidak dikirim ke layanan AI eksternal. Ada hal yang ingin Anda kerjakan hari ini?";
+      return "Halo, selamat datang. Saya " + name + ". Respons ini menggunakan fungsi lokal Mona. Ada hal yang ingin Anda kerjakan hari ini?";
     }
 
     if (/(siapa kamu|kamu siapa|identitas|profil mona)/i.test(lower)) {
-      return "Saya " + name + ", " + (identity?.role || "asisten dan rekan kreatif") + ". Saya dirancang untuk bersikap ramah, cerdas, tenang, teliti, dan profesional. Saya mengikuti identitas Mona Core. Saat ini saya berjalan dalam mode lokal sederhana dan belum menggunakan model AI mandiri.";
+      return "Saya " + name + ", " + (identity?.role || "asisten dan rekan kreatif") + ". Saya dirancang untuk bersikap ramah, cerdas, tenang, teliti, dan profesional. Saya mengikuti identitas Mona Core. Respons ini sedang diberikan melalui fungsi lokal sederhana, bukan model AI penuh.";
     }
 
     if (/(status|sudah terhubung|koneksi|online|offline|api|gateway)/i.test(lower)) {
@@ -98,7 +98,7 @@
     }
 
     if (/(buat|tulis|susun).*(cerita|sinopsis|naskah|dialog)/i.test(lower) || /(cerita|sinopsis|naskah|dialog)/i.test(lower)) {
-      return "Baik, saya dapat membantu menyusun bahan cerita. Berikut kerangka yang dapat digunakan:\n\nJudul:\nGenre dan suasana:\nTokoh utama:\nTujuan tokoh:\nKonflik:\nAdegan pembuka:\nDialog penting:\nAkhir cerita:\n\nSilakan kirim ide awal Anda. Kita dapat merapikannya secara bertahap. Catatan: mode lokal ini menyediakan kerangka bantuan, belum menghasilkan penulisan bebas seperti model AI.";
+      return "Baik, saya dapat membantu menyusun bahan cerita. Berikut kerangka yang dapat digunakan:\n\nJudul:\nGenre dan suasana:\nTokoh utama:\nTujuan tokoh:\nKonflik:\nAdegan pembuka:\nDialog penting:\nAkhir cerita:\n\nSilakan kirim ide awal Anda. Kita dapat merapikannya secara bertahap. Catatan: fungsi lokal ini menyediakan kerangka bantuan, belum menghasilkan penulisan bebas seperti model AI.";
     }
 
     if (/(prompt|gambar|ilustrasi|visual)/i.test(lower)) {
@@ -117,7 +117,7 @@
       return "Saya dapat membantu melalui fungsi Mona Studio yang tersedia:\n1. Menyusun kerangka cerita dan dialog.\n2. Menyiapkan struktur prompt gambar.\n3. Membuat kerangka adegan video.\n4. Menyiapkan naskah audio.\n5. Menjelaskan status fitur dan cara menggunakan Studio.\n\nSilakan sampaikan pekerjaan yang ingin Anda mulai. Untuk bantuan berbasis AI, aktifkan Mode Online.";
     }
 
-    return "Pesan Anda telah tersimpan. Saat ini saya berjalan dalam mode lokal sederhana, bukan model AI penuh. Karena itu, kemampuan memahami pertanyaan umum dan menyusun jawaban bebas masih terbatas.\n\nSaya dapat membantu menyiapkan kerangka cerita, prompt gambar, rencana adegan video, dan naskah audio. Ketik “fitur” untuk melihat kemampuan yang tersedia. Pesan Anda tidak dikirim ke layanan AI eksternal.";
+    return "Pesan Anda telah tersimpan. Respons ini menggunakan fungsi lokal sederhana, bukan model AI penuh. Karena itu, kemampuan memahami pertanyaan umum dan menyusun jawaban bebas masih terbatas.\n\nSaya dapat membantu menyiapkan kerangka cerita, prompt gambar, rencana adegan video, dan naskah audio. Ketik “fitur” untuk melihat kemampuan yang tersedia.";
   }
 
   function isOfflineMode() {
