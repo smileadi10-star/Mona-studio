@@ -112,3 +112,12 @@ This audit distinguishes source-code availability, live service configuration, o
 - Live public page fetch confirmed the new Chat interface text is published.
 - Live Gateway health: `ok=true`, `chatConfigured=true`, Image available, Audio false, Video false.
 - Health status does not prove a fresh inference. A new model response was not requested during this maintenance pass to avoid consuming AI quota without fresh approval; the project owner had previously confirmed that Chat was responding in the web app.
+
+
+## Audio/TTS selection update — 2026-12-11
+
+- SpeakScribe Gadis is selected only as an optional external, free-tier MP3 creation workflow. Audio Studio links to its Indonesian female neural voice page and explains how to import the downloaded MP3 into Mona.
+- Published limits are 3 tries without an account (up to 1,500 characters each), or 10 renders/month on a free account (up to 5,000 characters per render; new accounts may have a 3/day limit). Limits and terms may change.
+- SpeakScribe is not a documented public API integration. Do not describe it as Mona Core voice, do not route Chat replies to it, and do not send private scripts automatically.
+- ArboTTS remains a candidate only. Its browser/WASM demo and Android Chrome behavior, model/voice mapping, model-weight license, performance, and audio quality must be tested before considering a local adapter.
+- No Worker audio route, API key, paid plan, or change to Chat/Mona Core was made. The existing “Simpan naskah audio” control remains intact.
