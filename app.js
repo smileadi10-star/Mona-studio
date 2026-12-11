@@ -636,6 +636,76 @@ async function generateAudioFromStudio() {
   }
 }
 
+async function requestMonaVideo(input) {
+  const endpoint = window.MONA_CONFIG && window.MONA_CONFIG.videoEndpoint;
+  if (!endpoint) throw new Error("Backend video belum dipasang. Mona Video Engine masih menunggu penyedia video.");
+  if (currentMode !== "online" || !navigator.onLine) throw new Error("Aktifkan Mona Online dan periksa koneksi internet.");
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt: input.prompt, format: "mp4", duration: 5, aspectRatio: "16:9" })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || "Permintaan video gagal.");
+  const payload = result.result || result;
+  let videoUrl = payload.dataUrl || payload.videoUrl || payload.url || "";
+  if (!videoUrl && typeof payload.video === "string" && payload.video) {
+    videoUrl = payload.video.startsWith("data:video/")
+      ? payload.video
+      : "data:video/mp4;base64," + payload.video;
+  }
+  if (typeof videoUrl !== "string" || !/^data:video\/(mp4|webm);base64,/.test(videoUrl) && !/^https:\/\//.test(videoUrl)) {
+    throw new Error("Respons penyedia belum berisi video MP4/WebM atau URL HTTPS yang didukung.");
+  }
+  return { videoUrl, model: result.model || payload.model || "Penyedia video" };
+}
+
+async function generateVideoFromStudio() {
+  const title = $("video-title");
+  const scenes = $("video-scenes");
+  const button = $("generate-video");
+  const status = $("video-generation-status");
+  const panel = $("generated-video-panel");
+  const player = $("generated-video");
+  const download = $("download-generated-video");
+  const prompt = [title && title.value.trim(), scenes && scenes.value.trim()].filter(Boolean).join("\\n\\n");
+  if (!prompt) {
+    if (status) status.textContent = "Isi judul atau rencana adegan terlebih dahulu.";
+    return;
+  }
+  if (prompt.length > 4000) {
+    if (status) status.textContent = "Arahan video terlalu panjang. Maksimal 4.000 karakter.";
+    return;
+  }
+  if (button) button.disabled = true;
+  if (status) status.textContent = "Mona sedang mengirim arahan ke backend video...";
+  if (panel) panel.hidden = true;
+  try {
+    const registry = window.MONA_CORE && window.MONA_CORE.engines;
+    const result = registry
+      ? await registry.run("video", { prompt })
+      : await requestMonaVideo({ prompt });
+    if (player) {
+      player.src = result.videoUrl;
+      player.load();
+    }
+    if (download) download.href = result.videoUrl;
+    if (panel) panel.hidden = false;
+    if (status) status.textContent = "Video berhasil dibuat oleh " + result.model + ". Putar atau unduh hasilnya.";
+  } catch (error) {
+    if (status) status.textContent = error.message || "Gagal membuat video. Coba lagi nanti.";
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+function registerMonaVideoAdapter() {
+  const endpoint = window.MONA_CONFIG && window.MONA_CONFIG.videoEndpoint;
+  const registry = window.MONA_CORE && window.MONA_CORE.engines;
+  if (!endpoint || !registry || registry.get("video").connected) return;
+  registry.register("video", { run: requestMonaVideo }, "Mona Secure Gateway · Video provider");
+}
+
 function registerMonaAudioAdapter() {
   const endpoint = window.MONA_CONFIG && window.MONA_CONFIG.audioEndpoint;
   const registry = window.MONA_CORE && window.MONA_CORE.engines;
@@ -971,6 +1041,9 @@ function bindEvents() {
   const generateImageButton = $("generate-image");
   if (generateImageButton) generateImageButton.addEventListener("click", generateImageFromStudio);
 
+  const generateVideoButton = $("generate-video");
+  if (generateVideoButton) generateVideoButton.addEventListener("click", generateVideoFromStudio);
+
   const generateAudioButton = $("generate-audio");
   if (generateAudioButton) generateAudioButton.addEventListener("click", generateAudioFromStudio);
 
@@ -1024,6 +1097,7 @@ function initMonaStudio() {
   bindEvents();
   registerMonaImageAdapter();
   registerMonaAudioAdapter();
+  registerMonaVideoAdapter();
   setMode(currentMode);
   renderProjects();
 
