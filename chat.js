@@ -12,15 +12,27 @@
   } catch (error) { console.warn("Mona Chat history:", error); }
 
   function persist() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(-100))); }
-    catch (error) { console.warn("Mona Chat storage:", error); }
+    try {
+      // Generated image bytes stay in memory only; chat history remains lightweight.
+      const saved = history.slice(-100).map(item => ({
+        role: item.role,
+        text: item.text,
+        createdAt: item.createdAt
+      }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    } catch (error) { console.warn("Mona Chat storage:", error); }
   }
 
-  function add(role, text) {
-    history.push({ role, text, createdAt: new Date().toISOString() });
+  function add(role, text, media) {
+    const item = { role, text, createdAt: new Date().toISOString() };
+    if (media && typeof media.imageUrl === "string" && media.imageUrl.startsWith("data:image/")) {
+      item.imageUrl = media.imageUrl;
+    }
+    history.push(item);
     history = history.slice(-100);
     persist();
     render();
+    return item;
   }
 
   function render() {
@@ -51,6 +63,18 @@
       const body = document.createElement("div");
       body.textContent = item.text;
       bubble.append(body);
+      if (item.imageUrl) {
+        const image = document.createElement("img");
+        image.className = "chat-generated-image";
+        image.src = item.imageUrl;
+        image.alt = "Gambar yang dibuat melalui Mona Image Studio";
+        const download = document.createElement("a");
+        download.className = "chat-image-download";
+        download.href = item.imageUrl;
+        download.download = "mona-chat-image.jpg";
+        download.textContent = "Unduh gambar";
+        bubble.append(image, download);
+      }
       const time = document.createElement("time");
       const date = new Date(item.createdAt);
       time.textContent = Number.isNaN(date.getTime()) ? "" : date.toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
@@ -193,6 +217,51 @@
     }
   }
 
+  function isImageRequest(message) {
+    if (/\b(?:buat|susun|tulis)\s+(?:kan\s+)?prompt\s+(?:untuk\s+)?gambar\b/i.test(message)) return false;
+    return /\b(?:buatkan|buat|bikin|generate|gambarkan)\b/i.test(message) &&
+      /\b(?:gambar|ilustrasi|image)\b/i.test(message);
+  }
+
+  async function generateImageFromChat(message) {
+    const imageEndpoint = typeof window.MONA_CONFIG?.imageEndpoint === "string"
+      ? window.MONA_CONFIG.imageEndpoint.trim()
+      : "";
+    if (!imageEndpoint || isOfflineMode() || !navigator.onLine) {
+      add("assistant", localReply(message));
+      syncChatMode();
+      return;
+    }
+    if (message.length > 1800) {
+      add("assistant", "Arahan gambar terlalu panjang. Ringkas menjadi maksimal 1.800 karakter, lalu kirim kembali.");
+      return;
+    }
+
+    setBusy(true);
+    status("Mengirim arahan ke Mona Image Engine...");
+    try {
+      const response = await fetch(imageEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: message.trim(), steps: 4 })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Mesin gambar menolak permintaan (" + response.status + ").");
+      if (typeof result.dataUrl !== "string" || !result.dataUrl.startsWith("data:image/")) {
+        throw new Error("Mesin gambar tidak mengembalikan gambar yang valid.");
+      }
+      add("assistant", "Gambar berhasil dibuat melalui " + (result.model || "Mona Image Engine") + ". Unduh gambar ini jika ingin menyimpannya; gambar tidak dimasukkan ke riwayat permanen.", { imageUrl: result.dataUrl });
+      status("Gambar berhasil dibuat · Mona Image Engine");
+    } catch (error) {
+      const detail = String(error?.message || "Mesin gambar sedang tidak tersedia.").slice(0, 240);
+      add("system", "Pembuatan gambar gagal: " + detail);
+      status("Mesin gambar bermasalah", true);
+    } finally {
+      setBusy(false);
+      $("chat-input")?.focus();
+    }
+  }
+
   function init() {
     const form = $("chat-form");
     const input = $("chat-input");
@@ -226,6 +295,10 @@
         return;
       }
 
+      if (isImageRequest(message) && !isOfflineMode() && navigator.onLine) {
+        await generateImageFromChat(message);
+        return;
+      }
       await askGateway(message);
     });
     input.addEventListener("keydown", event => {
