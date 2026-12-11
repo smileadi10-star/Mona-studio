@@ -25,7 +25,7 @@ Last updated: 2026-12-11
 - Workflow: Deploy Mona AI Gateway.
 - GitHub Actions run: https://github.com/smileadi10-star/Mona-studio/actions/runs/48758935139
 - Latest attempt job: `149893531260`, conclusion: `success`.
-- This deployment includes the chat response extraction update and `enable_thinking: false`. The update is deployed, but a successful real chat completion has not yet been confirmed.
+- This deployment includes the chat response extraction update and `enable_thinking: false`. The project owner subsequently confirmed that Mona Chat can now return AI answers in the opened app. This is an owner-reported live test; further stability and Online/Offline gating tests remain.
 - Wrangler deployed Worker `mona-ai-gateway` to:
   https://mona-ai-gateway.smileadi10.workers.dev
 - Worker version ID: `65eb3642-a4b5-40ef-b44c-e7b14c4456c6`.
@@ -45,7 +45,7 @@ GET `/health` returned HTTP 200:
   }
 }
 ```
-This confirms Worker availability and bindings/configuration only. It does not yet prove that an actual chat completion or image generation succeeds.
+This confirms Worker availability and bindings/configuration only. The owner has separately confirmed a successful chat reply. Image generation still requires an actual output test.
 
 ### Current frontend configuration
 - `chatEndpoint`: `https://mona-ai-gateway.smileadi10.workers.dev`
@@ -54,14 +54,14 @@ This confirms Worker availability and bindings/configuration only. It does not y
 - `videoEndpoint`: blank — no approved video provider configured.
 
 ### Next actions
-1. Test a real chat completion after the latest Worker deployment; do not mark chat complete until a model reply is confirmed.
-2. Generate one small test image and confirm a valid image result.
-3. Review CodeQL findings and resolve any verified security issues.
-4. Verify the successful source-backup run artifact can be downloaded and restored.
-5. Test PWA installation, home-screen icon, update, and offline launch on Android.
-6. Plan an independent off-GitHub backup copy; Git history and Actions artifacts are not a substitute for an independently stored backup.
-7. Design database storage only after deciding which user data must persist and how privacy/deletion will work.
-8. Keep Audio/TTS and Video disabled until a suitable provider and adapter are selected and approved.
+1. Retest chat stability with several prompts and verify that Chat OFF truly prevents requests to the AI Gateway; the current web chat.js sends to the configured gateway whenever the endpoint exists, so the Online/Offline mode label alone must not be treated as a confirmed network lock. Check the separate APK command-control behavior too.
+2. Generate one small test image and confirm a valid image result; the Worker route and frontend adapter are present, but output is not yet verified.
+3. Test PWA installation, home-screen icon, update, and airplane-mode launch on Android.
+4. Verify the source-backup archive can be downloaded and restored. The artifact exists, but restore has not been tested.
+5. Make an independent off-GitHub backup copy; Git history and 30-day Actions artifacts are not a permanent independent backup.
+6. Decide whether server-side database storage is needed for accounts, synced projects, or chat history. Current chat history and projects are stored in browser localStorage only.
+7. Check whether the APK is a separate wrapper/build project: no APK package or native Android project files are present in this repository. Complete and test the APK-specific backend configuration separately.
+8. Keep Audio/TTS and Video disabled until suitable providers and dedicated adapters are selected and approved.
 9. Update this file after each verified milestone.
 
 ## PWA implementation milestone — committed, device testing pending
@@ -74,11 +74,23 @@ This confirms Worker availability and bindings/configuration only. It does not y
 - This is implementation committed to GitHub. Actual install prompt, icon appearance on Android, and airplane-mode launch still require a live-device test. PWA offline support covers cached app files, not online AI inference or uncached external resources.
 
 ## Supporting security and backup project
-- Added `.github/workflows/security-check.yml`: scheduled and change-triggered CodeQL analysis for JavaScript/TypeScript. This is static code analysis, not a full antivirus or guarantee that the website is secure.
-- Added `.github/workflows/backup-source.yml`: weekly source archive workflow plus manual dispatch, storing an Actions artifact for 30 days. It is committed but must be run and its artifact verified before backup is considered operational.
+- Added `.github/workflows/security-check.yml`: scheduled and change-triggered CodeQL analysis for JavaScript/TypeScript. Latest run 48764812229 completed successfully, including the CodeQL analysis job. This is static code analysis, not a full antivirus or guarantee that the website is secure.
+- Added `.github/workflows/backup-source.yml`: manual source-backup run 48762650420 completed successfully and produced artifact mona-ai-studio-source-48762650420 (6,260,245 bytes), currently listed as unexpired with expiration on 2027-01-10. Artifact existence is verified; download and restore are not.
 - GitHub repository history remains the primary version history. A separate off-GitHub backup copy and tested restore procedure are still pending.
 - No database has been configured yet. Do not claim chat history or user data is backed up until persistent storage exists and its backup/restore process is tested.
 
+## Owner testing and remaining scope — 2026-12-11
+
+- Owner reports that Mona Chat now answers in the opened app and that the Chat ON/OFF command behavior appears normal. Treat this as owner-reported device testing; do not infer that every APK integration path or network-gating behavior is verified from repository code alone.
+- The latest GitHub Pages deployment run 48764859893 completed successfully.
+- The latest CodeQL run 48764812229 completed successfully.
+- The source backup artifact is present, but it has not been downloaded or restored in a test.
+- Image generation has a configured Cloudflare Workers AI route and frontend adapter, but no successful generated image has yet been confirmed.
+- PWA implementation is committed; Android install, icon appearance, update behavior, and airplane-mode launch remain device tests.
+- No APK/native Android project files are present in this GitHub repository tree. If the installed APK is a separate build or WebView wrapper, its backend URL/configuration and release build must be checked in that separate project.
+- Chat history and saved projects currently use browser localStorage; there is no server-side database or cross-device sync.
+- Audio/TTS and Video are intentionally deferred and remain unconfigured.
+- WordPress Learning, template gallery, and Mona Studio YouTube tutorials are future product plans, not implemented repository features yet.
 ## Cost and provider constraints
 - Keep the project on free options wherever possible.
 - Do not use Gemini API.
