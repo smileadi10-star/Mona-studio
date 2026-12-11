@@ -513,6 +513,68 @@ function clearProjectData() {
   }
 }
 
+
+async function requestMonaImage(input) {
+  const endpoint = window.MONA_CONFIG && window.MONA_CONFIG.imageEndpoint;
+  if (!endpoint) throw new Error("Backend gambar belum dipasang. Image Studio masih menunggu aktivasi Worker.");
+  if (currentMode !== "online" || !navigator.onLine) throw new Error("Aktifkan Mona Online dan periksa koneksi internet.");
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt: input.prompt, steps: 4 })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || "Permintaan gambar gagal.");
+  if (typeof result.dataUrl !== "string" || !result.dataUrl.startsWith("data:image/")) {
+    throw new Error("Backend tidak mengembalikan gambar yang valid.");
+  }
+  return result;
+}
+
+async function generateImageFromStudio() {
+  const promptInput = $("image-prompt");
+  const styleInput = $("image-style");
+  const button = $("generate-image");
+  const status = $("image-generation-status");
+  const panel = $("generated-image-panel");
+  const image = $("generated-image");
+  const download = $("download-generated-image");
+  const prompt = promptInput ? promptInput.value.trim() : "";
+  if (!prompt) {
+    if (status) status.textContent = "Tulis deskripsi gambar terlebih dahulu.";
+    return;
+  }
+  if (prompt.length > 1800) {
+    if (status) status.textContent = "Prompt terlalu panjang. Ringkas menjadi maksimal 1.800 karakter.";
+    return;
+  }
+  if (button) button.disabled = true;
+  if (status) status.textContent = "Mona sedang mengirim prompt ke mesin gambar...";
+  if (panel) panel.hidden = true;
+  try {
+    const registry = window.MONA_CORE && window.MONA_CORE.engines;
+    const styledPrompt = prompt + ", visual style: " + (styleInput ? styleInput.value : "Anime sinematik");
+    const result = registry
+      ? await registry.run("image", { prompt: styledPrompt })
+      : await requestMonaImage({ prompt: styledPrompt });
+    if (image) image.src = result.dataUrl;
+    if (download) download.href = result.dataUrl;
+    if (panel) panel.hidden = false;
+    if (status) status.textContent = "Gambar berhasil dibuat dengan " + (result.model || "mesin gambar Mona") + ". Unduh untuk menyimpan ke perangkat.";
+  } catch (error) {
+    if (status) status.textContent = error.message || "Gagal membuat gambar. Coba lagi nanti.";
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+function registerMonaImageAdapter() {
+  const endpoint = window.MONA_CONFIG && window.MONA_CONFIG.imageEndpoint;
+  const registry = window.MONA_CORE && window.MONA_CORE.engines;
+  if (!endpoint || !registry || registry.get("image").connected) return;
+  registry.register("image", { run: requestMonaImage }, "Cloudflare Workers AI · FLUX.1 Schnell");
+}
+
 // ==========================================
 // MONA AUDIO STUDIO - TEXT TO SPEECH
 // ==========================================
