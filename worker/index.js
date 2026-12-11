@@ -165,8 +165,15 @@ export default {
       if (!reply) return json({ error: "Model belum memberikan jawaban teks.", code: "EMPTY_CHAT_RESULT" }, 502, origin, env);
       return json({ reply, model }, 200, origin, env);
     } catch (error) {
-      const timeout = error?.name === "TimeoutError";
-      return json({ error: timeout ? "Waktu tunggu model habis." : (error.message || "Permintaan gagal diproses.").slice(0, 240) }, timeout ? 504 : 400, origin, env);
+      const timeout = error?.name === "TimeoutError" || /timed?\s*out|timeout/i.test(String(error?.message || ""));
+      const invalidRequest = error instanceof SyntaxError || /Format pesan|Panjang pesan|Format percakapan/i.test(String(error?.message || ""));
+      const status = timeout ? 504 : invalidRequest ? 400 : 502;
+      const message = timeout
+        ? "Waktu tunggu model habis."
+        : invalidRequest
+          ? (error.message || "Format permintaan tidak sesuai.").slice(0, 240)
+          : "Layanan model AI sedang mengalami kendala. Silakan coba kembali.";
+      return json({ error: message, code: timeout ? "CHAT_TIMEOUT" : invalidRequest ? "INVALID_CHAT_REQUEST" : "CHAT_UPSTREAM_ERROR" }, status, origin, env);
     }
   }
 };
