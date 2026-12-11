@@ -110,7 +110,7 @@ async function adminAuthorized(request,env) {
   const expected=env.ADMIN_API_TOKEN;
   const sessionConfigured=typeof env.ADMIN_SESSION_SECRET==="string"&&env.ADMIN_SESSION_SECRET.length>=32;
   const auth=request.headers.get("Authorization")||"";
-  const match=auth.match(/^Bearer\\s+(.+)$/i);
+  const match=auth.match(/^Bearer\s+(.+)$/i);
   const token=match?match[1]:"";
   const staticValid=typeof expected==="string"&&expected.length>=32&&await constantTimeTokenMatch(token,expected);
   return staticValid||(!staticValid&&sessionConfigured&&await validAdminSession(token,env));
