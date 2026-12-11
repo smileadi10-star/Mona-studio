@@ -99,6 +99,16 @@
     <input id="audio-title" placeholder="Contoh: Dialog Mona - Adegan 1">
     <label for="audio-script">Naskah dialog atau narasi</label>
     <textarea id="audio-script" placeholder="Mona: Kita harus melanjutkan perjalanan..."></textarea>
+    <div class="script-meta"><span id="audio-script-count">0 / 1.000 karakter</span><span>Canva membatasi sekitar 1.000 karakter per konversi.</span></div>
+    <div class="canva-voice-panel">
+      <div><span class="eyebrow">CANVA AI VOICE</span><h3>Gunakan suara AI Canva</h3><p>Salin naskah, buka Canva AI Voice, pilih suara Bahasa Indonesia, lalu buat dan unduh hasilnya sebagai MP3.</p></div>
+      <div class="canva-actions">
+        <button class="primary-button" id="copy-canva-script" type="button">Salin naskah untuk Canva</button>
+        <a class="secondary-button canva-link" href="https://www.canva.com/id_id/fitur/ai-pembuat-suara/" target="_blank" rel="noopener noreferrer">Buka Canva AI Voice ↗</a>
+      </div>
+      <p class="canva-steps">Setelah MP3 diunduh, kembali ke bagian “Pilih file hasil audio dari perangkat” di bawah, pilih MP3, lalu tekan Putar.</p>
+      <p class="audio-status" id="canva-copy-status" aria-live="polite"></p>
+    </div>
     <button class="primary-button save-project" data-kind="Audio" type="button">Simpan naskah audio →</button>
     <label for="audio-file">Pilih file hasil audio dari perangkat</label>
     <input id="audio-file" type="file" accept="audio/*">
