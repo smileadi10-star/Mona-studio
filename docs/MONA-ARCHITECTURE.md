@@ -9,7 +9,7 @@ This section records the original prototype stage, when the chat page had local-
 - The static web PWA is hosted on GitHub Pages and connects Mona Chat to a Cloudflare Worker through the public `chatEndpoint` in `config.js`.
 - The Worker handles `POST /api/chat` using the Cloudflare Workers AI binding and configured chat model. The owner has confirmed that Mona Chat now returns AI answers in the opened app.
 - Chat history remains in browser localStorage; there is no server-side conversation database or cross-device synchronization.
-- Image generation has a configured frontend route and Cloudflare Workers AI implementation, but an actual generated image has not yet been confirmed.
+- Image generation has a configured frontend route and Cloudflare Workers AI implementation. One real FLUX.1 Schnell generation was confirmed during the 2026-12-11 Beta smoke test; this does not guarantee unlimited quota.
 - Audio/TTS and Video are not configured. Their provider-neutral routes are scaffolding only.
 - The installed APK-specific build/configuration is not represented by native Android project files in this repository and must be checked separately if it is a distinct wrapper/build.
 - PWA installation and offline launch still require testing on the owner's Android device.
@@ -162,3 +162,10 @@ No TTS provider is selected or activated in this milestone. Cloudflare's MeloTTS
 - Avoid slang, written laughter, excessive emoji, and unsolicited jokes at the start of a conversation. Humor is used only when invited or clearly welcomed by the user.
 - Current verified health response: Chat configured = true; Image route available = true; Audio = false; Video = false.
 - The actual image-generation output test, Audio/TTS provider selection, and Video provider selection remain open items.
+
+
+## Beta readiness correction — 2026-12-11
+
+- Audio AI/TTS and Video AI generation controls are disabled while their endpoints are blank. Local script saving, device speech synthesis, local audio/video playback, and scene planning remain available.
+- The Chat engine registry now identifies Chat as Gateway-managed by `chat.js`, rather than incorrectly describing the Chat path as a local fallback. Chat continues to use its existing Gateway integration; no Chat/Core/Gateway flow was replaced.
+- SDK & Tools now reports the successful single image-generation smoke test accurately. Audio/TTS and Video AI remain unavailable until an approved provider is configured.
