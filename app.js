@@ -1135,7 +1135,7 @@ function initMonaStudio() {
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => {
       navigator.serviceWorker
-        .register("./service-worker.js")
+        .register("./service-worker.js", { updateViaCache: "none" })
         .catch((error) => {
           console.warn("Mona: service worker gagal didaftarkan.", error);
         });
