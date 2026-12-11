@@ -177,3 +177,22 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Added a link and import instructions in Audio Studio. The user creates the MP3 on SpeakScribe, downloads it, then imports it into Mona's existing local audio player.
 - This is an external workflow, not an integrated Mona TTS engine or public API. No credentials, backend route, or paid provider are configured. Existing Chat, Mona Core, Save Audio Script, and device speech controls are preserved.
 - ArboTTS remains a research candidate for a future local/browser TTS adapter. Android Chrome compatibility, exact browser model/voice mapping, model-weight licensing, performance, and audio quality have not been independently verified. Do not load model weights automatically or claim offline voice integration.
+
+
+## Beta smoke-test update — 2026-12-11 (latest web build)
+
+- A live browser smoke test opened all 9 main navigation destinations successfully: Dashboard, Mona Chat, Image Studio, Video Studio, Audio Studio, Story Studio, Media Library, SDK & Tools, and Pengaturan.
+- Mona Chat returned a real response through the configured AI Gateway during the live test.
+- Image Studio completed a real test generation using `@cf/black-forest-labs/flux-1-schnell`; the app displayed a generated JPEG and its success message. This verifies one successful generation, not unlimited availability or quota.
+- The small app-startup initialization adjustment in `app.js` and service-worker cache bump to `mona-ai-studio-v26` were deployed. Latest known Pages run 48785618531 and Security run 48785619925 completed successfully for commit 71c52e3e.
+- Audio Studio source inspection confirms local script saving, clipboard copy, browser SpeechSynthesis, and local audio-file preview/playback handlers are present. These controls were not all exercised in the live browser test. Cloud Audio AI/TTS remains unconfigured.
+- Video Studio provides local scene planning and video-file preview/playback. Its AI video generation endpoint remains unconfigured; timeline editing and advanced rendering are future work.
+- APK inspection is being performed separately by the project owner. Do not infer that APK connectivity, UI, or parity is verified from the web test.
+- No Chat, Core, Gateway, or visual redesign was made in this maintenance pass. Preserve these stable areas while completing remaining Beta checks.
+
+### Remaining Beta checks after the smoke test
+1. Owner's installed APK check: note the exact screen/error and test Online/Offline behavior separately from the web app.
+2. Android PWA install/update/airplane-mode launch on the target device.
+3. Verify export/import backup and restore using a disposable test project; download and restore the source archive.
+4. Review Gateway abuse controls and usage limits before inviting external users.
+5. Keep Audio AI/TTS and Video AI disabled until an appropriate provider and any costs are explicitly approved.
