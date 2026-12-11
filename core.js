@@ -26,7 +26,6 @@
 })();
 
 (() => {
-(() => {
   const panel = document.getElementById("core-diagnostics");
   if (!panel) return;
 
