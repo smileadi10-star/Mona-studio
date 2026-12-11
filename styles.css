@@ -936,3 +936,5 @@ footer span{
   text-decoration:none;
 }
 #generate-image:disabled{opacity:.65;cursor:wait}
+
+.generated-image-panel[hidden]{display:none}
