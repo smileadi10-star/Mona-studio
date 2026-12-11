@@ -158,9 +158,19 @@
     "Siap", "");
   }
 
-  checkStorage();
-  checkServiceWorker();
-  checkSpeech();
-  checkMedia();
-  checkEngineRegistry();
+  function runDiagnostics() {
+    checkStorage();
+    checkServiceWorker();
+    checkSpeech();
+    checkMedia();
+    checkEngineRegistry();
+    checkGateway();
+    window.addEventListener("mona:modechange", checkGateway);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", runDiagnostics, { once: true });
+  } else {
+    runDiagnostics();
+  }
 })();
