@@ -621,6 +621,7 @@ async function requestMonaAudio(input) {
 }
 
 async function generateAudioFromStudio() {
+  const endpoint = window.MONA_CONFIG && window.MONA_CONFIG.audioEndpoint;
   const scriptInput = $("audio-script");
   const button = $("generate-audio");
   const status = $("audio-generation-status");
@@ -628,6 +629,10 @@ async function generateAudioFromStudio() {
   const player = $("generated-audio");
   const download = $("download-generated-audio");
   const prompt = scriptInput ? scriptInput.value.trim() : "";
+  if (!endpoint) {
+    if (status) status.textContent = "Audio AI belum tersedia. Gunakan simpan naskah, suara perangkat, atau impor audio lokal.";
+    return;
+  }
   if (!prompt) {
     if (status) status.textContent = "Tulis naskah dialog atau narasi terlebih dahulu.";
     return;
@@ -683,6 +688,7 @@ async function requestMonaVideo(input) {
 }
 
 async function generateVideoFromStudio() {
+  const endpoint = window.MONA_CONFIG && window.MONA_CONFIG.videoEndpoint;
   const title = $("video-title");
   const scenes = $("video-scenes");
   const button = $("generate-video");
@@ -691,6 +697,10 @@ async function generateVideoFromStudio() {
   const player = $("generated-video");
   const download = $("download-generated-video");
   const prompt = [title && title.value.trim(), scenes && scenes.value.trim()].filter(Boolean).join("\n\n");
+  if (!endpoint) {
+    if (status) status.textContent = "Video AI belum tersedia. Rencana adegan dan pemutaran video lokal tetap dapat digunakan.";
+    return;
+  }
   if (!prompt) {
     if (status) status.textContent = "Isi judul atau rencana adegan terlebih dahulu.";
     return;
@@ -726,6 +736,32 @@ function registerMonaVideoAdapter() {
   const registry = window.MONA_CORE && window.MONA_CORE.engines;
   if (!endpoint || !registry || registry.get("video").connected) return;
   registry.register("video", { run: requestMonaVideo }, "Mona Secure Gateway · Video provider");
+}
+
+function syncCreativeAvailability() {
+  const audioReady = Boolean(window.MONA_CONFIG && window.MONA_CONFIG.audioEndpoint);
+  const videoReady = Boolean(window.MONA_CONFIG && window.MONA_CONFIG.videoEndpoint);
+  const audioButton = $("generate-audio");
+  const videoButton = $("generate-video");
+  const audioStatus = $("audio-generation-status");
+  const videoStatus = $("video-generation-status");
+
+  if (audioButton) {
+    audioButton.disabled = !audioReady;
+    audioButton.textContent = audioReady ? "✦ Generate audio AI" : "Audio AI belum tersedia";
+    audioButton.setAttribute("aria-disabled", String(!audioReady));
+  }
+  if (videoButton) {
+    videoButton.disabled = !videoReady;
+    videoButton.textContent = videoReady ? "✦ Generate video AI" : "Video AI belum tersedia";
+    videoButton.setAttribute("aria-disabled", String(!videoReady));
+  }
+  if (audioStatus && !audioReady) {
+    audioStatus.textContent = "Belum ada penyedia Audio AI/TTS yang dikonfigurasi. Simpan naskah, gunakan suara perangkat, atau impor file audio lokal.";
+  }
+  if (videoStatus && !videoReady) {
+    videoStatus.textContent = "Belum ada penyedia Video AI yang dikonfigurasi. Penyusunan adegan dan pemutaran file video lokal tetap tersedia.";
+  }
 }
 
 function registerMonaAudioAdapter() {
@@ -1120,6 +1156,7 @@ function initMonaStudio() {
   registerMonaImageAdapter();
   registerMonaAudioAdapter();
   registerMonaVideoAdapter();
+  syncCreativeAvailability();
   setMode(currentMode);
   renderProjects();
 
