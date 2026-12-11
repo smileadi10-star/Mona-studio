@@ -222,3 +222,11 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Generated images appear in the Chat response with a direct download link. Image bytes remain in session memory and are deliberately excluded from localStorage chat history to avoid filling browser storage; users should download the image to keep it.
 - Offline mode does not call the image endpoint; it retains the local prompt-help response. This feature reuses the existing Worker image route and does not modify the Worker, Chat Gateway request format, or Mona Core architecture.
 - Actual image-generation quota and live Chat-to-Image end-to-end behavior still need a small owner-device acceptance test after deployment.
+
+## Admin backend foundation — 2026-12-11
+
+- Added an isolated, read-only Admin API route: `GET /api/admin/status` in `worker/index.js`. It reports only Gateway/engine availability and Admin capability flags; it does not expose secrets, prompts, user data, or account records.
+- Admin API requires an `Authorization: Bearer` token checked against the Cloudflare Worker secret `ADMIN_API_TOKEN` (minimum 32 characters). The secret is not stored in the repository or frontend. Configure it separately with `npx wrangler secret put ADMIN_API_TOKEN` or the Cloudflare Worker Secrets dashboard before authenticated Admin status checks can pass.
+- Added Authorization to the existing CORS allowed headers. Admin requests use the existing per-isolate best-effort rate limit.
+- This is an initial security-protected status API, not a complete Admin Panel. User login/session management, roles, account CRUD, audit history, and persistent database are not implemented. No user database is configured, so these features remain explicitly unavailable.
+- Existing Chat, image, audio, and video request paths were left unchanged. Deployment and authenticated live verification remain pending; do not mark Admin as operational until the Worker secret is configured and a valid-token request succeeds.
