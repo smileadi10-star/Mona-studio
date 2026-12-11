@@ -84,7 +84,7 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Owner reports that Mona Chat now answers in the opened app and that the Chat ON/OFF command behavior appears normal. A subsequent source review found that the web chat did not enforce Offline mode before fetch. The web source has now been patched to gate gateway requests and recognize exact “Mona OFF” / “Mona ON” chat commands. Live network-block verification and separate APK verification are still pending.
 - The latest GitHub Pages deployment run 48764859893 completed successfully.
 - The latest CodeQL run 48764812229 completed successfully.
-- The source backup artifact is present, but it has not been downloaded or restored in a test.
+- The source backup artifact was downloaded and its ZIP/TAR contents were successfully extracted in a temporary test directory. The tested snapshot is commit `fce1cf6`, which predates the latest Beta fixes; a fresh backup of the current main branch and an independent copy outside GitHub are still pending.
 - Image generation has a configured Cloudflare Workers AI route and frontend adapter; one real FLUX.1 Schnell image was successfully generated during the later Beta smoke test.
 - PWA implementation is committed; Android install, icon appearance, update behavior, and airplane-mode launch remain device tests.
 - No APK/native Android project files are present in this GitHub repository tree. If the installed APK is a separate build or WebView wrapper, its backend URL/configuration and release build must be checked in that separate project.
@@ -206,3 +206,11 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Corrected the Engine Registry Chat slot label to Gateway-managed via the existing `chat.js` path. No Chat request flow or Gateway behavior was changed.
 - Remaining owner-device acceptance tests: Android PWA install/update/airplane-mode launch; APK-specific configuration if separate; export/import restore and source archive restore. These cannot be certified from static repository checks alone.
 - Security limitation remains: the public Gateway has no user authentication and its in-memory rate limit is best-effort. Keep Beta restricted to trusted testing; do not invite public-scale use until durable abuse controls and authentication are designed.
+
+
+## Source backup restore verification — 2026-12-11
+
+- Downloaded Actions artifact `mona-ai-studio-source-48762650420` (artifact ID `16509339299`; source snapshot commit `fce1cf602fde2ec48d046f223fd157ba1869b503`).
+- ZIP integrity test passed. The nested `mona-ai-studio-source.tar.gz` was extracted and its TAR listing validated.
+- Extracted 24 source files into a temporary test directory; `app.js`, `index.html`, `worker/index.js`, and `MONA-PROJECT-STATUS.md` were present and non-empty.
+- This proves the historical backup artifact can be restored. It does not include the latest Beta readiness commits. A new post-acceptance backup and independent storage outside GitHub remain pending.
