@@ -838,7 +838,7 @@ function bindEvents() {
     audioSpeak.addEventListener("click", speakAudioScript);
   }
 
-  const canvaCopyButton = $("copy-canva-script");
+  const generateImageButton = $("generate-image");\n  if (generateImageButton) generateImageButton.addEventListener("click", generateImageFromStudio);\n\n  const canvaCopyButton = $("copy-canva-script");
   if (canvaCopyButton) {
     canvaCopyButton.addEventListener("click", copyCanvaScript);
   }
@@ -886,6 +886,7 @@ function initMonaStudio() {
   projects = loadProjects();
 
   bindEvents();
+  registerMonaImageAdapter();
   setMode(currentMode);
   renderProjects();
 
