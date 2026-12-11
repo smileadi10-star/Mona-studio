@@ -176,6 +176,7 @@ window.MONA_APP_MODE = Object.freeze({
 
 function navigate(page, syncLocation = true) {
   if (!pageNames[page]) return;
+  if (page !== "admin" && typeof window.MONA_ADMIN_LOCK === "function") window.MONA_ADMIN_LOCK();
   const target = $("page-" + page);
   if (!target) {
     console.warn("Mona: halaman tidak ditemukan:", page);
