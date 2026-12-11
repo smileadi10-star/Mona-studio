@@ -258,3 +258,11 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Worker route: `POST /api/admin/backup/email`; it requires a valid Admin bearer token or signed recovery session.
 - The Worker deployment for the recovery and backup routes completed successfully in GitHub Actions run 48802376333. This confirms deployment only; live OTP delivery and email backup remain untested because the Apps Script Web App and required Worker secrets have not yet been configured.
 - Final Pages deployment and CodeQL analysis for commit `382d7f7` were still running at the time of this status update.
+
+
+## Beta storage and backup regression tests — 2026-12-11
+
+- Added an isolated Node.js test suite for the existing browser storage and backup functions; the production app logic was not refactored.
+- Automated checks cover storage fallback and browser-storage exceptions, malformed saved records, backup export JSON, import validation, duplicate-ID handling, merge behavior, rollback when saving fails, oversized files, and invalid JSON.
+- GitHub Actions run 48808517300 completed successfully. All storage/backup test cases passed.
+- This verifies the tested application logic in CI. It does not replace the owner's Android browser acceptance test for downloading a backup file and restoring it through the live PWA.
