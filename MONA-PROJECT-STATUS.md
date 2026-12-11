@@ -239,3 +239,13 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - The panel reports Chat/Image/Audio/Video availability and explicitly shows that user management and a persistent database are not implemented.
 - Service Worker cache advanced to `mona-ai-studio-v30` and includes `admin.js`.
 - This frontend is committed source code, not proof that Admin access is configured or live. Cloudflare Worker secret `ADMIN_API_TOKEN` is still required. Email recovery, user roles, secure session cookies, audit history, and off-GitHub backup are not yet implemented. Do not call Admin fully active until the secret is privately configured and a live authenticated request succeeds.
+
+
+## Gmail Admin recovery — 2026-12-11
+
+- Added `recovery/Code.gs`, a Google Apps Script email relay using GmailApp. It sends a six-digit, single-use OTP with a 10-minute expiry, a 60-second send cooldown, and a five-attempt verification cap. The code is stored as a SHA-256 digest in Script Cache.
+- Added `recovery/README-ID.md` with private deployment and Script Properties setup. The owner must create/deploy the Apps Script Web App, authorize Gmail sending, and privately configure Worker secrets; source in GitHub alone does not activate email delivery.
+- Worker source now includes `POST /api/admin/recovery/request` and `POST /api/admin/recovery/verify`. Successful verification mints a signed, 15-minute Admin status session using `ADMIN_SESSION_SECRET`. The existing static Admin token path remains supported.
+- Admin Panel now includes a recovery-code flow. Session tokens remain in page memory only and are cleared when the panel is locked, the user leaves the page, or the page is hidden.
+- Required Cloudflare Worker secrets: `ADMIN_SESSION_SECRET`, `RECOVERY_SERVICE_SECRET`, and `RECOVERY_SERVICE_URL`. The optional `ADMIN_API_TOKEN` remains a separate static access key. Never commit or send these values in chat.
+- This is limited to a short-lived session for the current read-only Admin status panel. It does not rotate the static Admin token or implement user management. Email delivery and live OTP acceptance remain pending until the owner deploys Apps Script and configures Worker secrets.
