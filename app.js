@@ -624,6 +624,42 @@ function speakAudioScript() {
   }
 }
 
+async function copyCanvaScript() {
+  const scriptInput = $("audio-script");
+  const status = $("canva-copy-status");
+  const script = scriptInput ? scriptInput.value.trim() : "";
+
+  if (!script) {
+    if (status) status.textContent = "Tulis naskah terlebih dahulu.";
+    return;
+  }
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(script);
+    } else {
+      const temporary = document.createElement("textarea");
+      temporary.value = script;
+      temporary.setAttribute("readonly", "");
+      temporary.style.position = "fixed";
+      temporary.style.opacity = "0";
+      document.body.appendChild(temporary);
+      temporary.select();
+      const copied = document.execCommand("copy");
+      temporary.remove();
+      if (!copied) throw new Error("Clipboard tidak tersedia");
+    }
+    if (status) {
+      status.textContent = script.length > 1000
+        ? "Naskah tersalin. Panjangnya " + script.length + " karakter; bagi menjadi beberapa bagian maksimal sekitar 1.000 karakter di Canva."
+        : "Naskah berhasil disalin. Tempelkan di Canva AI Voice.";
+    }
+  } catch (error) {
+    console.warn("Mona: salin naskah Canva gagal.", error);
+    if (status) status.textContent = "Gagal menyalin otomatis. Tekan lama naskah lalu pilih Salin.";
+  }
+}
+
 function stopAudio() {
   if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
@@ -786,6 +822,22 @@ function bindEvents() {
 
   if (audioSpeak) {
     audioSpeak.addEventListener("click", speakAudioScript);
+  }
+
+  const canvaCopyButton = $("copy-canva-script");
+  if (canvaCopyButton) {
+    canvaCopyButton.addEventListener("click", copyCanvaScript);
+  }
+
+  const audioScript = $("audio-script");
+  const scriptCount = $("audio-script-count");
+  if (audioScript && scriptCount) {
+    const updateScriptCount = () => {
+      scriptCount.textContent = audioScript.value.length.toLocaleString("id-ID") + " / 1.000 karakter";
+      scriptCount.classList.toggle("over-limit", audioScript.value.length > 1000);
+    };
+    audioScript.addEventListener("input", updateScriptCount);
+    updateScriptCount();
   }
 
   if (audioStop) {
