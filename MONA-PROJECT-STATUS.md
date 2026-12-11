@@ -169,3 +169,11 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Final Chat reliability deployment completed: Pages run 48780211021 succeeded; Worker deployment run 48780190121 succeeded; CodeQL run 48780198353 succeeded.
 - Live public checks after deployment confirmed the latest Mona Studio page is published and Gateway `/health` returns `ok=true`, `chatConfigured=true`, Image available, Audio unavailable, Video unavailable.
 - The live health endpoint verifies Gateway configuration, not a new Chat inference. The owner had previously confirmed that Chat replies in the web app; no additional inference was sent during this maintenance pass to avoid consuming AI quota without a fresh approval.
+
+
+## Audio voice selection — 2026-12-11
+
+- Selected SpeakScribe's Gadis voice as an optional free external TTS tool for immediate Audio Studio workflows. It provides Indonesian female neural speech and MP3 downloads. Published free limits: 3 tries without an account (up to 1,500 characters each), or 10 renders/month with a free account (up to 5,000 characters each; new accounts may have a 3/day limit).
+- Added a link and import instructions in Audio Studio. The user creates the MP3 on SpeakScribe, downloads it, then imports it into Mona's existing local audio player.
+- This is an external workflow, not an integrated Mona TTS engine or public API. No credentials, backend route, or paid provider are configured. Existing Chat, Mona Core, Save Audio Script, and device speech controls are preserved.
+- ArboTTS remains a research candidate for a future local/browser TTS adapter. Android Chrome compatibility, exact browser model/voice mapping, model-weight licensing, performance, and audio quality have not been independently verified. Do not load model weights automatically or claim offline voice integration.
