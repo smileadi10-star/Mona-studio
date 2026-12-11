@@ -952,3 +952,21 @@ footer span{
 .audio-generation-panel p { line-height: 1.55; }
 .generated-audio-panel { display: grid; gap: 12px; margin-top: 14px; }
 .generated-audio-panel audio { width: 100%; }
+
+
+/* Chat image-generation result */
+.chat-generated-image {
+  display: block;
+  width: min(100%, 520px);
+  max-height: 520px;
+  object-fit: contain;
+  margin-top: 12px;
+  border-radius: 12px;
+}
+.chat-image-download {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent, #5b86a8);
+  font-weight: 600;
+  text-decoration: underline;
+}
