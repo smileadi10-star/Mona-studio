@@ -60,16 +60,16 @@ This profile defines the character and product behavior; it does not itself conn
 
 The chat client sends recent conversation context to a configurable backend endpoint only when window.MONA_CONFIG.chatEndpoint is set. Conversation history remains in browser localStorage; no server-side conversation database is added.
 
-A Cloudflare Worker implementation lives at worker/index.js. It accepts POST /api/chat and GET /health, uses the canonical Mona persona as a system instruction, forwards text requests to Gemini Developer API using the server-side GEMINI_API_KEY secret, validates input, limits recent context and request size, applies a best-effort per-isolate rate limit, and times out upstream requests. It never returns the provider key to the browser.
+A Cloudflare Worker implementation lives at worker/index.js. It accepts POST /api/chat and GET /health, uses the canonical Mona persona as a system instruction, and calls Cloudflare Workers AI through the server-side AI binding. No external provider API key is required for this chat route. The default model is @cf/zai-org/glm-4.7-flash; it is a multilingual model optimized for dialogue and instruction following. The model can be changed through the CHAT_MODEL Worker variable without changing browser code. The Worker validates input, limits recent context and request size, and applies a best-effort per-isolate rate limit.
 
 ### Activation required
 
-1. Create a Gemini API key in Google AI Studio and set it as a Cloudflare Worker secret named GEMINI_API_KEY.
+1. Enable Workers AI for the Cloudflare account and retain the AI binding in wrangler.toml.
 2. Deploy worker/index.js as a Cloudflare Worker. Set ALLOWED_ORIGIN to the exact GitHub Pages origin if it differs from the default.
 3. Set chatEndpoint in config.js to the deployed Worker base URL.
 4. Test /health and a real chat response before calling the gateway connected.
 
-The default model is gemini-3.1-flash-lite; model availability and free-tier limits depend on the Google AI Studio account and can change. Google's free tier may use submitted content to improve products. Do not send secrets or sensitive personal information. The gateway is not live until the owner supplies the API key and deploys the Worker. Voice/TTS is deliberately deferred.
+Workers AI currently includes a 10,000-Neuron daily free allocation. On the Workers Free plan, requests stop when the daily allowance is exhausted; exceeding it requires moving to a paid plan. Do not upgrade or enable paid billing without owner approval. Model availability and pricing can change, so verify the dashboard before activation. Voice/TTS is deliberately deferred.
 
 ## Beta stabilization milestone
 
