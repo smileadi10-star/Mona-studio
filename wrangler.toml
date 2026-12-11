@@ -8,7 +8,7 @@ binding = "AI"
 
 [vars]
 ALLOWED_ORIGIN = "https://smileadi10-star.github.io"
-GEMINI_MODEL = "gemini-3.1-flash-lite"
+CHAT_MODEL = "@cf/zai-org/glm-4.7-flash"
 # Configure provider endpoints only after selecting and approving a provider:
 # IMAGE_API_URL = "https://provider.example/v1/images"
 # AUDIO_API_URL = "https://provider.example/v1/audio"
@@ -17,7 +17,6 @@ GEMINI_MODEL = "gemini-3.1-flash-lite"
 # CREATIVE_TIMEOUT_MS = "60000"
 
 # Store provider credentials as Worker secrets, never in the PWA:
-# npx wrangler secret put GEMINI_API_KEY
 # npx wrangler secret put IMAGE_API_KEY
 # npx wrangler secret put AUDIO_API_KEY
 # npx wrangler secret put VIDEO_API_KEY
