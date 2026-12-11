@@ -13,7 +13,7 @@ This section records the original prototype stage, when the chat page had local-
 - Audio/TTS and Video are not configured. Their provider-neutral routes are scaffolding only.
 - The installed APK-specific build/configuration is not represented by native Android project files in this repository and must be checked separately if it is a distinct wrapper/build.
 - PWA installation and offline launch still require testing on the owner's Android device.
-- Important Online/Offline note: the current web `chat.js` sends to the configured chat gateway whenever `chatEndpoint` is present. The app's mode label/toggle must not be assumed to block network requests until an explicit OFF guard is implemented and tested.
+- Online/Offline boundary: `chat.js` checks the shared app mode before sending a chat request. Exact `Mona OFF` / `Mona ON` commands switch modes locally. Mona Core health checks also skip network access in Offline mode. Live browser Network-panel verification and separate APK verification are still pending.
 ## Target architecture
 
 - Web client (GitHub Pages): navigation, studio interfaces, chat interface, local drafts, and media preview.
@@ -41,14 +41,14 @@ This section records the original prototype stage, when the chat page had local-
 
 ## Runtime diagnostics milestone
 
-The Mona Core diagnostics panel performs local capability checks only:
+The Mona Core diagnostics panel performs local capability checks and, in Online mode only, a public Gateway health check:
 - browser localStorage read/write availability;
 - Service Worker support and registration state;
 - browser speechSynthesis availability;
 - native audio/video playback capability;
-- AI Gateway remains explicitly marked as not connected until a real backend endpoint is configured.
+- Gateway health is read from `GET /health`; it reports configured Chat and Image availability plus unconfigured Audio/Video status. Offline mode skips this request.
 
-These checks do not send user content or device data to a server. A supported browser API does not guarantee that a particular device has a usable voice or media codec; the panel reports capability, not output quality.
+The Gateway health check sends no conversation content or device data. Local capability checks do not send data to a server. A supported browser API does not guarantee that a particular device has a usable voice or media codec; the panel reports capability, not output quality.
 
 
 ## Canonical Mona identity profile
@@ -56,9 +56,9 @@ These checks do not send user content or device data to a server. A supported br
 The canonical character identity is defined in `core.js` as the immutable `window.MONA_CORE.identity` object. It is the shared source of truth for future Chat, voice, and creative modules.
 
 - Name and role: Mona, the AI assistant and creative partner of Mona AI Studio.
-- Personality: friendly, intelligent, calm, attentive, and humorous.
+- Personality: friendly, intelligent, calm, attentive, and professional; humor is optional and context-dependent.
 - Visual identity: anime woman with long glossy black hair, large brown eyes, blue-and-white floral hair ornaments, and a dark navy kimono with blue-and-white sakura patterns.
-- Communication: natural, warm, clear Indonesian; never hide limitations or claim unconnected capabilities.
+- Communication: polite, respectful, warm, professional Indonesian. Use “saya/Anda” by default; avoid slang and unsolicited jokes in initial greetings. Never hide limitations or claim unconnected capabilities.
 - Online mode: internet-connected features and AI providers are usable only after a real secure gateway is configured.
 - Offline mode: local device features and available local data; do not claim a local AI model until one is installed.
 - Principles: tangible progress, safety, low cost, incremental upgrades, privacy, and transparency.
@@ -72,12 +72,12 @@ The chat client sends recent conversation context to a configurable backend endp
 
 A Cloudflare Worker implementation lives at worker/index.js. It accepts POST /api/chat and GET /health, uses the canonical Mona persona as a system instruction, and calls Cloudflare Workers AI through the server-side AI binding. No external provider API key is required for this chat route. The default model is @cf/zai-org/glm-4.7-flash; it is a multilingual model optimized for dialogue and instruction following. The model can be changed through the CHAT_MODEL Worker variable without changing browser code. The Worker validates input, limits recent context and request size, and applies a best-effort per-isolate rate limit.
 
-### Activation required
+### Activation status
 
-1. Enable Workers AI for the Cloudflare account and retain the AI binding in wrangler.toml.
-2. Deploy worker/index.js as a Cloudflare Worker. Set ALLOWED_ORIGIN to the exact GitHub Pages origin if it differs from the default.
-3. Set chatEndpoint in config.js to the deployed Worker base URL.
-4. Test /health and a real chat response before calling the gateway connected.
+- Workers AI binding is configured in `wrangler.toml` and the Worker is deployed.
+- `config.js` points Chat to the deployed Worker. The owner has confirmed a successful Chat response in the web app.
+- Live `GET /health` currently reports `chatConfigured: true` and Image availability. This verifies service configuration, not successful image output.
+- The latest known Worker deployment for the professional Mona communication prompt completed successfully in GitHub Actions run `48778651957`.
 
 Workers AI currently includes a 10,000-Neuron daily free allocation. On the Workers Free plan, requests stop when the daily allowance is exhausted; exceeding it requires moving to a paid plan. Do not upgrade or enable paid billing without owner approval. Model availability and pricing can change, so verify the dashboard before activation. Voice/TTS is deliberately deferred.
 
@@ -131,7 +131,7 @@ The Image Studio now has a real backend integration path using the Cloudflare Wo
 - The Worker health response reports whether the AI binding exists. This does not prove the provider is enabled, quota is available, or generation has succeeded.
 - Cloudflare documents a 10,000-Neuron daily free allocation for Workers AI on Free plans. Usage above that allocation requires a Paid plan; this project does not enable billing or automatically upgrade. Stop generation when free quota is exhausted.
 
-Activation still requires the owner to enable Workers AI for the Cloudflare account, deploy the Worker with the AI binding, set `imageEndpoint` to the deployed Worker route, and perform a real generation test. Until those owner-side steps are complete, the UI reports that the backend is waiting and no generation is claimed.
+The Cloudflare Worker health endpoint currently reports Image availability and the frontend registers the Image adapter when `imageEndpoint` is configured. The published UI now reports the route as available in Online mode. A real generated image must still be created and checked before this engine is marked fully verified.
 
 
 ## Audio Engine milestone — provider-neutral TTS route
@@ -154,3 +154,11 @@ No TTS provider is selected or activated in this milestone. Cloudflare's MeloTTS
 - The generic Worker adapter currently supports synchronous JSON providers only. Providers that return asynchronous job IDs, require polling, or deliver binary/multipart responses need a dedicated server-side adapter before activation.
 - `videoEndpoint` remains blank until a provider is explicitly approved and deployed. No provider, account, key, paid service, or generation is activated by this milestone.
 - Service Worker cache advances to `mona-ai-studio-v17` because the application shell changed.
+
+
+## Current professional communication and connection status
+
+- Default Mona greetings and responses use polite Indonesian and the pronouns “saya/Anda”.
+- Avoid slang, written laughter, excessive emoji, and unsolicited jokes at the start of a conversation. Humor is used only when invited or clearly welcomed by the user.
+- Current verified health response: Chat configured = true; Image route available = true; Audio = false; Video = false.
+- The actual image-generation output test, Audio/TTS provider selection, and Video provider selection remain open items.
