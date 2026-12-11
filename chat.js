@@ -116,7 +116,7 @@
     }
 
     if (/(status|sudah terhubung|koneksi|online|offline|api|gateway)/i.test(lower)) {
-      return "Status Mona saat ini:\n• Mode aktif: " + (isOfflineMode() ? "Offline (pemrosesan lokal)." : "Online (Gateway dapat digunakan).") + "\n• Riwayat percakapan: disimpan pada browser perangkat ini.\n• Mona AI Gateway: endpoint telah dikonfigurasi; status layanan diperiksa pada panel Pemeriksaan Sistem.\n• Generator gambar: jalur Cloudflare Workers AI tersedia; hasil masih perlu diuji dari Studio.\n• Audio AI dan Video AI: belum dikonfigurasi.\n• Suara bawaan perangkat: tersedia jika didukung browser.\n\nMode Offline tidak mengirim pesan ke gateway. Untuk memakai layanan AI yang telah tersedia, aktifkan Mode Online.";
+      return "Status Mona saat ini:\n• Mode aktif: " + (isOfflineMode() ? "Offline (pemrosesan lokal)." : "Online (Gateway dapat digunakan).") + "\n• Riwayat percakapan: disimpan pada browser perangkat ini.\n• Mona AI Gateway: endpoint telah dikonfigurasi; status layanan diperiksa pada panel Pemeriksaan Sistem.\n• Generator gambar: satu uji generasi nyata melalui Cloudflare Workers AI telah berhasil; kuota tetap terbatas.\n• Audio AI dan Video AI: belum dikonfigurasi.\n• Suara bawaan perangkat: tersedia jika didukung browser.\n\nMode Offline tidak mengirim pesan ke gateway. Untuk memakai layanan AI yang telah tersedia, aktifkan Mode Online.";
     }
 
     if (/(buat|tulis|susun).*(cerita|sinopsis|naskah|dialog)/i.test(lower) || /(cerita|sinopsis|naskah|dialog)/i.test(lower)) {
