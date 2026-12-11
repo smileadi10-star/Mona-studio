@@ -1,7 +1,7 @@
 "use strict";
 
 /* Bump this version whenever a cached frontend asset changes. */
-const CACHE_NAME = "mona-ai-studio-v29";
+const CACHE_NAME = "mona-ai-studio-v30";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ const APP_SHELL = [
   "./engine-registry.js",
   "./config.js",
   "./core.js",
+  "./admin.js",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
