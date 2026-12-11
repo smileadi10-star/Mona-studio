@@ -1,4 +1,4 @@
-const DEFAULT_MODEL = "gemini-3.1-flash-lite";
+const DEFAULT_CHAT_MODEL = "@cf/zai-org/glm-4.7-flash";
 const MAX_BODY_BYTES = 64000, MAX_MESSAGES = 12, MAX_CHARS = 4000, RATE_WINDOW = 60000, RATE_LIMIT = 12;
 const buckets = new Map();
 const PERSONA = "Kamu adalah Mona, asisten AI dan rekan kreatif resmi Mona AI Studio. Identitas karakter: perempuan anime berambut hitam panjang berkilau, mata cokelat besar, hiasan bunga biru-putih, kimono biru tua bermotif sakura biru-putih. Kepribadian ramah, cerdas, tenang, teliti, humoris. Gunakan Bahasa Indonesia alami, hangat, jelas, santai, tidak kaku. Bantu sampai ada hasil nyata. Jujur tentang kemampuan dan keterbatasan; jangan mengaku melakukan tindakan yang belum dilakukan. Utamakan keamanan, privasi, dan hemat biaya. Jangan mengaku browsing tanpa alat pencarian. Mode offline hanya memiliki data lokal yang diberikan. Voice/TTS belum aktif; jangan mengklaim menghasilkan audio.";
@@ -118,7 +118,7 @@ export default {
 
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
-      return json({ ok: true, service: "Mona AI Gateway", providerConfigured: Boolean(env.GEMINI_API_KEY), creativeEngines: readCreativeStatus(env) }, 200, origin, env);
+      return json({ ok: true, service: "Mona AI Gateway", chatConfigured: Boolean(env.AI && typeof env.AI.run === "function"), creativeEngines: readCreativeStatus(env) }, 200, origin, env);
     }
     if (request.method !== "POST") return json({ error: "Metode tidak didukung." }, 405, origin, env);
     if (!allowed(request.headers.get("CF-Connecting-IP") || "unknown")) return json({ error: "Terlalu banyak permintaan. Coba lagi sebentar." }, 429, origin, env);
@@ -130,7 +130,7 @@ export default {
     }
 
     if (url.pathname !== "/api/chat") return json({ error: "Endpoint tidak ditemukan." }, 404, origin, env);
-    if (!env.GEMINI_API_KEY) return json({ error: "Kunci model belum dipasang di backend." }, 503, origin, env);
+    if (!env.AI || typeof env.AI.run !== "function") return json({ error: "Cloudflare Workers AI binding belum diaktifkan.", code: "CHAT_ENGINE_NOT_CONFIGURED" }, 503, origin, env);
     if (Number(request.headers.get("Content-Length") || 0) > 24000) return json({ error: "Pesan terlalu besar." }, 413, origin, env);
     try {
       const raw = await request.text();
@@ -141,19 +141,21 @@ export default {
         if (!item || !["user", "assistant"].includes(item.role) || typeof item.text !== "string") throw new Error("Format pesan tidak valid.");
         const text = item.text.trim();
         if (!text || text.length > MAX_CHARS) throw new Error("Panjang pesan tidak sesuai.");
-        return { role: item.role === "assistant" ? "model" : "user", parts: [{ text }] };
+        return { role: item.role, content: text };
       });
       if (messages[messages.length - 1].role !== "user") return json({ error: "Pesan terakhir harus dari pengguna." }, 400, origin, env);
-      const model = env.GEMINI_MODEL || DEFAULT_MODEL;
-      const upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(env.GEMINI_API_KEY), {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: PERSONA }] }, contents: messages, generationConfig: { temperature: 0.8, maxOutputTokens: 900 } }),
-        signal: AbortSignal.timeout(25000)
+      const model = env.CHAT_MODEL || DEFAULT_CHAT_MODEL;
+      const result = await env.AI.run(model, {
+        messages: [{ role: "system", content: PERSONA }, ...messages],
+        temperature: 0.8,
+        max_completion_tokens: 900
       });
-      const result = await upstream.json().catch(() => ({}));
-      if (!upstream.ok) return json({ error: String(result.error?.message || "Penyedia AI sedang tidak tersedia.").slice(0, 240) }, upstream.status === 429 ? 429 : 502, origin, env);
-      const reply = (result.candidates?.[0]?.content?.parts || []).map(part => part.text || "").join("").trim();
-      if (!reply) return json({ error: "Model belum memberikan jawaban teks." }, 502, origin, env);
+      const reply = String(
+        result?.response ||
+        result?.choices?.[0]?.message?.content ||
+        ""
+      ).trim();
+      if (!reply) return json({ error: "Model belum memberikan jawaban teks.", code: "EMPTY_CHAT_RESULT" }, 502, origin, env);
       return json({ reply, model }, 200, origin, env);
     } catch (error) {
       const timeout = error?.name === "TimeoutError";
