@@ -191,7 +191,7 @@
 
 
 <section class="page" id="page-chat">
-  <div class="page-intro"><span class="eyebrow">MONA CONVERSATION</span><h2>Mona Chat</h2><p>Ruang percakapan Mona yang akan terhubung melalui AI Gateway aman setelah backend dikonfigurasi.</p></div>
+  <div class="page-intro"><span class="eyebrow">MONA CONVERSATION</span><h2>Mona Chat</h2><p>Ruang percakapan lokal Mona. Versi ini menyediakan bantuan dasar tanpa API Key; koneksi model AI dapat ditambahkan setelah jalurnya aman.</p></div>
   <div class="chat-layout">
     <div class="chat-topline"><div><b>Ruang percakapan</b><small id="chat-engine-status">Memeriksa koneksi Mona Core...</small></div><button class="secondary-button" id="chat-clear" type="button">Bersihkan percakapan</button></div>
     <div class="chat-messages" id="chat-messages" aria-live="polite" aria-label="Riwayat percakapan">
@@ -200,9 +200,9 @@
     <form class="chat-composer" id="chat-form">
       <label class="sr-only" for="chat-input">Tulis pesan</label>
       <textarea id="chat-input" rows="2" maxlength="4000" placeholder="Tulis pesan untuk Mona..." required></textarea>
-      <div class="chat-compose-bottom"><span id="chat-local-note">Riwayat tersimpan di browser; pesan terbaru dikirim ke AI Gateway saat aktif.</span><button class="primary-button" type="submit">Kirim pesan ↑</button></div>
+      <div class="chat-compose-bottom"><span id="chat-local-note">Mode lokal: pesan tersimpan di browser dan tidak dikirim ke layanan luar.</span><button class="primary-button" type="submit">Kirim pesan ↑</button></div>
     </form>
-    <p class="chat-disclaimer">Privasi: riwayat disimpan di perangkat. Saat gateway aktif, konteks percakapan dikirim ke penyedia AI untuk menghasilkan jawaban. Hindari mengirim kata sandi atau data rahasia.</p>
+    <p class="chat-disclaimer">Privasi: mode lokal tidak mengirim pesan ke layanan luar. Jika koneksi AI Online diaktifkan pada pembaruan mendatang, data yang dikirim akan dijelaskan terlebih dahulu. Jangan masukkan kata sandi atau data rahasia.</p>
   </div>
   <div class="page-intro core-intro"><span class="eyebrow">IDENTITAS UTAMA</span><h2>Siapa Mona?</h2><p>Profil karakter resmi yang menjadi pedoman semua modul di Mona AI Studio.</p></div>
 
