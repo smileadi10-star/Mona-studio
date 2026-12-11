@@ -1165,8 +1165,8 @@ function initMonaStudio() {
   }
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initMonaStudio);
+if (document.readyState === "loading" || document.readyState === "interactive") {
+  document.addEventListener("DOMContentLoaded", initMonaStudio, { once: true });
 } else {
   initMonaStudio();
 }
