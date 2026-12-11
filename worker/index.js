@@ -50,7 +50,7 @@ async function constantTimeTokenMatch(provided, expected) {
 }
 
 
-function b64u(bytes) { let v=""; for (const x of bytes) v+=String.fromCharCode(x); return btoa(v).replace(/=/g,"").replace(/\\+/g,"-").replace(/\\//g,"_"); }
+function b64u(bytes) { let v=""; for (const x of bytes) v+=String.fromCharCode(x); return btoa(v).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_"); }
 function unb64u(v) { const x=atob(v.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-v.length%4)%4)); return Uint8Array.from(x,c=>c.charCodeAt(0)); }
 async function makeAdminSession(env) {
   const secret=env.ADMIN_SESSION_SECRET;
@@ -98,7 +98,7 @@ async function handleAdminRecovery(request,env,origin,action) {
     let data;
     try { const raw=await request.text(); if(new TextEncoder().encode(raw).length>2048) return json({error:"Permintaan terlalu besar."},413,origin,env); data=JSON.parse(raw); }
     catch (_) { return json({error:"Format permintaan tidak valid."},400,origin,env); }
-    if(typeof data?.code!=="string"||!/^\\d{6}$/.test(data.code.trim())) return json({error:"Masukkan kode enam digit.",code:"INVALID_CODE"},400,origin,env);
+    if(typeof data?.code!=="string"||!/^\d{6}$/.test(data.code.trim())) return json({error:"Masukkan kode enam digit.",code:"INVALID_CODE"},400,origin,env);
     const r=await recoveryCall(env,"verify_code",data.code.trim());
     if(!r.ok) return json({error:"Kode pemulihan tidak valid atau kedaluwarsa.",code:r.code},r.code==="RECOVERY_NOT_CONFIGURED"?503:r.code==="TOO_MANY_ATTEMPTS"?429:r.code==="CODE_EXPIRED"?410:401,origin,env);
     return json({ok:true,sessionToken:await makeAdminSession(env),expiresIn:900},200,origin,env);
@@ -113,7 +113,7 @@ async function handleAdmin(request, env, origin) {
   const sessionConfigured = typeof env.ADMIN_SESSION_SECRET === "string" && env.ADMIN_SESSION_SECRET.length >= 32;
   if (!(typeof expected === "string" && expected.length >= 32) && !sessionConfigured) return json({ error: "Autentikasi Admin belum dikonfigurasi.", code: "ADMIN_AUTH_NOT_CONFIGURED" }, 503, origin, env);
   const authorization = request.headers.get("Authorization") || "";
-  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  const match = authorization.match(/^Bearer\s+(.+)$/i);
   const token = match ? match[1] : "";
   const staticValid = typeof expected === "string" && expected.length >= 32 && await constantTimeTokenMatch(token, expected);
   const sessionValid = !staticValid && sessionConfigured && await validAdminSession(token, env);
