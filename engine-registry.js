@@ -5,7 +5,7 @@
  */
 (() => {
   const definitions = {
-    chat: { label: "Chat AI", state: "local-fallback", provider: "Mona Local Chat" },
+    chat: { label: "Chat AI", state: "gateway-managed", provider: "Mona AI Gateway · chat.js" },
     image: { label: "Image Generator", state: "backend-pending", provider: "Cloudflare Workers AI · FLUX.1 Schnell" },
     audio: { label: "Audio / TTS", state: "backend-pending", provider: "Provider TTS menunggu persetujuan" },
     video: { label: "Video Generator", state: "backend-pending", provider: "Video provider menunggu konfigurasi" },
