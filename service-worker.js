@@ -1,7 +1,7 @@
 "use strict";
 
 /* Bump this version whenever a cached frontend asset changes. */
-const CACHE_NAME = "mona-ai-studio-v34";
+const CACHE_NAME = "mona-ai-studio-v35";
 const APP_SHELL = [
   "./",
   "./index.html",
