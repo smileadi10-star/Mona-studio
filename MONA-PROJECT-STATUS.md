@@ -230,3 +230,12 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Added Authorization to the existing CORS allowed headers. Admin requests use the existing per-isolate best-effort rate limit.
 - This is an initial security-protected status API, not a complete Admin Panel. User login/session management, roles, account CRUD, audit history, and persistent database are not implemented. No user database is configured, so these features remain explicitly unavailable.
 - Existing Chat, image, audio, and video request paths were left unchanged. Deployment and authenticated live verification remain pending; do not mark Admin as operational until the Worker secret is configured and a valid-token request succeeds.
+
+
+## Admin Panel frontend — 2026-12-11
+
+- Added an Admin Panel navigation destination and a minimal read-only status screen connected to the existing `GET /api/admin/status` endpoint.
+- The browser asks the owner to enter the Admin bearer token. The frontend does not save the token to localStorage or sessionStorage; it is kept only for the active page session and cleared when the panel is locked or the page is left.
+- The panel reports Chat/Image/Audio/Video availability and explicitly shows that user management and a persistent database are not implemented.
+- Service Worker cache advanced to `mona-ai-studio-v30` and includes `admin.js`.
+- This frontend is committed source code, not proof that Admin access is configured or live. Cloudflare Worker secret `ADMIN_API_TOKEN` is still required. Email recovery, user roles, secure session cookies, audit history, and off-GitHub backup are not yet implemented. Do not call Admin fully active until the secret is privately configured and a live authenticated request succeeds.
