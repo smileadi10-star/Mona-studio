@@ -28,3 +28,10 @@ Komponen ini mengirim OTP pemulihan ke alamat pemilik yang ditetapkan pada Scrip
 ## Batas penting
 
 Apps Script harus dipasang dan diberi izin oleh pemilik Google Account. Kode ini tidak aktif hanya karena tersimpan di GitHub. Worker harus mengirim rahasia yang sama dan baru boleh menerima pemulihan setelah URL, rahasia, dan sesi Admin dikonfigurasi secara privat.
+
+
+## Backup source melalui email
+
+- Setelah pemulihan Admin berhasil dan sesi aktif, tombol **Kirim backup source ke email pemulihan** meminta Apps Script mengambil ZIP terbaru dari branch `main` dan mengirimkannya sebagai lampiran Gmail.
+- Backup dibatasi satu kali per enam jam. Ukuran arsip dibatasi 18 MB agar sesuai batas lampiran email.
+- Arsip hanya berisi source repository publik. Cloudflare secrets, kunci Admin, data localStorage/browser, dan file yang tidak berada di GitHub tidak termasuk.
