@@ -586,8 +586,10 @@ function speakAudioScript() {
 
   const utterance = new SpeechSynthesisUtterance(script);
   utterance.lang = "id-ID";
-  utterance.rate = 1;
-  utterance.pitch = 1;
+  const rateControl = $("audio-rate");
+  const pitchControl = $("audio-pitch");
+  utterance.rate = rateControl ? Number(rateControl.value) : 0.92;
+  utterance.pitch = pitchControl ? Number(pitchControl.value) : 1.04;
   utterance.volume = 1;
 
   const selectedIndex = audioVoice ? audioVoice.value : "";
@@ -825,6 +827,25 @@ function initMonaStudio() {
     loadAudioVoices();
 
     window.speechSynthesis.onvoiceschanged = loadAudioVoices;
+  }
+
+  const rateControl = $("audio-rate");
+  const rateValue = $("audio-rate-value");
+  const pitchControl = $("audio-pitch");
+  const pitchValue = $("audio-pitch-value");
+
+  if (rateControl && rateValue) {
+    rateValue.textContent = Number(rateControl.value).toFixed(2) + "×";
+    rateControl.addEventListener("input", () => {
+      rateValue.textContent = Number(rateControl.value).toFixed(2) + "×";
+    });
+  }
+
+  if (pitchControl && pitchValue) {
+    pitchValue.textContent = Number(pitchControl.value).toFixed(2);
+    pitchControl.addEventListener("input", () => {
+      pitchValue.textContent = Number(pitchControl.value).toFixed(2);
+    });
   }
 
   window.addEventListener("online", updateConnectionState);
