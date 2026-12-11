@@ -140,3 +140,12 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Mona's default communication standard is now polite, professional Indonesian using `saya/Anda`. Slang, written laughter, and unsolicited jokes are avoided in initial greetings. Humor remains optional and context-dependent.
 - Audio AI/TTS and Video AI remain unconfigured. Local audio playback, device speech synthesis, video-file preview, and project planning are separate local features and must not be confused with cloud AI generation.
 - Image generation has a live healthy route and configured adapter, but an actual generated image output has not yet been verified. Keep this as a test item until a successful output is confirmed.
+
+
+## Latest interface and diagnostics corrections — 2026-12-11
+
+- Mona Core diagnostics now wait until app initialization has restored the saved mode and registered available engine adapters. This prevents a startup health request from running before an Offline preference is applied.
+- Gateway health diagnostics run only in Mona Online and refresh when the user changes mode. Offline mode skips the network health request.
+- The Studio tools panel now distinguishes the connected Chat Gateway, the configured Image Generator route, the unconfigured Audio AI/TTS service, and the unconfigured Video AI service.
+- The service worker cache was bumped to `mona-ai-studio-v22` so the corrected interface and diagnostics can replace older cached assets.
+- The Worker deployment for the professional communication prompt completed successfully in run 48778651957. The latest Pages deployment and CodeQL analysis for the final UI/diagnostic changes are still being checked.
