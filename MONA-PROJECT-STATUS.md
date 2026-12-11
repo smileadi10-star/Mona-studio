@@ -149,3 +149,7 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - The Studio tools panel now distinguishes the connected Chat Gateway, the configured Image Generator route, the unconfigured Audio AI/TTS service, and the unconfigured Video AI service.
 - The service worker cache was bumped to `mona-ai-studio-v22` so the corrected interface and diagnostics can replace older cached assets.
 - The Worker deployment for the professional communication prompt completed successfully in run 48778651957. The latest Pages deployment and CodeQL analysis for the final UI/diagnostic changes are still being checked.
+
+
+- A final Chat fallback wording adjustment avoids claiming that a message was never sent when an Online Gateway request may have reached the Worker but returned an error. The local fallback now describes only the response method, not the network delivery of the original request.
+- Service Worker cache advanced to `mona-ai-studio-v23` after this final Chat text update.
