@@ -86,3 +86,24 @@ The default model is gemini-3.1-flash-lite; model availability and free-tier lim
 - No AI provider, account, API key, server, or paid service is activated by this milestone. Existing local Chat, browser voice, local media preview, and browser storage remain as they are.
 - Mona Core diagnostics now reports the number of available adapter slots and how many external adapters are actually active.
 - Service Worker cache advanced to `mona-ai-studio-v14` and precaches the registry module.
+
+
+## Creative generation backend foundation
+
+The Worker defines provider-neutral server routes for creative generation:
+- `POST /api/generate/image`
+- `POST /api/generate/audio`
+- `POST /api/generate/video`
+
+Each route accepts JSON with a required `prompt` string (1–4000 characters) and optional provider parameters. It forwards JSON to a server-configured HTTPS provider endpoint and returns the provider JSON response. The browser never supplies an upstream URL or provider secret.
+
+Configure each capability independently in the Worker environment:
+- `IMAGE_API_URL` plus secret `IMAGE_API_KEY`
+- `AUDIO_API_URL` plus secret `AUDIO_API_KEY`
+- `VIDEO_API_URL` plus secret `VIDEO_API_KEY`
+
+This initial adapter contract assumes a provider accepting a Bearer token and JSON request/response. Providers with different authentication, multipart upload, binary media, or asynchronous job/polling protocols will need a dedicated adapter before activation. Do not configure arbitrary user-supplied URLs.
+
+`GET /health` reports only whether each engine has its endpoint and secret configured; it does not claim that a provider is reachable or that generation succeeded. Requests are size-limited, prompt-validated, origin-checked, rate-limited best-effort per Worker isolate, and timed out. Provider calls may incur charges; do not add provider credentials or activate a paid provider without owner approval.
+
+This is backend scaffolding only. The public PWA still has no generation UI connected to these routes, no provider credentials are configured, and no image/audio/video generation is active yet. Next: select one approved provider with a suitable free/low-cost allowance, implement its exact adapter, then connect and test one engine at a time.
