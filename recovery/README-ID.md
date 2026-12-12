@@ -13,7 +13,7 @@ Komponen ini mengirim OTP pemulihan ke alamat pemilik yang ditetapkan pada Scrip
    - Execute as: **Me**
    - Who has access: **Anyone** (endpoint hanya menerima request yang membawa rahasia server-ke-server).
 5. Google akan meminta izin pengiriman email. Tinjau izin dan setujui jika sesuai.
-6. Salin URL Web App yang berakhiran `/exec`. Masukkan URL dan rahasia yang sama ke Cloudflare Worker Secrets sebagai `RECOVERY_SERVICE_URL` dan `RECOVERY_SERVICE_SECRET`. Tambahkan juga `ADMIN_SESSION_SECRET` (rahasia acak terpisah, minimal 32 karakter) untuk penandatanganan sesi Admin sementara.
+6. Salin URL Web App yang berakhiran `/exec`. Masukkan URL dan rahasia yang sama ke Cloudflare Worker Secrets sebagai `RECOVERY_SERVICE_URL` dan `RECOVERY_SERVICE_SECRET`. Tambahkan `ADMIN_API_TOKEN` (kunci masuk Admin minimal 32 karakter), `ADMIN_SESSION_SECRET` (rahasia acak terpisah minimal 32 karakter untuk penandatanganan sesi), dan pastikan ketiganya berbeda dari `MONA_SHARED_SECRET`. Simpan nilai `ADMIN_API_TOKEN` secara privat agar dapat dimasukkan saat membuka Admin Panel.
 7. Jangan pernah menaruh URL/rahasia dalam frontend, repository, atau chat. URL Web App boleh diketahui publik; rahasianya tidak.
 
 ## Perilaku

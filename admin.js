@@ -21,10 +21,11 @@
   };
   const showStatus = (data) => {
     const engines = data.gateway && data.gateway.creativeEngines || {};
-    setValue("admin-chat-state", data.gateway && data.gateway.chat ? "Aktif" : "Tidak tersedia");
-    setValue("admin-image-state", engines.image ? "Aktif" : "Tidak tersedia");
-    setValue("admin-audio-state", engines.audio ? "Aktif" : "Tidak tersedia");
-    setValue("admin-video-state", engines.video ? "Aktif" : "Tidak tersedia");
+    setValue("admin-chat-state", data.gateway && data.gateway.chat ? "Binding tersedia" : "Belum tersedia");
+    setValue("admin-image-state", engines.image ? "Binding tersedia" : "Belum tersedia");
+    setValue("admin-audio-state", engines.audio ? "Tersedia" : "Belum tersedia");
+    setValue("admin-video-state", engines.video ? "Tersedia" : "Belum tersedia");
+    setValue("admin-recovery-state", data.admin && data.admin.recoveryService ? "Tersedia" : "Belum dikonfigurasi");
     setValue("admin-users-state", data.admin && data.admin.userManagement ? "Tersedia" : "Belum dibuat");
     setValue("admin-database-state", data.admin && data.admin.persistentDatabase ? "Tersedia" : "Belum dibuat");
     setValue("admin-checked-at", "Pemeriksaan: " + (data.checkedAt || "waktu tidak tersedia"));
@@ -42,14 +43,36 @@
     const data = await response.json().catch(() => ({}));
     if (!response.ok || data.ok !== true) {
       const messages = {
-        ADMIN_AUTH_NOT_CONFIGURED: "Autentikasi Admin belum dikonfigurasi di Cloudflare.",
-        ADMIN_UNAUTHORIZED: "Kunci atau sesi Admin tidak valid."
+        ADMIN_AUTH_NOT_CONFIGURED: "Kunci Admin belum dipasang di Cloudflare.",
+        ADMIN_SESSION_NOT_CONFIGURED: "Sesi Admin belum dikonfigurasi di Cloudflare.",
+        ADMIN_UNAUTHORIZED: "Kunci atau sesi Admin tidak valid.",
+        RECOVERY_NOT_CONFIGURED: "Layanan pemulihan belum dikonfigurasi."
       };
+      if (response.status === 401) {
+        sessionToken = "";
+        const details = $("admin-details");
+        if (details) details.hidden = true;
+        const lock = $("admin-lock");
+        if (lock) lock.disabled = true;
+      }
       throw new Error(messages[data.code] || data.error || ("Pemeriksaan gagal (HTTP " + response.status + ")."));
     }
     sessionToken = token;
     showStatus(data);
-    status("Akses terverifikasi. Sesi pemulihan berlaku 15 menit. Panel ini masih baca-saja.");
+    status("Akses terverifikasi. Panel ini masih baca-saja.");
+  }
+  async function refreshStatus() {
+    const button = $("admin-refresh");
+    if (!sessionToken) return status("Sesi Admin tidak aktif. Verifikasi akses terlebih dahulu.", true);
+    if (button) button.disabled = true;
+    status("Memeriksa ulang kondisi layanan Mona…");
+    try {
+      await checkStatus(sessionToken);
+    } catch (error) {
+      status(error.message || "Pemeriksaan ulang gagal.", true);
+    } finally {
+      if (button) button.disabled = false;
+    }
   }
   async function connectAdmin() {
     const input = $("admin-token");
@@ -81,7 +104,14 @@
         cache: "no-store"
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.ok !== true) throw new Error(data.code === "BACKUP_RATE_LIMITED" ? "Backup sudah diminta baru-baru ini. Coba lagi beberapa jam lagi." : data.error || "Pengiriman backup gagal.");
+      if (!response.ok || data.ok !== true) {
+        const messages = {
+          BACKUP_RATE_LIMITED: "Backup sudah diminta baru-baru ini. Coba lagi beberapa jam lagi.",
+          RECOVERY_NOT_CONFIGURED: "Layanan email backup belum dipasang di Cloudflare.",
+          RECOVERY_SERVICE_UNAVAILABLE: "Layanan email backup sedang tidak dapat dihubungi."
+        };
+        throw new Error(messages[data.code] || data.error || "Pengiriman backup gagal.");
+      }
       status("Permintaan backup berhasil. Periksa email pemulihan. Arsip ini berisi source GitHub, bukan secrets atau data browser.");
     } catch (error) {
       status(error.message || "Pengiriman backup gagal.", true);
@@ -101,7 +131,15 @@
         cache: "no-store"
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.ok !== true) throw new Error(data.code === "RECOVERY_NOT_CONFIGURED" ? "Layanan email belum dipasang di Cloudflare." : data.error || "Kode pemulihan belum dapat dikirim.");
+      if (!response.ok || data.ok !== true) {
+        const messages = {
+          ADMIN_SESSION_NOT_CONFIGURED: "Sesi Admin belum dikonfigurasi di Cloudflare.",
+          RECOVERY_NOT_CONFIGURED: "Layanan email pemulihan belum dipasang di Cloudflare.",
+          RATE_LIMITED: "Permintaan terlalu sering. Tunggu sebentar sebelum meminta kode baru.",
+          RECOVERY_SERVICE_UNAVAILABLE: "Layanan email pemulihan sedang tidak dapat dihubungi atau gagal mengirim email."
+        };
+        throw new Error(messages[data.code] || data.error || "Kode pemulihan belum dapat dikirim.");
+      }
       status("Permintaan diterima. Periksa email pemulihan. Kode berlaku 10 menit.");
     } catch (error) {
       status(error.message || "Pengiriman kode pemulihan gagal.", true);
@@ -148,6 +186,7 @@
   };
 
   $("admin-connect")?.addEventListener("click", connectAdmin);
+  $("admin-refresh")?.addEventListener("click", refreshStatus);
   $("admin-request-code")?.addEventListener("click", requestRecoveryCode);
   $("admin-backup-email")?.addEventListener("click", sendSourceBackup);
   $("admin-verify-code")?.addEventListener("click", verifyRecoveryCode);

@@ -250,6 +250,10 @@
     </div>
     <p class="media-status" id="admin-status" role="status" aria-live="polite">Belum terhubung. Endpoint Admin akan menolak akses jika kunci belum dikonfigurasi.</p>
     <div id="admin-details" class="admin-details" hidden>
+      <div class="admin-actions">
+        <button class="secondary-button" id="admin-refresh" type="button">Periksa ulang status</button>
+      </div>
+      <p class="admin-note">Kunci kembali hanya menutup sesi panel Admin. Website Mona dan repository GitHub tetap terpisah.</p>
       <div class="admin-backup">
         <button class="secondary-button" id="admin-backup-email" type="button">Kirim backup source ke email pemulihan</button>
         <p class="admin-note">Cadangan berisi source repository GitHub. Kunci Cloudflare dan data lokal browser tidak termasuk.</p>
@@ -260,6 +264,7 @@
         <div><span>Image Engine</span><b id="admin-image-state">—</b></div>
         <div><span>Audio Engine</span><b id="admin-audio-state">—</b></div>
         <div><span>Video Engine</span><b id="admin-video-state">—</b></div>
+        <div><span>Email recovery / backup</span><b id="admin-recovery-state">—</b></div>
         <div><span>Manajemen pengguna</span><b id="admin-users-state">—</b></div>
         <div><span>Database persisten</span><b id="admin-database-state">—</b></div>
       </div>

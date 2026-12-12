@@ -983,3 +983,8 @@ footer span{
 .admin-note{font-size:11px;color:var(--muted);line-height:1.5}
 #admin-token{max-width:100%;font-family:monospace}
 #admin-connect:disabled,#admin-lock:disabled{opacity:.55;cursor:not-allowed}
+
+
+/* Admin panel live status refresh */
+#admin-refresh:disabled{opacity:.55;cursor:wait}
+.admin-details>.admin-actions{margin:12px 0 8px}

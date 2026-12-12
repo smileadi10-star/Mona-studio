@@ -36,6 +36,13 @@ function readCreativeStatus(env) {
   };
 }
 
+function recoveryConfigured(env) {
+  const endpoint = env.RECOVERY_SERVICE_URL;
+  const secret = env.RECOVERY_SERVICE_SECRET;
+  if (typeof endpoint !== "string" || typeof secret !== "string" || secret.length < 32) return false;
+  try { return new URL(endpoint).protocol === "https:"; } catch (_) { return false; }
+}
+
 async function constantTimeTokenMatch(provided, expected) {
   if (typeof provided !== "string" || typeof expected !== "string" || !provided || provided.length > 4096) return false;
   const encoder = new TextEncoder();
@@ -83,7 +90,20 @@ async function recoveryCall(env,action,code) {
     const url=new URL(endpoint); if(url.protocol!=="https:") return {ok:false,code:"RECOVERY_NOT_CONFIGURED"};
     const res=await fetch(url.toString(),{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({action,code,secret}),signal:AbortSignal.timeout(15000)});
     const data=await res.json().catch(()=>({}));
-    return res.ok&&data.ok===true?{ok:true}:{ok:false,code:data.code||"RECOVERY_SERVICE_ERROR"};
+    if (res.ok && data.ok === true) return { ok: true };
+    const serviceCode = String(data.code || "");
+    const mappedCode = ({
+      NOT_CONFIGURED: "RECOVERY_NOT_CONFIGURED",
+      RATE_LIMITED: "RATE_LIMITED",
+      BACKUP_RATE_LIMITED: "BACKUP_RATE_LIMITED",
+      EMAIL_SEND_FAILED: "RECOVERY_SERVICE_UNAVAILABLE",
+      BACKUP_FETCH_FAILED: "RECOVERY_SERVICE_UNAVAILABLE",
+      BACKUP_TOO_LARGE: "RECOVERY_SERVICE_UNAVAILABLE",
+      BACKUP_SEND_FAILED: "RECOVERY_SERVICE_UNAVAILABLE",
+      UNAUTHORIZED: "RECOVERY_SERVICE_UNAVAILABLE",
+      BAD_REQUEST: "RECOVERY_SERVICE_UNAVAILABLE"
+    })[serviceCode] || serviceCode || "RECOVERY_SERVICE_ERROR";
+    return { ok: false, code: mappedCode };
   } catch (_) { return {ok:false,code:"RECOVERY_SERVICE_UNAVAILABLE"}; }
 }
 async function handleAdminRecovery(request,env,origin,action) {
@@ -141,6 +161,7 @@ async function handleAdmin(request, env, origin) {
       authentication: "bearer-token-or-15-minute-recovery-session",
       userManagement: false,
       persistentDatabase: false,
+      recoveryService: recoveryConfigured(env),
       scope: "read-only-beta-status"
     }
   }, 200, origin, env);
