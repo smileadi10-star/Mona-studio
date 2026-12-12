@@ -58,6 +58,6 @@ test("Apps Script service errors are normalized for Admin UI", () => {
 });
 
 test("Source backup explicitly excludes secrets and browser-local data", () => {
-  assert.match(recovery, /Cloudflare secrets, kunci Admin, data localStorage\/browser/i);
+  assert.match(recovery, /Cloudflare (?:Worker )?Secrets, kunci Admin, data localStorage\/browser/i);
   assert.match(recoveryGuide, /Cloudflare secrets, kunci Admin, data localStorage\/browser/i);
 });
