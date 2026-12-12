@@ -58,7 +58,7 @@
     }
     sessionToken = token;
     showStatus(data);
-    status("Akses terverifikasi. Sesi pemulihan berlaku 15 menit. Panel ini masih baca-saja.");
+    status("Akses terverifikasi. Panel ini masih baca-saja.");
   }
   async function refreshStatus() {
     const button = $("admin-refresh");
