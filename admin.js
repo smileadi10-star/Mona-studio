@@ -21,10 +21,11 @@
   };
   const showStatus = (data) => {
     const engines = data.gateway && data.gateway.creativeEngines || {};
-    setValue("admin-chat-state", data.gateway && data.gateway.chat ? "Aktif" : "Tidak tersedia");
-    setValue("admin-image-state", engines.image ? "Aktif" : "Tidak tersedia");
-    setValue("admin-audio-state", engines.audio ? "Aktif" : "Tidak tersedia");
-    setValue("admin-video-state", engines.video ? "Aktif" : "Tidak tersedia");
+    setValue("admin-chat-state", data.gateway && data.gateway.chat ? "Binding tersedia" : "Belum tersedia");
+    setValue("admin-image-state", engines.image ? "Binding tersedia" : "Belum tersedia");
+    setValue("admin-audio-state", engines.audio ? "Tersedia" : "Belum tersedia");
+    setValue("admin-video-state", engines.video ? "Tersedia" : "Belum tersedia");
+    setValue("admin-recovery-state", data.admin && data.admin.recoveryService ? "Tersedia" : "Belum dikonfigurasi");
     setValue("admin-users-state", data.admin && data.admin.userManagement ? "Tersedia" : "Belum dibuat");
     setValue("admin-database-state", data.admin && data.admin.persistentDatabase ? "Tersedia" : "Belum dibuat");
     setValue("admin-checked-at", "Pemeriksaan: " + (data.checkedAt || "waktu tidak tersedia"));
