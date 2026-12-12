@@ -249,7 +249,7 @@ export default {
 
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
-      return json({ ok: true, service: "Mona AI Gateway", chatConfigured: Boolean(env.AI && typeof env.AI.run === "function"), creativeEngines: readCreativeStatus(env) }, 200, origin, env);
+      return json({ ok: true, service: "Mona AI Gateway", chatConfigured: Boolean(env.AI && typeof env.AI.run === "function"), creativeEngines: readCreativeStatus(env), webSearch: Boolean(env.FIRECRAWL_API_KEY) }, 200, origin, env);
     }
     if (url.pathname === "/api/admin/backup/email") {
       if (!allowed(request.headers.get("CF-Connecting-IP") || "unknown")) return json({ error: "Terlalu banyak permintaan. Coba lagi sebentar." }, 429, origin, env);
@@ -289,8 +289,26 @@ export default {
       });
       if (messages[messages.length - 1].role !== "user") return json({ error: "Pesan terakhir harus dari pengguna." }, 400, origin, env);
       const model = env.CHAT_MODEL || DEFAULT_CHAT_MODEL;
+      let systemMessages = [{ role: "system", content: PERSONA }];
+      const lastUserMessage = messages[messages.length - 1].content;
+      if (wantsWebSearch(lastUserMessage)) {
+        const web = await firecrawlSearch(lastUserMessage, env);
+        if (!web.configured) {
+          return json({ reply: "Pencarian web Mona belum diaktifkan. Kunci Firecrawl belum dipasang sebagai Secret di Cloudflare Worker.", model, webSearch: false }, 200, origin, env);
+        }
+        if (web.error === "FIRECRAWL_CREDITS_EXHAUSTED") {
+          return json({ reply: "Kuota gratis Firecrawl sudah habis. Mona tidak akan mencoba layanan berbayar. Silakan tunggu reset kuota berikutnya.", model, webSearch: true, sources: [] }, 200, origin, env);
+        }
+        if (web.error) {
+          return json({ reply: "Pencarian Firecrawl belum berhasil (" + web.error + "). Saya tidak akan mengarang hasil pencarian.", model, webSearch: true, sources: [] }, 200, origin, env);
+        }
+        const sourceText = web.results.length
+          ? "Hasil pencarian web terbaru dari Firecrawl. Gunakan hanya informasi di bawah ini, sebutkan sumber dan URL yang relevan, serta jelaskan bila hasil tidak cukup.\n" + web.results.map((item, index) => (index + 1) + ". " + item.title + "\nURL: " + item.url + "\nRingkasan: " + item.description).join("\n\n")
+          : "Firecrawl tidak menemukan hasil untuk permintaan ini. Jangan mengarang sumber atau mengaku telah menemukan informasi.";
+        systemMessages.push({ role: "system", content: sourceText.slice(0, 10000) });
+      }
       const result = await env.AI.run(model, {
-        messages: [{ role: "system", content: PERSONA }, ...messages],
+        messages: [...systemMessages, ...messages],
         temperature: 0.8,
         max_completion_tokens: 900,
         chat_template_kwargs: { enable_thinking: false }
