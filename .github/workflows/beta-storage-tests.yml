@@ -6,6 +6,18 @@ on:
     paths:
       - "app.js"
       - "tests/**"
+      - "worker/**"
+      - "admin.js"
+      - "recovery/**"
+      - ".github/workflows/beta-storage-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "app.js"
+      - "tests/**"
+      - "worker/**"
+      - "admin.js"
+      - "recovery/**"
       - ".github/workflows/beta-storage-tests.yml"
   workflow_dispatch:
 
