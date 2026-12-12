@@ -36,6 +36,13 @@ function readCreativeStatus(env) {
   };
 }
 
+function recoveryConfigured(env) {
+  const endpoint = env.RECOVERY_SERVICE_URL;
+  const secret = env.RECOVERY_SERVICE_SECRET;
+  if (typeof endpoint !== "string" || typeof secret !== "string" || secret.length < 32) return false;
+  try { return new URL(endpoint).protocol === "https:"; } catch (_) { return false; }
+}
+
 async function constantTimeTokenMatch(provided, expected) {
   if (typeof provided !== "string" || typeof expected !== "string" || !provided || provided.length > 4096) return false;
   const encoder = new TextEncoder();
@@ -154,6 +161,7 @@ async function handleAdmin(request, env, origin) {
       authentication: "bearer-token-or-15-minute-recovery-session",
       userManagement: false,
       persistentDatabase: false,
+      recoveryService: recoveryConfigured(env),
       scope: "read-only-beta-status"
     }
   }, 200, origin, env);
