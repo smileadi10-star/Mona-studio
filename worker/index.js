@@ -240,6 +240,34 @@ async function handleCreative(request, env, origin, engine) {
   }
 }
 
+function wantsWebSearch(text) {
+  return /\b(cari (?:di )?(?:internet|web)|telusuri (?:web|internet)|browsing|berita terbaru|informasi terbaru|cek harga terbaru|sumber terbaru|carikan sumber|search web)\b/i.test(text);
+}
+async function firecrawlSearch(query, env) {
+  const key = env.FIRECRAWL_API_KEY;
+  if (typeof key !== "string" || !key.trim()) return { configured: false, results: [] };
+  const response = await fetch("https://api.firecrawl.dev/v2/search", {
+    method: "POST",
+    headers: { "Authorization": "Bearer " + key.trim(), "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ query: query.slice(0, 500), limit: 5 }),
+    signal: AbortSignal.timeout(20000)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.success === false) {
+    const code = response.status === 402 ? "FIRECRAWL_CREDITS_EXHAUSTED" : response.status === 401 ? "FIRECRAWL_KEY_INVALID" : "FIRECRAWL_SEARCH_FAILED";
+    return { configured: true, error: code, results: [] };
+  }
+  const rows = Array.isArray(data.data?.web) ? data.data.web : Array.isArray(data.data) ? data.data : [];
+  return {
+    configured: true,
+    results: rows.slice(0, 5).map(item => ({
+      title: String(item.title || "Sumber web").slice(0, 240),
+      url: String(item.url || "").slice(0, 1000),
+      description: String(item.description || "").slice(0, 1800)
+    })).filter(item => /^https:\/\//i.test(item.url))
+  };
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
