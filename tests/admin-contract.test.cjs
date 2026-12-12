@@ -6,6 +6,7 @@ const fs = require("node:fs");
 
 const worker = fs.readFileSync("worker/index.js", "utf8");
 const admin = fs.readFileSync("admin.js", "utf8");
+const html = fs.readFileSync("index.html", "utf8");
 const recovery = fs.readFileSync("recovery/Code.gs", "utf8");
 const recoveryGuide = fs.readFileSync("recovery/README-ID.md", "utf8");
 const wrangler = fs.readFileSync("wrangler.toml", "utf8");
@@ -60,4 +61,13 @@ test("Apps Script service errors are normalized for Admin UI", () => {
 test("Source backup explicitly excludes secrets and browser-local data", () => {
   assert.match(recovery, /Cloudflare (?:Worker )?Secrets, kunci Admin, data localStorage\/browser/i);
   assert.match(recoveryGuide, /Cloudflare secrets, kunci Admin, data localStorage\/browser/i);
+});
+
+
+test("Admin status reports configuration honestly without claiming live engine health", () => {
+  assert.match(worker, /recoveryService:\s*recoveryConfigured\(env\)/);
+  assert.match(worker, /function recoveryConfigured\(env\)/);
+  assert.match(admin, /Binding tersedia/);
+  assert.match(admin, /admin-recovery-state/);
+  assert.match(html, /id="admin-recovery-state"/);
 });
