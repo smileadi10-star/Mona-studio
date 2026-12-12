@@ -134,7 +134,8 @@
         const messages = {
           ADMIN_SESSION_NOT_CONFIGURED: "Sesi Admin belum dikonfigurasi di Cloudflare.",
           RECOVERY_NOT_CONFIGURED: "Layanan email pemulihan belum dipasang di Cloudflare.",
-          RECOVERY_SERVICE_UNAVAILABLE: "Layanan email pemulihan sedang tidak dapat dihubungi."
+          RATE_LIMITED: "Permintaan terlalu sering. Tunggu sebentar sebelum meminta kode baru.",
+          RECOVERY_SERVICE_UNAVAILABLE: "Layanan email pemulihan sedang tidak dapat dihubungi atau gagal mengirim email."
         };
         throw new Error(messages[data.code] || data.error || "Kode pemulihan belum dapat dikirim.");
       }
