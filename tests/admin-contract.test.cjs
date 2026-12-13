@@ -81,3 +81,12 @@ test("OTP request is not blocked by session-signing configuration", () => {
   assert.ok(requestIndex >= 0 && verifyIndex > requestIndex, "Recovery request and verify branches must exist in order");
   assert.ok(sessionGateIndex > verifyIndex, "Session signing configuration must be checked only in verify branch");
 });
+
+
+test("Recovery diagnostic probe is non-mutating and distinguishes the connection state", () => {
+  assert.match(worker, /url\.pathname === "\/health\/recovery"/);
+  assert.match(worker, /recoveryCall\(env, "diagnostic_probe"\)/);
+  assert.match(worker, /RECOVERY_ACTION_UNSUPPORTED/);
+  assert.match(worker, /"secret_mismatch"/);
+  assert.match(worker, /"not_configured"/);
+});

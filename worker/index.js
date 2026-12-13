@@ -284,6 +284,14 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin, allowedOrigin) });
 
     const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/health/recovery") {
+      // Safe, non-mutating probe: Apps Script returns UNKNOWN_ACTION only after
+      // Script Properties and the shared secret have both passed validation.
+      const probe = await recoveryCall(env, "diagnostic_probe");
+      const connected = !probe.ok && probe.code === "RECOVERY_ACTION_UNSUPPORTED";
+      const state = connected ? "connected" : probe.code === "RECOVERY_NOT_CONFIGURED" ? "not_configured" : probe.code === "RECOVERY_SECRET_MISMATCH" ? "secret_mismatch" : "unreachable";
+      return json({ ok: connected, recoveryConnection: state }, connected ? 200 : 503, origin, env);
+    }
     if (request.method === "GET" && url.pathname === "/health") {
       return json({ ok: true, service: "Mona AI Gateway", chatConfigured: Boolean(env.AI && typeof env.AI.run === "function"), creativeEngines: readCreativeStatus(env), webSearch: Boolean(env.FIRECRAWL_API_KEY) }, 200, origin, env);
     }
