@@ -114,13 +114,15 @@ async function recoveryCall(env,action,code) {
 }
 async function handleAdminRecovery(request,env,origin,action) {
   if(request.method!=="POST") return json({error:"Metode tidak didukung."},405,origin,env);
-  if(typeof env.ADMIN_SESSION_SECRET!=="string"||env.ADMIN_SESSION_SECRET.length<32) return json({error:"Sesi Admin belum dikonfigurasi.",code:"ADMIN_SESSION_NOT_CONFIGURED"},503,origin,env);
   if(action==="request") {
     const r=await recoveryCall(env,"request_code");
     if(!r.ok) return json({error:"Permintaan kode pemulihan belum berhasil diproses.",code:r.code},r.code==="RECOVERY_NOT_CONFIGURED"?503:r.code==="RATE_LIMITED"?429:502,origin,env);
     return json({ok:true,expiresIn:600},200,origin,env);
   }
   if(action==="verify") {
+    // Session signing is required only after OTP verification, not to request the email code.
+    // Check it before consuming the one-time code so a missing setting cannot burn a valid OTP.
+    if(typeof env.ADMIN_SESSION_SECRET!=="string"||env.ADMIN_SESSION_SECRET.length<32) return json({error:"Sesi Admin belum dikonfigurasi.",code:"ADMIN_SESSION_NOT_CONFIGURED"},503,origin,env);
     let data;
     try { const raw=await request.text(); if(new TextEncoder().encode(raw).length>2048) return json({error:"Permintaan terlalu besar."},413,origin,env); data=JSON.parse(raw); }
     catch (_) { return json({error:"Format permintaan tidak valid."},400,origin,env); }

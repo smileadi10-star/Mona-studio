@@ -71,3 +71,13 @@ test("Admin status reports configuration honestly without claiming live engine h
   assert.match(admin, /admin-recovery-state/);
   assert.match(html, /id="admin-recovery-state"/);
 });
+
+
+test("OTP request is not blocked by session-signing configuration", () => {
+  const handler = worker.slice(worker.indexOf("async function handleAdminRecovery"), worker.indexOf("async function adminAuthorized"));
+  const requestIndex = handler.indexOf('if(action==="request")');
+  const verifyIndex = handler.indexOf('if(action==="verify")');
+  const sessionGateIndex = handler.indexOf("ADMIN_SESSION_NOT_CONFIGURED");
+  assert.ok(requestIndex >= 0 && verifyIndex > requestIndex, "Recovery request and verify branches must exist in order");
+  assert.ok(sessionGateIndex > verifyIndex, "Session signing configuration must be checked only in verify branch");
+});
