@@ -89,19 +89,25 @@ async function recoveryCall(env,action,code) {
   try {
     const url=new URL(endpoint); if(url.protocol!=="https:") return {ok:false,code:"RECOVERY_NOT_CONFIGURED"};
     const res=await fetch(url.toString(),{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({action,code,secret}),signal:AbortSignal.timeout(15000)});
-    const data=await res.json().catch(()=>({}));
-    if (res.ok && data.ok === true) return { ok: true };
-    const serviceCode = String(data.code || "");
+    let data;
+    try {
+      data = await res.json();
+    } catch (_) {
+      return { ok: false, code: "RECOVERY_BAD_RESPONSE" };
+    }
+    if (res.ok && data && data.ok === true) return { ok: true };
+    const serviceCode = String(data && data.code || "");
     const mappedCode = ({
       NOT_CONFIGURED: "RECOVERY_NOT_CONFIGURED",
       RATE_LIMITED: "RATE_LIMITED",
       BACKUP_RATE_LIMITED: "BACKUP_RATE_LIMITED",
-      EMAIL_SEND_FAILED: "RECOVERY_SERVICE_UNAVAILABLE",
-      BACKUP_FETCH_FAILED: "RECOVERY_SERVICE_UNAVAILABLE",
-      BACKUP_TOO_LARGE: "RECOVERY_SERVICE_UNAVAILABLE",
-      BACKUP_SEND_FAILED: "RECOVERY_SERVICE_UNAVAILABLE",
-      UNAUTHORIZED: "RECOVERY_SERVICE_UNAVAILABLE",
-      BAD_REQUEST: "RECOVERY_SERVICE_UNAVAILABLE"
+      EMAIL_SEND_FAILED: "RECOVERY_EMAIL_SEND_FAILED",
+      BACKUP_FETCH_FAILED: "RECOVERY_BACKUP_FETCH_FAILED",
+      BACKUP_TOO_LARGE: "RECOVERY_BACKUP_TOO_LARGE",
+      BACKUP_SEND_FAILED: "RECOVERY_BACKUP_SEND_FAILED",
+      UNAUTHORIZED: "RECOVERY_SECRET_MISMATCH",
+      BAD_REQUEST: "RECOVERY_BAD_REQUEST",
+      UNKNOWN_ACTION: "RECOVERY_ACTION_UNSUPPORTED"
     })[serviceCode] || serviceCode || "RECOVERY_SERVICE_ERROR";
     return { ok: false, code: mappedCode };
   } catch (_) { return {ok:false,code:"RECOVERY_SERVICE_UNAVAILABLE"}; }
