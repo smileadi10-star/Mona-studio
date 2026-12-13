@@ -1,5 +1,7 @@
 name: Deploy Mona AI Gateway
 
+# Manual redeploy trigger for OTP recovery diagnostics.
+
 on:
   workflow_dispatch:
   push:
