@@ -85,7 +85,7 @@ async function validAdminSession(token,env) {
 }
 async function recoveryCall(env,action,code) {
   const endpoint=env.RECOVERY_SERVICE_URL,secret=env.RECOVERY_SERVICE_SECRET;
-  if(typeof endpoint!=="string"||typeof secret!=="string"||secret.length<32) return {ok:false,code:"RECOVERY_NOT_CONFIGURED"};
+  if(typeof endpoint!=="string"||typeof secret!=="string"||secret.length<32) return {ok:false,code:"RECOVERY_WORKER_NOT_CONFIGURED"};
   try {
     const url=new URL(endpoint); if(url.protocol!=="https:") return {ok:false,code:"RECOVERY_NOT_CONFIGURED"};
     const res=await fetch(url.toString(),{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({action,code,secret}),signal:AbortSignal.timeout(15000)});
@@ -98,7 +98,7 @@ async function recoveryCall(env,action,code) {
     if (res.ok && data && data.ok === true) return { ok: true };
     const serviceCode = String(data && data.code || "");
     const mappedCode = ({
-      NOT_CONFIGURED: "RECOVERY_NOT_CONFIGURED",
+      NOT_CONFIGURED: "RECOVERY_APPS_SCRIPT_NOT_CONFIGURED",
       RATE_LIMITED: "RATE_LIMITED",
       BACKUP_RATE_LIMITED: "BACKUP_RATE_LIMITED",
       EMAIL_SEND_FAILED: "RECOVERY_EMAIL_SEND_FAILED",
@@ -289,7 +289,7 @@ export default {
       // Script Properties and the shared secret have both passed validation.
       const probe = await recoveryCall(env, "diagnostic_probe");
       const connected = !probe.ok && probe.code === "RECOVERY_ACTION_UNSUPPORTED";
-      const state = connected ? "connected" : probe.code === "RECOVERY_NOT_CONFIGURED" ? "not_configured" : probe.code === "RECOVERY_SECRET_MISMATCH" ? "secret_mismatch" : "unreachable";
+      const state = connected ? "connected" : probe.code === "RECOVERY_WORKER_NOT_CONFIGURED" ? "worker_config_missing" : probe.code === "RECOVERY_APPS_SCRIPT_NOT_CONFIGURED" ? "apps_script_config_missing" : probe.code === "RECOVERY_SECRET_MISMATCH" ? "secret_mismatch" : "unreachable";
       return json({ ok: connected, recoveryConnection: state }, connected ? 200 : 503, origin, env);
     }
     if (request.method === "GET" && url.pathname === "/health") {
