@@ -281,3 +281,12 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - Added CI checks for PWA manifest validity, standalone launch settings, local icon existence, Service Worker app-shell file existence, and navigation offline fallback wiring.
 - The combined Beta test run 48809102616 passed all 13 assertions across storage/backup, Audio/Video local fallbacks, and PWA static contracts.
 - This is source-level verification only. Android installation, update propagation, and airplane-mode launch still require the actual target device; no device-level result is claimed.
+
+
+## OTP recovery live diagnosis — 2026-12-13
+
+- A consented live request to `POST /api/admin/recovery/request` returned HTTP 502. No successful email delivery or OTP verification is claimed from this attempt.
+- Improved Worker error mapping so Apps Script failures are distinguishable: secret mismatch, email-send failure, malformed response, and unsupported action now have separate diagnostic codes. No secret values were changed.
+- GitHub Actions deployment workflow was triggered through the repository's existing Cloudflare Wrangler workflow. Deploy run 49103228851 completed successfully; the `Deploy Worker to Cloudflare` step passed.
+- Post-deployment read-only `GET /health` returned HTTP 200 with `ok:true`, `chatConfigured:true`, and `webSearch:true`.
+- Remaining: inspect the precise recovery error from a fresh consented OTP attempt; if Apps Script reports an email-send failure, diagnose its Web App deployment/authorization and Gmail execution. Live OTP receipt and verification remain unverified. Do not rotate or overwrite `RECOVERY_SERVICE_SECRET`, `MONA_SHARED_SECRET`, or `MONA_RECOVERY_EMAIL` during diagnosis.
