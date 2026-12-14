@@ -1200,3 +1200,37 @@ img, video, canvas, svg { max-width: 100%; }
     max-width: 100%;
   }
 }
+
+
+/* DASHBOARD V2 — CONSTRAIN LARGE ARTWORK TO THE EXISTING IMAGE FRAMES
+   Keep the established card/hero frame geometry; intrinsic PNG dimensions
+   must not determine the rendered height of Dashboard artwork. */
+#page-dashboard .studio-art {
+  width: 100%;
+  height: clamp(150px, 18vw, 210px);
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+}
+#page-dashboard > .welcome-panel > .mona-portrait {
+  width: 100%;
+  min-width: 0;
+}
+#page-dashboard > .welcome-panel > .mona-portrait img {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 28vw, 255px);
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 650px) {
+  #page-dashboard .studio-art {
+    height: clamp(170px, 52vw, 230px);
+  }
+  #page-dashboard > .welcome-panel > .mona-portrait img {
+    height: clamp(170px, 55vw, 260px);
+  }
+}
