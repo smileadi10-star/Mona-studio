@@ -685,3 +685,141 @@ img, video, canvas, svg { max-width: 100%; }
   font-weight: 700;
 }
 .mona-update-banner button:disabled { opacity: .7; }
+
+
+/* PWA STANDALONE — installed app is a first-class layout target.
+   Keep these rules after legacy breakpoints so they cannot be overridden by them. */
+@media (display-mode: standalone) {
+  :root {
+    color-scheme: light;
+    --mona-pwa-safe-top: env(safe-area-inset-top, 0px);
+    --mona-pwa-safe-right: env(safe-area-inset-right, 0px);
+    --mona-pwa-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --mona-pwa-safe-left: env(safe-area-inset-left, 0px);
+  }
+  html, body {
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    overscroll-behavior-x: none;
+  }
+  body { min-height: 100vh; min-height: 100dvh; }
+  .app-shell { min-height: 100vh; min-height: 100dvh; }
+  .sidebar {
+    top: var(--mona-pwa-safe-top);
+    bottom: var(--mona-pwa-safe-bottom);
+    height: auto;
+    padding-top: max(20px, calc(20px + var(--mona-pwa-safe-top)));
+    padding-bottom: max(18px, calc(18px + var(--mona-pwa-safe-bottom)));
+  }
+  .main-content {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: max(26px, calc(26px + var(--mona-pwa-safe-bottom)));
+  }
+  .topbar {
+    padding-top: var(--mona-pwa-safe-top);
+    min-height: calc(68px + var(--mona-pwa-safe-top));
+  }
+  .mona-update-banner {
+    bottom: max(14px, calc(14px + var(--mona-pwa-safe-bottom)));
+    left: max(14px, calc(14px + var(--mona-pwa-safe-left)));
+    right: max(14px, calc(14px + var(--mona-pwa-safe-right)));
+  }
+}
+
+@media (display-mode: standalone) and (max-width: 760px) {
+  html, body, .app-shell, .main-content, .page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .app-shell { display: block; overflow-x: clip; }
+  .sidebar {
+    position: fixed;
+    inset: var(--mona-pwa-safe-top) auto var(--mona-pwa-safe-bottom) 0;
+    width: min(290px, 86vw);
+    max-width: 86vw;
+    height: auto;
+    padding: 20px 16px max(18px, var(--mona-pwa-safe-bottom));
+    transform: translateX(-105%);
+    transition: transform .22s ease;
+    z-index: 100;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main-content {
+    margin: 0;
+    padding: 0 14px max(26px, calc(26px + var(--mona-pwa-safe-bottom)));
+    overflow-x: clip;
+  }
+  .topbar {
+    height: auto;
+    min-height: calc(64px + var(--mona-pwa-safe-top));
+    margin-bottom: 14px;
+    gap: 8px;
+  }
+  .mobile-menu { display: inline-flex; align-items: center; justify-content: center; }
+  #page-dashboard { width: 100%; margin: 0; padding-bottom: 18px; }
+  #page-dashboard .welcome-panel {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(15px, 4vw, 22px);
+    gap: 15px;
+  }
+  #page-dashboard .mona-portrait {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+  }
+  #page-dashboard .mona-portrait img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+  #page-dashboard .studio-grid {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 0;
+  }
+  #page-dashboard .studio-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+  #page-dashboard .studio-art {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.5 / 1;
+    object-fit: contain;
+    object-position: center;
+    background: linear-gradient(135deg, #edf5ff, #fff7fc);
+  }
+  #page-dashboard .project-list,
+  #page-dashboard .notice { margin-left: 0; margin-right: 0; }
+  #page-chat, #page-image, #page-video, #page-audio,
+  #page-story, #page-library, #page-tools, #page-settings, #page-admin {
+    width: 100%;
+    min-width: 0;
+    padding: clamp(11px, 3vw, 16px);
+  }
+  .workspace-card, .chat-layout, .page-intro,
+  .core-grid, .tool-grid, .core-diagnostics, .mona-identity-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (display-mode: standalone) and (max-width: 390px) {
+  .main-content { padding-left: 11px; padding-right: 11px; }
+  #page-dashboard .studio-grid { gap: 12px; }
+  #page-dashboard .studio-art { aspect-ratio: 2.35 / 1; }
+  .top-actions { gap: 5px; }
+  .chat-shortcut { padding: 8px 9px; }
+}
