@@ -1079,3 +1079,53 @@ img, video, canvas, svg { max-width: 100%; }
   #page-dashboard > .section-heading { margin-top: 20px; margin-bottom: 12px; }
   #page-dashboard > .studio-grid { gap: 12px; }
 }
+
+
+/* V2 HERO UPDATE — bring Mona's welcome panel into the same Dashboard frame.
+   Keep the artwork uncropped; its rendered size follows the portrait frame. */
+#page-dashboard > .welcome-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);
+  align-items: center;
+  width: calc(100% - 2 * var(--dashboard-inner-gutter));
+  max-width: none;
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 32px);
+  gap: clamp(14px, 2.4vw, 24px);
+  box-sizing: border-box;
+}
+#page-dashboard > .welcome-panel > .welcome-copy,
+#page-dashboard > .welcome-panel > .mona-portrait {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+#page-dashboard > .welcome-panel > .mona-portrait {
+  justify-self: end;
+}
+#page-dashboard > .welcome-panel > .mona-portrait img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(180px, 28vw, 255px);
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 650px) {
+  #page-dashboard > .welcome-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: clamp(14px, 3.5vw, 20px);
+  }
+  #page-dashboard > .welcome-panel > .mona-portrait {
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+  #page-dashboard > .welcome-panel > .mona-portrait img {
+    max-height: clamp(170px, 55vw, 260px);
+  }
+}
