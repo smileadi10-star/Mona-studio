@@ -1033,3 +1033,49 @@ img, video, canvas, svg { max-width: 100%; }
     right: max(14px, env(safe-area-inset-right));
   }
 }
+
+
+/* DASHBOARD FRAME — one shared responsive content frame for the complete Dashboard.
+   The hero, workspace cards, recent projects and status notice stay inside the
+   same Dashboard width. Artwork continues to size itself from its card frame.
+   CSS-only: preserve all markup, controls, navigation and application logic. */
+#page-dashboard {
+  --dashboard-inner-gutter: clamp(12px, 2vw, 20px);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#page-dashboard > .welcome-panel,
+#page-dashboard > .section-heading,
+#page-dashboard > .studio-grid,
+#page-dashboard > .project-list,
+#page-dashboard > .notice {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#page-dashboard > .section-heading {
+  width: calc(100% - 2 * var(--dashboard-inner-gutter));
+  margin-left: auto;
+  margin-right: auto;
+}
+#page-dashboard > .studio-grid {
+  width: calc(100% - 2 * var(--dashboard-inner-gutter));
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+#page-dashboard > .project-list,
+#page-dashboard > .notice {
+  width: calc(100% - 2 * var(--dashboard-inner-gutter));
+  margin-left: auto;
+  margin-right: auto;
+}
+#page-dashboard > .notice { margin-top: 20px; }
+@media (max-width: 600px) {
+  #page-dashboard { --dashboard-inner-gutter: clamp(12px, 3.5vw, 16px); }
+  #page-dashboard > .section-heading { margin-top: 20px; margin-bottom: 12px; }
+  #page-dashboard > .studio-grid { gap: 12px; }
+}
