@@ -650,3 +650,38 @@ img, video, canvas, svg { max-width: 100%; }
   .top-actions { gap: 6px; }
   .chat-shortcut { padding: 8px 10px; }
 }
+
+
+/* PWA update notice for installed Android and desktop apps. */
+.mona-update-banner {
+  position: fixed;
+  z-index: 1000;
+  left: max(14px, env(safe-area-inset-left));
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  color: #24314a;
+  background: #fff;
+  border: 1px solid #dce5f4;
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(30, 48, 80, .2);
+}
+.mona-update-banner span { display: grid; gap: 3px; min-width: 0; }
+.mona-update-banner small { color: #65728a; }
+.mona-update-banner button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 15px;
+  color: #fff;
+  background: #3979d8;
+  font: inherit;
+  font-weight: 700;
+}
+.mona-update-banner button:disabled { opacity: .7; }
