@@ -1375,3 +1375,46 @@ img, video, canvas, svg { max-width: 100%; }
     min-width: 0;
   }
 }
+
+
+/* DASHBOARD IMAGE FRAMES — fixed frame owns layout; artwork fills the frame. */
+#page-dashboard .studio-card {
+  overflow: hidden;
+}
+#page-dashboard .studio-card .studio-art-frame {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 2.5 / 1;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  margin: 0 0 12px;
+  background: linear-gradient(135deg, #edf5ff, #fff7fc);
+}
+#page-dashboard .studio-card .studio-art-frame .studio-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+  margin: 0;
+}
+#page-dashboard > .welcome-panel > .mona-portrait {
+  overflow: hidden;
+}
+#page-dashboard > .welcome-panel > .mona-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 650px) {
+  #page-dashboard .studio-card .studio-art-frame {
+    aspect-ratio: 2.35 / 1;
+  }
+}
