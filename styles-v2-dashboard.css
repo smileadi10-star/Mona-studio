@@ -1236,56 +1236,25 @@ img, video, canvas, svg { max-width: 100%; }
 }
 
 
-/* MONA V2 — LOCK THE IMAGE FRAMES, NOT THE SOURCE ARTWORK
-   Shared frame rules for all six Dashboard room cards and the Mona portrait.
-   The original PNG files remain untouched at their full source resolution. */
+/* MONA V2 — FINAL CARD FRAME PROPORTIONS
+   Keep the existing Dashboard card width and responsive grid.
+   Card artwork follows a stable frame ratio instead of a tall fixed height. */
 #page-dashboard .studio-card {
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  box-sizing: border-box;
+  min-height: 0;
 }
 #page-dashboard .studio-card .studio-art {
   display: block;
-  flex: 0 0 clamp(150px, 18vw, 210px);
+  flex: 0 0 auto;
   width: 100%;
   max-width: 100%;
-  height: clamp(150px, 18vw, 210px);
-  min-height: 0;
-  max-height: none;
-  aspect-ratio: auto;
+  height: auto;
+  aspect-ratio: 2.5 / 1;
   object-fit: cover;
   object-position: center;
   overflow: hidden;
 }
-#page-dashboard > .welcome-panel > .mona-portrait {
-  flex: 0 1 42%;
-  width: min(42%, 440px);
-  max-width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-#page-dashboard > .welcome-panel > .mona-portrait img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: clamp(180px, 28vw, 255px);
-  max-height: none;
-  aspect-ratio: auto;
-  object-fit: contain;
-  object-position: center;
-}
 @media (max-width: 650px) {
   #page-dashboard .studio-card .studio-art {
-    flex-basis: clamp(170px, 52vw, 230px);
-    height: clamp(170px, 52vw, 230px);
-  }
-  #page-dashboard > .welcome-panel > .mona-portrait {
-    flex: none;
-    width: min(100%, 420px);
-  }
-  #page-dashboard > .welcome-panel > .mona-portrait img {
-    height: clamp(170px, 55vw, 260px);
+    aspect-ratio: 2.35 / 1;
   }
 }
