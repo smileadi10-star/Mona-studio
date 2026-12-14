@@ -278,7 +278,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #e5a12d; outline-offs
 #page-dashboard .studio-art {
   display: block;
   width: 100%;
-  height: 112px;
+  height: 148px;
   object-fit: cover;
   object-position: center;
   border-radius: 14px 14px 0 0;
@@ -298,5 +298,5 @@ button:focus-visible, a:focus-visible { outline: 3px solid #e5a12d; outline-offs
 #page-dashboard .studio-card .card-arrow { right: 12px; bottom: 12px; }
 @media (max-width: 650px) {
   #page-dashboard .studio-card { min-height: 196px; }
-  #page-dashboard .studio-art { height: 112px; }
+  #page-dashboard .studio-art { height: 148px; }
 }
