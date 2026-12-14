@@ -1236,56 +1236,142 @@ img, video, canvas, svg { max-width: 100%; }
 }
 
 
-/* MONA V2 — LOCK THE IMAGE FRAMES, NOT THE SOURCE ARTWORK
-   Shared frame rules for all six Dashboard room cards and the Mona portrait.
-   The original PNG files remain untouched at their full source resolution. */
+/* MONA V2 — FINAL CARD FRAME PROPORTIONS
+   Keep the existing Dashboard card width and responsive grid.
+   Card artwork follows a stable frame ratio instead of a tall fixed height. */
 #page-dashboard .studio-card {
+  min-height: 0;
+}
+#page-dashboard .studio-card .studio-art {
+  display: block;
+  flex: 0 0 auto;
   width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 2.5 / 1;
+  object-fit: cover;
+  object-position: center;
+  overflow: hidden;
+}
+@media (max-width: 650px) {
+  #page-dashboard .studio-card .studio-art {
+    aspect-ratio: 2.35 / 1;
+  }
+}
+
+
+/* MONA V2 — ONE LOCKED DASHBOARD FRAME FOR WEB + INSTALLED PWA
+   The Dashboard is the parent sizing boundary. Its sections and card grid
+   must fit inside this boundary; artwork may never enlarge a parent frame.
+   Browser and standalone PWA share the exact same width/grid/image geometry. */
+#page-dashboard {
+  display: block;
+  width: 100%;
+  max-width: 1440px;
   min-width: 0;
+  margin-inline: auto;
+  padding-inline: clamp(0px, 1.2vw, 14px);
+  box-sizing: border-box;
+}
+#page-dashboard,
+#page-dashboard *,
+#page-dashboard *::before,
+#page-dashboard *::after {
+  min-width: 0;
+  box-sizing: border-box;
+}
+#page-dashboard > .welcome-panel,
+#page-dashboard > .section-heading,
+#page-dashboard > .studio-grid,
+#page-dashboard > .project-list,
+#page-dashboard > .notice {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+#page-dashboard > .welcome-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);
+}
+#page-dashboard > .welcome-panel > .welcome-copy,
+#page-dashboard > .welcome-panel > .mona-portrait {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+#page-dashboard > .studio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 18px);
+  padding: 0;
+}
+#page-dashboard .studio-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
   box-sizing: border-box;
 }
 #page-dashboard .studio-card .studio-art {
   display: block;
-  flex: 0 0 clamp(150px, 18vw, 210px);
+  flex: 0 0 auto;
   width: 100%;
   max-width: 100%;
-  height: clamp(150px, 18vw, 210px);
-  min-height: 0;
-  max-height: none;
-  aspect-ratio: auto;
+  height: auto;
+  aspect-ratio: 2.5 / 1;
   object-fit: cover;
   object-position: center;
   overflow: hidden;
 }
 #page-dashboard > .welcome-panel > .mona-portrait {
-  flex: 0 1 42%;
-  width: min(42%, 440px);
-  max-width: 100%;
-  min-width: 0;
   overflow: hidden;
-  box-sizing: border-box;
 }
 #page-dashboard > .welcome-panel > .mona-portrait img {
   display: block;
   width: 100%;
   max-width: 100%;
-  height: clamp(180px, 28vw, 255px);
-  max-height: none;
-  aspect-ratio: auto;
+  height: auto;
+  max-height: clamp(180px, 28vw, 255px);
   object-fit: contain;
   object-position: center;
 }
+@media (max-width: 1050px) {
+  #page-dashboard > .studio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 650px) {
-  #page-dashboard .studio-card .studio-art {
-    flex-basis: clamp(170px, 52vw, 230px);
-    height: clamp(170px, 52vw, 230px);
+  #page-dashboard {
+    padding-inline: 0;
+  }
+  #page-dashboard > .welcome-panel {
+    grid-template-columns: minmax(0, 1fr);
   }
   #page-dashboard > .welcome-panel > .mona-portrait {
-    flex: none;
+    justify-self: center;
     width: min(100%, 420px);
   }
-  #page-dashboard > .welcome-panel > .mona-portrait img {
-    height: clamp(170px, 55vw, 260px);
+  #page-dashboard > .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #page-dashboard .studio-card .studio-art {
+    aspect-ratio: 2.35 / 1;
+  }
+}
+@media (max-width: 390px) {
+  #page-dashboard > .studio-grid {
+    gap: 12px;
+  }
+}
+/* Standalone mode changes safe areas/viewport height only, never frame widths. */
+@media (display-mode: standalone) {
+  #page-dashboard {
+    width: 100%;
+    max-width: 1440px;
+    min-width: 0;
   }
 }
