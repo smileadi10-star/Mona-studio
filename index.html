@@ -349,6 +349,54 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 </div>
+<script>
+/* Update bootstrap lives in the network-first HTML so an older cached app.js
+   cannot prevent the installed PWA from announcing a new release. */
+(() => {
+  if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
+  let promptShown = false;
+  let refreshing = false;
+
+  const announceUpdate = (registration) => {
+    if (promptShown || !registration.waiting || !navigator.serviceWorker.controller) return;
+    promptShown = true;
+    const banner = document.createElement("div");
+    banner.className = "mona-update-banner";
+    banner.setAttribute("role", "status");
+    banner.setAttribute("aria-live", "polite");
+    banner.innerHTML = '<span><b>Pembaruan Mona tersedia</b><small>Versi baru siap dipasang.</small></span><button type="button">Perbarui</button>';
+    document.body.appendChild(banner);
+    banner.querySelector("button").addEventListener("click", () => {
+      const button = banner.querySelector("button");
+      button.disabled = true;
+      button.textContent = "Memperbarui…";
+      registration.waiting?.postMessage({ type: "SKIP_WAITING" });
+    });
+  };
+
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js", { updateViaCache: "none" })
+      .then((registration) => {
+        announceUpdate(registration);
+        registration.addEventListener("updatefound", () => {
+          const worker = registration.installing;
+          if (!worker) return;
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "installed") announceUpdate(registration);
+          });
+        });
+        registration.update().catch(() => {});
+      })
+      .catch((error) => console.warn("Mona: service worker gagal didaftarkan.", error));
+  });
+})();
+</script>
 <script src="app.js" defer></script>
 <script src="config.js" defer></script>
 <script src="chat.js" defer></script>
