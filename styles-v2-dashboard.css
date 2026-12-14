@@ -823,3 +823,12 @@ img, video, canvas, svg { max-width: 100%; }
   .top-actions { gap: 5px; }
   .chat-shortcut { padding: 8px 9px; }
 }
+
+
+/* FIX: preserve the app's active-page navigation on Android-sized viewports.
+   Earlier mobile rules set #page-dashboard to display:block; the ID selector
+   outranks .page.active and can leave Dashboard visible over other rooms. */
+@media (max-width: 760px) {
+  #page-dashboard.page:not(.active) { display: none; }
+  #page-dashboard.page.active { display: block; }
+}
