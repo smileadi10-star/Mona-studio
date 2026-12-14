@@ -1,28 +1,29 @@
-# Mona AI Studio V2 — Dashboard Draft
+# Mona AI Studio V2 — Dashboard Draft (revised to original plan)
 
-Status: Draft implementation on isolated branch; not deployed to the live GitHub Pages site.
+Status: Draft on isolated branch `design/mona-v2-dashboard`; not merged and not deployed to GitHub Pages V1.
 
-## Scope of this increment
-- Refresh the Dashboard only, based on the approved Sakura Technology mockup.
-- Keep the existing application shell, navigation destinations, page IDs, project storage, and JavaScript event hooks.
-- Preserve the current V1 as the main branch until the owner reviews the preview and approves merging.
+## Source-of-truth visual direction
+- Follow the original Sakura Technology direction: bright sky blue, lavender, mint, ivory, and restrained sakura-pink accents.
+- Keep the interface fresh and bright rather than dim; avoid neon glare and preserve comfortable contrast for long editing sessions.
+- Use the existing repository artwork `Studio AI Mona dengan Nuansa Sakura.png` in the Dashboard hero. Do not substitute a letter-M orb or hide the character on mobile.
+- Retain the royal-blue navigation sidebar, with obvious active navigation and clear controls.
+- Give each workspace its own light background identity: Chat blue/lavender, Image lavender/gallery, Video cinematic blue, Audio mint/lavender, Story sakura, Library ivory/blue. These are background identities only in this increment; detailed room redesign is deliberately staged after Dashboard approval.
+- Primary actions are saturated blue with white text; secondary actions are white with strong blue outlines. Include hover, pressed, focus-visible, and disabled states where relevant.
 
-## Visual direction
-- Bright sky blue, lavender, mint, ivory, and restrained sakura accents.
-- Light, comfortable workspace surfaces with clear text contrast.
-- Sidebar remains dark royal blue for strong navigation separation.
-- Primary actions use saturated blue with white text; creative actions use lavender; secondary actions use outlined/high-contrast surfaces.
-- Every clickable dashboard tile has an explicit button-like surface, border, hover/focus/pressed states, and readable labels.
-
-## Dashboard content
-- Welcome / hero panel with clear primary action.
+## Dashboard content and behavior
+- Hero with the real Mona artwork, welcome copy, and primary “Mulai proyek baru” action.
 - Six quick-access cards: Mona Chat, Image Studio, Video Studio, Audio Studio, Story Studio, Media Library.
-- Recent project area retains the existing `recent-projects` element ID used by app.js.
-- Existing navigation buttons and `data-go` values are preserved.
-- Existing service capabilities are not overstated; Audio and Video remain described as not yet configured.
+- Recent project area retains `id="recent-projects"`.
+- Preserve existing page IDs and all navigation `data-go` values.
+- Keep the existing truthful service status: Chat and Image use the gateway; Audio AI and Video AI remain unconfigured.
 
-## Safety boundaries
-- No changes to Worker, recovery/OTP, config.js, chat.js, admin.js, engine registry, storage keys, or service endpoints.
-- No provider keys, tokens, or secrets are added.
-- This branch must be reviewed on a preview before merge/deployment.
-- After owner approval, merge/deploy this Dashboard increment only; inspect it before starting other rooms.
+## Mobile requirements
+- The Mona artwork remains visible on phone screens and moves below the welcome copy when needed.
+- Quick-access cards use two columns on typical phone widths and one column on very narrow screens.
+- Buttons remain high contrast with comfortable tap targets; no hero character element is hidden at mobile breakpoints.
+
+## Safety and scope
+- No changes to Worker, OTP/Recovery, `config.js`, `chat.js`, `admin.js`, engine registry, storage keys, or service endpoints.
+- Existing artwork is reused; no provider keys, tokens, or secrets are added.
+- V1 remains on `main`; review this isolated draft before any merge/deployment.
+- Work on other rooms' detailed layouts only after the owner approves the Dashboard.
