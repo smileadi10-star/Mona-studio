@@ -1,0 +1,267 @@
+/* Mona AI Studio V2 — original Sakura Technology direction.
+   Dashboard hero + room-specific page backdrops. V1 application logic is untouched. */
+:root {
+  --mona-ink: #20365f;
+  --mona-muted: #637694;
+  --mona-blue: #1769c2;
+  --mona-blue-deep: #104f9c;
+  --mona-lavender: #7650b8;
+  --mona-mint: #237b66;
+  --mona-line: #d5e2f4;
+  --mona-paper: #fbfcff;
+}
+body {
+  color: var(--mona-ink);
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(255, 220, 238, .58), transparent 30%),
+    radial-gradient(ellipse at 12% 90%, rgba(202, 231, 255, .58), transparent 34%),
+    linear-gradient(135deg, #f3f8ff 0%, #fff8fc 52%, #f2fbf7 100%);
+}
+.sidebar {
+  background: linear-gradient(180deg, #173f83 0%, #2059a6 56%, #153a78 100%);
+  border-right: 1px solid #123773;
+  box-shadow: 8px 0 28px rgba(30, 66, 130, .13);
+}
+.brand, .brand b { color: #fff; }
+.brand small { color: #d7e7ff; }
+.brand-mark {
+  background: linear-gradient(145deg, #fff 0%, #dcecff 100%);
+  color: #174b98;
+  box-shadow: 0 7px 18px rgba(5, 26, 75, .22);
+}
+.mode-card {
+  background: rgba(8, 34, 91, .36);
+  border: 1px solid rgba(205, 229, 255, .32);
+}
+.mode-top { color: #fff; }
+.mode-card p { color: #e0ebff; }
+.mode-switch {
+  background: #fff;
+  color: #164d9c;
+  border: 2px solid #b9d8ff;
+  border-radius: 999px;
+  min-height: 42px;
+  font-weight: 800;
+}
+.mode-switch:hover { background: #e8f3ff; border-color: #fff; }
+.nav-item { color: #e6efff; min-height: 44px; font-weight: 650; }
+.nav-item span { color: #c7ddff; }
+.nav-item.active {
+  color: #123b83;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(3, 24, 72, .2);
+}
+.nav-item.active span { color: #1769c2; }
+.nav-item:hover:not(.active) { background: rgba(255,255,255,.15); color: #fff; }
+.sidebar-bottom { color: #dbe8ff; border-color: rgba(255,255,255,.24); }
+.main-content { color: var(--mona-ink); }
+.topbar { border-color: #d7e3f5; }
+.topbar h1, .section-heading h2 { color: #1c376b; }
+.eyebrow, .muted { color: var(--mona-muted); }
+.connection { color: #237b66; font-weight: 800; }
+.chat-shortcut {
+  background: #1769c2; color: #fff; border: 2px solid #0f58aa;
+  border-radius: 999px; padding: 10px 16px; font-weight: 800;
+  box-shadow: 0 4px 12px rgba(23,105,194,.2);
+}
+.chat-shortcut:hover { background: #104f9c; color: #fff; }
+.avatar { background: #fff; color: #174b98; border: 2px solid #c5dcff; }
+
+/* Dashboard — Sakura Technology hero with the real Mona artwork. */
+#page-dashboard {
+  padding: 0 0 24px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 4% 2%, rgba(255,255,255,.96), transparent 25%),
+    radial-gradient(circle at 96% 5%, rgba(255,220,237,.65), transparent 26%),
+    linear-gradient(145deg, rgba(232,244,255,.86), rgba(255,247,252,.88) 54%, rgba(238,250,245,.92));
+}
+#page-dashboard .welcome-panel {
+  min-height: 330px;
+  padding: clamp(22px, 3.5vw, 42px);
+  gap: 22px;
+  border: 1px solid #c6d9f3;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 16%, rgba(255,255,255,.94), transparent 30%),
+    radial-gradient(circle at 76% 100%, rgba(222,203,255,.52), transparent 38%),
+    linear-gradient(112deg, #dceeff 0%, #f7f1ff 54%, #fff0f7 100%);
+  box-shadow: 0 14px 34px rgba(48, 86, 150, .12);
+}
+#page-dashboard .welcome-copy { max-width: 610px; }
+#page-dashboard .welcome-copy h2 {
+  color: #153b80;
+  font-size: clamp(28px, 4vw, 43px);
+}
+#page-dashboard .welcome-copy h2 em { color: #7650b8; }
+#page-dashboard .welcome-copy p { color: #42577d; font-size: 14px; }
+#page-dashboard .pale { color: #315f9c; }
+#page-dashboard .mona-portrait {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  flex: 0 1 42%;
+  width: min(42%, 440px);
+  min-width: 250px;
+  margin: 0 0 0 auto;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 20px;
+  background: rgba(255,255,255,.58);
+  box-shadow: 0 12px 30px rgba(76, 85, 145, .16);
+  overflow: hidden;
+}
+#page-dashboard .mona-portrait img {
+  display: block;
+  width: 100%;
+  max-height: 255px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 13px;
+}
+#page-dashboard .mona-portrait figcaption {
+  margin-top: 8px;
+  color: #536b96;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-align: center;
+}
+#page-dashboard .section-heading { margin: 27px 20px 14px; }
+#page-dashboard .studio-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  padding: 0 20px;
+}
+#page-dashboard .studio-card {
+  min-height: 158px; padding: 19px; color: #18366e;
+  background: linear-gradient(150deg, #fff, #f1f6ff);
+  border: 2px solid #c4d9f5; border-radius: 18px;
+  box-shadow: 0 7px 18px rgba(40, 78, 140, .09);
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+#page-dashboard .studio-card:hover {
+  transform: translateY(-3px); border-color: #6da5e5;
+  box-shadow: 0 12px 23px rgba(40, 78, 140, .16);
+}
+#page-dashboard .studio-card:active { transform: translateY(0); }
+#page-dashboard .studio-card:focus-visible { outline: 3px solid #e5a12d; outline-offset: 3px; }
+#page-dashboard .studio-card b { color: #173a7b; font-size: 14px; }
+#page-dashboard .studio-card small { color: #5d6f91; font-size: 11px; }
+#page-dashboard .card-icon {
+  width: 43px; height: 43px; border-radius: 13px;
+  display: grid; place-items: center; font-size: 21px;
+  border: 1px solid rgba(23, 59, 123, .12);
+}
+#page-dashboard .card-icon.violet { background: #eee6ff; color: #6940a9; }
+#page-dashboard .card-icon.blue { background: #dceeff; color: #145eae; }
+#page-dashboard .card-icon.pink { background: #fce6f3; color: #a43d79; }
+#page-dashboard .card-icon.gold { background: #fff0d5; color: #9a5c08; }
+#page-dashboard .card-arrow {
+  display: grid; place-items: center; right: 14px; bottom: 13px; top: auto;
+  width: 31px; height: 31px; color: #fff; background: #1769c2;
+  border: 2px solid #0f58aa; border-radius: 50%; font-size: 17px;
+}
+#page-dashboard .project-list, #page-dashboard .notice { margin-left: 20px; margin-right: 20px; }
+#page-dashboard .project-row {
+  background: rgba(255,255,255,.92); border: 1px solid #d0def2; color: #18366e;
+}
+#page-dashboard .project-row small { color: #637696; }
+#page-dashboard .empty-state {
+  background: rgba(255,255,255,.78); border: 1px dashed #a9c4e7; color: #5c7094;
+}
+#page-dashboard .notice {
+  background: #e9f4ff; border: 1px solid #bfd8f4;
+  border-left: 4px solid #1769c2; border-radius: 12px;
+}
+#page-dashboard .notice b { color: #174b98; }
+#page-dashboard .notice span { color: #50688d; font-size: 11px; }
+.primary-button {
+  background: linear-gradient(100deg, #1976d2, #315bd5); color: #fff;
+  border: 2px solid #124f9f; border-radius: 12px; min-height: 46px;
+  padding: 12px 19px; font-size: 13px; font-weight: 800;
+  box-shadow: 0 5px 13px rgba(25, 91, 180, .22);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.primary-button:hover {
+  background: linear-gradient(100deg, #105eaf, #254bc0);
+  transform: translateY(-1px); box-shadow: 0 8px 18px rgba(25, 91, 180, .28);
+}
+.primary-button:active { transform: translateY(1px); filter: brightness(.94); }
+.secondary-button, .small-button {
+  background: #fff; color: #174b98; border: 2px solid #8db8ec;
+  border-radius: 10px; font-weight: 800;
+}
+.secondary-button:hover, .small-button:hover { background: #eaf4ff; border-color: #397fce; }
+.text-button {
+  color: #145eae; background: #fff; border: 1px solid #b8d2f2;
+  border-radius: 999px; padding: 9px 14px; font-weight: 800;
+}
+button:focus-visible, a:focus-visible { outline: 3px solid #e5a12d; outline-offset: 3px; }
+
+/* Each workspace receives its own light identity backdrop.
+   Individual room components will be refined one room at a time after Dashboard approval. */
+#page-chat {
+  padding: 20px; border: 1px solid #d4d9f5; border-radius: 18px;
+  background: linear-gradient(145deg, #eef3ff, #f7f0ff 62%, #f2f7ff);
+}
+#page-image {
+  padding: 20px; border: 1px solid #e1d7f4; border-radius: 18px;
+  background: linear-gradient(145deg, #f4efff, #fff8ff 58%, #edf5ff);
+}
+#page-video {
+  padding: 20px; border: 1px solid #cbdcf2; border-radius: 18px;
+  background: linear-gradient(145deg, #eaf3ff, #f1f6ff 58%, #eaf8fb);
+}
+#page-audio {
+  padding: 20px; border: 1px solid #cce8dc; border-radius: 18px;
+  background: linear-gradient(145deg, #eafaf4, #f4f8ff 60%, #f6f0ff);
+}
+#page-story {
+  padding: 20px; border: 1px solid #f0d4e4; border-radius: 18px;
+  background: linear-gradient(145deg, #fff0f7, #fff9fc 58%, #f4efff);
+}
+#page-library {
+  padding: 20px; border: 1px solid #d9e2ed; border-radius: 18px;
+  background: linear-gradient(145deg, #fffdf5, #f3f8ff 62%, #eff8f6);
+}
+#page-tools, #page-settings, #page-admin {
+  padding: 20px; border: 1px solid #d6e1ef; border-radius: 18px;
+  background: linear-gradient(145deg, #f5f8ff, #fff 58%, #f2f7fb);
+}
+@media (max-width: 1050px) {
+  #page-dashboard .studio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  #page-dashboard .mona-portrait { flex-basis: 40%; min-width: 220px; }
+}
+@media (max-width: 650px) {
+  #page-dashboard { padding-bottom: 18px; }
+  #page-dashboard .welcome-panel {
+    display: flex; flex-direction: column; align-items: stretch;
+    padding: 21px; min-height: auto; gap: 18px;
+  }
+  #page-dashboard .welcome-copy { max-width: none; }
+  #page-dashboard .welcome-copy h2 { font-size: clamp(25px, 7vw, 34px); }
+  #page-dashboard .welcome-copy p { font-size: 13px; }
+  #page-dashboard .mona-portrait {
+    display: grid; width: 100%; min-width: 0; max-width: 420px;
+    margin: 0 auto; flex: none;
+  }
+  #page-dashboard .mona-portrait img { max-height: 230px; }
+  #page-dashboard .section-heading { margin: 22px 14px 12px; }
+  #page-dashboard .studio-grid { grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px; }
+  #page-dashboard .studio-card { min-height: 145px; padding: 14px; }
+  #page-dashboard .project-list, #page-dashboard .notice { margin-left: 14px; margin-right: 14px; }
+  #page-chat, #page-image, #page-video, #page-audio, #page-story, #page-library,
+  #page-tools, #page-settings, #page-admin { padding: 13px; }
+  .top-actions { gap: 8px; }
+  .chat-shortcut { padding: 8px 11px; }
+}
+@media (max-width: 390px) {
+  #page-dashboard .studio-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
