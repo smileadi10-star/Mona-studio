@@ -265,3 +265,38 @@ button:focus-visible, a:focus-visible { outline: 3px solid #e5a12d; outline-offs
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Illustrated room cards — V2 visual completion */
+#page-dashboard .studio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  min-height: 210px;
+  padding: 0 0 15px;
+}
+#page-dashboard .studio-art {
+  display: block;
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 14px 14px 0 0;
+  margin: 0 0 12px;
+  background: #e8f1ff;
+}
+#page-dashboard .studio-card .card-icon {
+  width: 30px; height: 30px;
+  margin: -28px 12px 8px;
+  position: relative;
+  z-index: 1;
+  border: 2px solid rgba(255,255,255,.92);
+  box-shadow: 0 2px 8px rgba(26,55,104,.16);
+}
+#page-dashboard .studio-card b,
+#page-dashboard .studio-card small { margin-left: 13px; margin-right: 42px; }
+#page-dashboard .studio-card .card-arrow { right: 12px; bottom: 12px; }
+@media (max-width: 650px) {
+  #page-dashboard .studio-card { min-height: 196px; }
+  #page-dashboard .studio-art { height: 148px; }
+}

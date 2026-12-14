@@ -1,0 +1,15 @@
+/* Mona Studio V2 — Sakura Technology room backdrops */
+:root { --mona-ink:#20365f; --mona-blue:#1769c2; --mona-lavender:#7650b8; --mona-mint:#237b66; }
+body {
+ background:
+ radial-gradient(ellipse at 8% 4%,rgba(255,255,255,.94),transparent 26%),
+ radial-gradient(ellipse at 92% 8%,rgba(255,220,238,.52),transparent 30%),
+ radial-gradient(ellipse at 14% 92%,rgba(202,231,255,.48),transparent 34%),
+ linear-gradient(135deg,#f3f8ff 0%,#fff8fc 52%,#f2fbf7 100%);
+}
+#page-chat{background:linear-gradient(145deg,#eef3ff,#f7f0ff 62%,#f2f7ff)}
+#page-image{background:linear-gradient(145deg,#f4efff,#fff8ff 58%,#edf5ff)}
+#page-video{background:linear-gradient(145deg,#eaf3ff,#f1f6ff 58%,#eaf8fb)}
+#page-audio{background:linear-gradient(145deg,#eafaf4,#f4f8ff 60%,#f6f0ff)}
+#page-story{background:linear-gradient(145deg,#fff0f7,#fff9fc 58%,#f4efff)}
+#page-library{background:linear-gradient(145deg,#fffdf5,#f3f8ff 62%,#eff8f6)}
