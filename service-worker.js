@@ -1,7 +1,7 @@
 "use strict";
 
 /* Bump this version whenever a cached frontend asset changes. */
-const CACHE_NAME = "mona-ai-studio-v36";
+const CACHE_NAME = "mona-ai-studio-v37";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -24,7 +24,6 @@ self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(APP_SHELL);
-    await self.skipWaiting();
   })());
 });
 
@@ -87,3 +86,8 @@ self.addEventListener("fetch", event => {
 });
 
 [executed on device: localhost (5bf4ba9e-a626-429c-9901-cb40daab3697)]
+self.addEventListener("message", event => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});

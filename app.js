@@ -1198,9 +1198,48 @@ function initMonaStudio() {
   window.addEventListener("offline", updateConnectionState);
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    let updatePromptShown = false;
+    let refreshingAfterUpdate = false;
+
+    const showAppUpdatePrompt = (registration) => {
+      if (updatePromptShown || !registration.waiting || !navigator.serviceWorker.controller) return;
+      updatePromptShown = true;
+
+      const banner = document.createElement("div");
+      banner.className = "mona-update-banner";
+      banner.setAttribute("role", "status");
+      banner.innerHTML = '<span><b>Pembaruan Mona tersedia</b><small>Versi baru siap dipasang.</small></span><button type="button">Perbarui</button>';
+      document.body.appendChild(banner);
+
+      banner.querySelector("button").addEventListener("click", () => {
+        banner.querySelector("button").disabled = true;
+        banner.querySelector("button").textContent = "Memperbarui…";
+        registration.waiting.postMessage({ type: "SKIP_WAITING" });
+      });
+    };
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (refreshingAfterUpdate) return;
+      refreshingAfterUpdate = true;
+      window.location.reload();
+    });
+
     window.addEventListener("load", () => {
       navigator.serviceWorker
         .register("./service-worker.js", { updateViaCache: "none" })
+        .then((registration) => {
+          if (registration.waiting) showAppUpdatePrompt(registration);
+
+          registration.addEventListener("updatefound", () => {
+            const worker = registration.installing;
+            if (!worker) return;
+            worker.addEventListener("statechange", () => {
+              if (worker.state === "installed") showAppUpdatePrompt(registration);
+            });
+          });
+
+          registration.update().catch(() => {});
+        })
         .catch((error) => {
           console.warn("Mona: service worker gagal didaftarkan.", error);
         });
