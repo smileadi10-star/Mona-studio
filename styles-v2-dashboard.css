@@ -1033,3 +1033,170 @@ img, video, canvas, svg { max-width: 100%; }
     right: max(14px, env(safe-area-inset-right));
   }
 }
+
+
+/* DASHBOARD V2 — SINGLE AUTHORITATIVE RESPONSIVE FRAME
+   This final block is the source of truth for every Dashboard section.
+   Earlier legacy rules remain for visual styling, but all Dashboard geometry,
+   sizing and responsive behavior are explicitly overridden here.
+   The same viewport rules apply to browser and installed PWA. */
+
+/* One outer frame for the complete Dashboard, top to bottom. */
+#page-dashboard {
+  --dashboard-inner-gutter: clamp(12px, 2vw, 20px);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
+
+/* Every direct Dashboard section shares the same inner frame. */
+#page-dashboard > .welcome-panel,
+#page-dashboard > .section-heading,
+#page-dashboard > .studio-grid,
+#page-dashboard > .project-list,
+#page-dashboard > .notice {
+  width: calc(100% - 2 * var(--dashboard-inner-gutter));
+  max-width: none;
+  min-width: 0;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+/* Mona hero: same frame as all content below; image follows its portrait frame. */
+#page-dashboard > .welcome-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 24px);
+  padding: clamp(16px, 3vw, 32px);
+  min-height: 0;
+}
+#page-dashboard > .welcome-panel > .welcome-copy,
+#page-dashboard > .welcome-panel > .mona-portrait {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+#page-dashboard > .welcome-panel > .mona-portrait {
+  justify-self: end;
+}
+#page-dashboard > .welcome-panel > .mona-portrait img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(180px, 28vw, 255px);
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Section headings, workspace cards, recent projects and status all align. */
+#page-dashboard > .section-heading {
+  margin-top: 27px;
+  margin-bottom: 14px;
+}
+#page-dashboard > .studio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 16px);
+  padding-left: 0;
+  padding-right: 0;
+}
+#page-dashboard .studio-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#page-dashboard .studio-art {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 2.5 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+#page-dashboard > .project-list,
+#page-dashboard > .notice {
+  min-height: 0;
+}
+#page-dashboard > .notice {
+  margin-top: 20px;
+}
+
+/* Tablet: all Dashboard sections keep the same frame and use two columns. */
+@media (max-width: 1050px) {
+  #page-dashboard {
+    --dashboard-inner-gutter: clamp(12px, 2.4vw, 20px);
+  }
+  #page-dashboard > .studio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phone: hero stacks; all six workspace cards use one consistent column. */
+@media (max-width: 650px) {
+  #page-dashboard {
+    --dashboard-inner-gutter: clamp(12px, 3.5vw, 16px);
+  }
+  #page-dashboard > .welcome-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: clamp(14px, 3.5vw, 20px);
+  }
+  #page-dashboard > .welcome-panel > .mona-portrait {
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+  #page-dashboard > .welcome-panel > .mona-portrait img {
+    max-height: clamp(170px, 55vw, 260px);
+  }
+  #page-dashboard > .section-heading {
+    margin-top: 20px;
+    margin-bottom: 12px;
+  }
+  #page-dashboard > .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #page-dashboard .studio-card {
+    min-height: 196px;
+  }
+  #page-dashboard .studio-art {
+    aspect-ratio: 2.35 / 1;
+    object-fit: cover;
+  }
+}
+
+/* Very narrow phones: preserve the same frame without horizontal overflow. */
+@media (max-width: 390px) {
+  #page-dashboard {
+    --dashboard-inner-gutter: 12px;
+  }
+  #page-dashboard > .studio-grid {
+    gap: 12px;
+  }
+}
+
+/* Installed PWA uses exactly the same Dashboard geometry as browser mode.
+   Only viewport height and device safe areas are special to standalone mode. */
+@media (display-mode: standalone) {
+  #page-dashboard {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  #page-dashboard > .welcome-panel,
+  #page-dashboard > .section-heading,
+  #page-dashboard > .studio-grid,
+  #page-dashboard > .project-list,
+  #page-dashboard > .notice {
+    max-width: 100%;
+  }
+}
