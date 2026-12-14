@@ -1,7 +1,7 @@
 "use strict";
 
 /* Bump this version whenever a cached frontend asset changes. */
-const CACHE_NAME = "mona-ai-studio-v37";
+const CACHE_NAME = "mona-ai-studio-v38";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -17,7 +17,14 @@ const APP_SHELL = [
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./assets/rooms/chat.png",
+  "./assets/rooms/image.png",
+  "./assets/rooms/video.png",
+  "./assets/rooms/audio.png",
+  "./assets/rooms/story.png",
+  "./assets/rooms/library.png",
+  "./Studio%20AI%20Mona%20dengan%20Nuansa%20Sakura.png"
 ];
 
 self.addEventListener("install", event => {
