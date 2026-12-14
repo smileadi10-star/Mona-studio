@@ -1,11 +1,13 @@
 "use strict";
 
 /* Bump this version whenever a cached frontend asset changes. */
-const CACHE_NAME = "mona-ai-studio-v35";
+const CACHE_NAME = "mona-ai-studio-v36";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
+  "./styles-v2-dashboard.css",
+  "./sakura-room-backgrounds.css",
   "./app.js",
   "./chat.js",
   "./engine-registry.js",
@@ -83,3 +85,5 @@ self.addEventListener("fetch", event => {
     }
   })());
 });
+
+[executed on device: localhost (5bf4ba9e-a626-429c-9901-cb40daab3697)]
