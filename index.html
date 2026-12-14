@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-v2-dashboard.css">
 </head>
 <body>
   <div class="app-shell">
@@ -50,23 +51,37 @@
       <section class="page active" id="page-dashboard">
         <div class="welcome-panel">
           <div class="welcome-copy">
-            <span class="eyebrow pale">SELAMAT DATANG DI MONA STUDIO</span>
-            <h2>Selamat datang, Kreator.<br><em>Mari wujudkan ide Anda.</em></h2>
-            <p>Satu tempat untuk merancang cerita, menyiapkan aset visual, dan mengelola proyek kreatif.</p>
-            <button class="primary-button" data-go="story">Mulai proyek baru <span>→</span></button>
+            <span class="eyebrow pale">SELAMAT DATANG DI MONA CREATIVE STUDIO</span>
+            <h2>Selamat Datang di<br><em>Mona AI Studio</em></h2>
+            <p>Tempat berkarya dengan AI, mengembangkan ide, dan mengelola karya kreatif Anda.</p>
+            <button class="primary-button" data-go="story" type="button">Mulai proyek baru <span>→</span></button>
           </div>
-          <div class="mona-orb" aria-label="Ilustrasi simbol Mona"><div class="orb-glow"></div><div class="orb-face">M</div><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+          <div class="mona-orb" role="img" aria-label="Simbol visual Mona">
+            <div class="orb-glow"></div><div class="orb-face">M</div>
+            <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+            <span class="spark s1">✿</span><span class="spark s2">✧</span>
+          </div>
         </div>
-        <div class="section-heading"><div><span class="eyebrow">WORKSPACE</span><h2>Studio kreatif</h2></div><span class="muted">Pilih ruang kerja</span></div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">WORKSPACE</span><h2>Akses Cepat ke Ruang Kreatif Anda</h2></div>
+          <span class="muted">Pilih ruang kerja</span>
+        </div>
         <div class="studio-grid">
-          <button class="studio-card" data-go="image"><span class="card-icon violet">▧</span><b>Image Studio</b><small>Rancang prompt dan simpan ide gambar.</small><span class="card-arrow">↗</span></button>
-          <button class="studio-card" data-go="video"><span class="card-icon blue">▶</span><b>Video Studio</b><small>Susun adegan dan rencana video.</small><span class="card-arrow">↗</span></button>
-          <button class="studio-card" data-go="audio"><span class="card-icon pink">♫</span><b>Audio Studio</b><small>Catat dialog, narasi, dan kebutuhan suara.</small><span class="card-arrow">↗</span></button>
-          <button class="studio-card" data-go="story"><span class="card-icon gold">▤</span><b>Story Studio</b><small>Tulis sinopsis, adegan, dan dialog.</small><span class="card-arrow">↗</span></button>
+          <button class="studio-card" data-go="chat" type="button"><span class="card-icon blue">✦</span><b>Mona Chat</b><small>Tanya dan diskusikan ide.</small><span class="card-arrow">→</span></button>
+          <button class="studio-card" data-go="image" type="button"><span class="card-icon violet">▧</span><b>Image Studio</b><small>Buat dan kelola gambar.</small><span class="card-arrow">→</span></button>
+          <button class="studio-card" data-go="video" type="button"><span class="card-icon blue">▶</span><b>Video Studio</b><small>Susun adegan dan produksi.</small><span class="card-arrow">→</span></button>
+          <button class="studio-card" data-go="audio" type="button"><span class="card-icon pink">♫</span><b>Audio Studio</b><small>Kelola dialog dan suara.</small><span class="card-arrow">→</span></button>
+          <button class="studio-card" data-go="story" type="button"><span class="card-icon gold">▤</span><b>Story Studio</b><small>Kembangkan cerita dan naskah.</small><span class="card-arrow">→</span></button>
+          <button class="studio-card" data-go="library" type="button"><span class="card-icon violet">▣</span><b>Media Library</b><small>Temukan karya dan file Anda.</small><span class="card-arrow">→</span></button>
         </div>
-        <div class="section-heading"><div><span class="eyebrow">AKTIVITAS</span><h2>Proyek terakhir</h2></div><button class="text-button" data-go="library">Lihat semua →</button></div>
-        <div class="project-list" id="recent-projects"><div class="empty-state">Belum ada proyek. Simpan ide pertamamu dari salah satu studio.</div></div>
-        <div class="notice"><b>Catatan tahap awal</b><span>Proyek dapat disimpan pada perangkat. Mona Chat dan jalur generator gambar tersedia melalui Mona AI Gateway pada Mode Online. Layanan Audio AI dan Video AI masih menunggu konfigurasi penyedia.</span></div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">AKTIVITAS</span><h2>Proyek Terakhir</h2></div>
+          <button class="text-button" data-go="library" type="button">Lihat semua →</button>
+        </div>
+        <div class="project-list" id="recent-projects"><div class="empty-state">Belum ada proyek. Simpan ide pertama Anda dari salah satu studio.</div></div>
+        <div class="notice"><b>Status ruang kreatif</b><span>Mona Chat dan Image Studio menggunakan Mona AI Gateway pada Mode Online. Audio AI dan Video AI masih menunggu konfigurasi penyedia. Fitur penyusunan naskah, proyek, dan pengelolaan media tetap tersedia sesuai fungsi masing-masing.</span></div>
       </section>
 
         <section class="page" id="page-image">
