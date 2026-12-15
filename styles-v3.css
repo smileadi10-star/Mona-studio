@@ -98,11 +98,6 @@ body{
   border-color:#b9d1e4;transform:translateY(-3px);
   box-shadow:0 10px 24px rgba(67,91,123,.11);
 }
-.studio-art-frame{
-  display:block;position:absolute;inset:3px 0 auto;height:66px;overflow:hidden;
-  opacity:.15;pointer-events:none;
-}
-.studio-art{width:100%;height:100%;object-fit:cover}
 .studio-card .card-icon{position:relative;z-index:1;width:35px;height:35px;margin-bottom:13px;border:1px solid #ffffffaa;box-shadow:0 3px 9px #647e9b20}
 .card-icon img{width:35px;height:35px;object-fit:contain}
 .violet{background:#eeeafb;color:#7e70b4}
