@@ -29,3 +29,7 @@
   #page-story::before { aspect-ratio:489 / 477; }
   #page-library::before { aspect-ratio:501 / 477; }
 }
+
+/* Dashboard V3: place the correct 375x458 panel artwork inside the existing portrait frame. */
+#page-dashboard::before { content: none; }
+#page-dashboard .mona-portrait img { object-fit: contain; background: transparent; }
