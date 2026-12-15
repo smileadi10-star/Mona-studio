@@ -1,21 +1,31 @@
-[Reading 17 lines from start (total: 17 lines, 0 remaining)]
-
-/* MONA AI STUDIO V3 — PANEL ART CONTRACT
-   Decorative artwork only. Does not alter original frame dimensions, spacing,
-   grid sizing, responsive breakpoints, or application logic.
-   Frame authority: styles.css (sidebar 252px; main offset 252px; nav padding
-   12px 13px; nav icon slot 25px; studio card icon slot 35px).
-*/
+/* MONA AI STUDIO V3 — FULL PANEL ART CONTRACT
+   The seven supplied panel PNGs are rendered at their original pixel dimensions.
+   Existing app frame and application layout remain controlled by styles.css. */
 .page { position: relative; isolation: isolate; }
-.page::before { content:""; position:absolute; z-index:0; top:0; right:0; width:min(46%,520px); height:520px; background-repeat:no-repeat; background-position:top right; background-size:contain; opacity:.13; pointer-events:none; }
-.page > * { position:relative; z-index:1; }
-#page-dashboard::before { background-image:url("./assets/panels/v3/dashboard.png"); }
-#page-chat::before { background-image:url("./assets/panels/v3/mona-chat.png"); }
-#page-image::before { background-image:url("./assets/panels/v3/image-studio.png"); }
-#page-video::before { background-image:url("./assets/panels/v3/video-studio.png"); }
-#page-audio::before { background-image:url("./assets/panels/v3/audio-studio.png"); }
-#page-story::before { background-image:url("./assets/panels/v3/story-studio.png"); }
-#page-library::before { background-image:url("./assets/panels/v3/media-library.png"); }
-@media(max-width:700px){ .page::before { width:min(58%,300px); height:360px; opacity:.09; } }
-
-[executed on device: localhost (5bf4ba9e-a626-429c-9901-cb40daab3697)]
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  width: 375px;
+  height: 458px;
+  background-repeat: no-repeat;
+  background-position: top right;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+.page > * { position: relative; z-index: 1; }
+#page-dashboard::before { width:375px; height:458px; background-image:url("./assets/panels/v3/dashboard.png"); }
+#page-chat::before { width:375px; height:458px; background-image:url("./assets/panels/v3/mona-chat.png"); }
+#page-image::before { width:374px; height:458px; background-image:url("./assets/panels/v3/image-studio.png"); }
+#page-video::before { width:369px; height:458px; background-image:url("./assets/panels/v3/video-studio.png"); }
+#page-audio::before { width:491px; height:477px; background-image:url("./assets/panels/v3/audio-studio.png"); }
+#page-story::before { width:489px; height:477px; background-image:url("./assets/panels/v3/story-studio.png"); }
+#page-library::before { width:501px; height:477px; background-image:url("./assets/panels/v3/media-library.png"); }
+@media(max-width:700px) {
+  .page::before { max-width:100%; height:auto; aspect-ratio:375 / 458; background-size:contain; opacity:.22; }
+  #page-audio::before { aspect-ratio:491 / 477; }
+  #page-story::before { aspect-ratio:489 / 477; }
+  #page-library::before { aspect-ratio:501 / 477; }
+}
