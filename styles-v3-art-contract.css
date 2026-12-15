@@ -1,0 +1,21 @@
+[Reading 17 lines from start (total: 17 lines, 0 remaining)]
+
+/* MONA AI STUDIO V3 — PANEL ART CONTRACT
+   Decorative artwork only. Does not alter original frame dimensions, spacing,
+   grid sizing, responsive breakpoints, or application logic.
+   Frame authority: styles.css (sidebar 252px; main offset 252px; nav padding
+   12px 13px; nav icon slot 25px; studio card icon slot 35px).
+*/
+.page { position: relative; isolation: isolate; }
+.page::before { content:""; position:absolute; z-index:0; top:0; right:0; width:min(46%,520px); height:520px; background-repeat:no-repeat; background-position:top right; background-size:contain; opacity:.13; pointer-events:none; }
+.page > * { position:relative; z-index:1; }
+#page-dashboard::before { background-image:url("./assets/panels/v3/dashboard.png"); }
+#page-chat::before { background-image:url("./assets/panels/v3/mona-chat.png"); }
+#page-image::before { background-image:url("./assets/panels/v3/image-studio.png"); }
+#page-video::before { background-image:url("./assets/panels/v3/video-studio.png"); }
+#page-audio::before { background-image:url("./assets/panels/v3/audio-studio.png"); }
+#page-story::before { background-image:url("./assets/panels/v3/story-studio.png"); }
+#page-library::before { background-image:url("./assets/panels/v3/media-library.png"); }
+@media(max-width:700px){ .page::before { width:min(58%,300px); height:360px; opacity:.09; } }
+
+[executed on device: localhost (5bf4ba9e-a626-429c-9901-cb40daab3697)]
