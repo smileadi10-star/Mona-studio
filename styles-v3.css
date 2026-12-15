@@ -1,0 +1,183 @@
+/* MONA AI STUDIO V3 — visual system upgrade
+   Keeps the original application frame: 252px sidebar, 25px nav icon frame,
+   35px studio-card icon frame. Presentation only; application logic untouched. */
+:root{
+  color-scheme:light;
+  --bg:#f3f7fc;--panel:#ffffff;--panel2:#f7faff;--line:#dce6f1;
+  --text:#26364d;--muted:#74849a;--cyan:#398cae;--blue:#668fce;
+  --purple:#8a79bd;--gold:#c99c55;--danger:#c75d70;
+}
+html,body{background:var(--bg);color:var(--text)}
+body{
+  background:
+    radial-gradient(ellipse at 88% 0%,rgba(205,224,247,.52),transparent 34rem),
+    linear-gradient(145deg,#f7faff 0%,#f1f6fc 55%,#f8f5fb 100%);
+}
+.sidebar{
+  background:linear-gradient(180deg,#fff 0%,#f7faff 58%,#f5f7fc 100%);
+  border-right:1px solid #dce6f1;
+  box-shadow:5px 0 24px rgba(55,82,118,.045);
+}
+.brand{padding-bottom:25px}
+.brand-mark{background:linear-gradient(145deg,#d9eff8,#cbd9f7);color:#42627f;box-shadow:0 5px 14px #9dbbd333}
+.brand b{color:#304660}
+.brand small{color:#8495aa}
+.mode-card{
+  background:linear-gradient(145deg,#edf7fc,#f0f2fc);
+  border:1px solid #d9e7f3;box-shadow:inset 0 1px #fff;
+}
+.mode-top{color:#42617c}
+.mode-card p{color:#71869c}
+.mode-switch{background:#fff;border:1px solid #cdddea;color:#42617c;box-shadow:0 2px 6px #8ba9c01c}
+.mode-switch:hover{background:#f5faff;border-color:#a9c6dc}
+.status-dot,.tiny-dot{background:#55b994;box-shadow:0 0 0 3px #55b99420}
+.nav-item{color:#687d95;transition:background .18s,border-color .18s,color .18s}
+.nav-item span{color:#7890aa;vertical-align:middle}
+.nav-item img{display:block;width:25px;height:25px;object-fit:contain}
+.nav-item.active,.nav-item:hover{
+  background:linear-gradient(100deg,#e8f3fb,#eef0fb);color:#355777;
+  box-shadow:inset 3px 0 #79a9c8;
+}
+.nav-item.active span{color:#477f9d}
+.sidebar-bottom{border-color:#e2eaf2;color:#8493a7}
+.main-content{color:var(--text)}
+.topbar{border-color:#dfe8f1}
+.eyebrow{color:#8295ad}
+.topbar h1{color:#2d425c}
+.connection{color:#399a79}
+.avatar{background:linear-gradient(145deg,#e4f1f8,#e7e8f8);border-color:#d0dfed;color:#52718f}
+.icon-button,.mobile-menu{background:#fff;border:1px solid #dce6f1;color:#58718d}
+.welcome-panel{
+  border:1px solid #d3e3f0;
+  background:
+    radial-gradient(ellipse at 78% 20%,rgba(255,255,255,.8),transparent 28%),
+    linear-gradient(112deg,#dceef7 0%,#e6eafa 55%,#f2eaf5 100%);
+  box-shadow:0 12px 32px rgba(87,119,154,.09);
+}
+.welcome-panel:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;
+  background:radial-gradient(circle at 92% 18%,#fff 0 2px,transparent 3px),
+  radial-gradient(circle at 84% 75%,#fff 0 3px,transparent 4px),
+  radial-gradient(circle at 72% 28%,#fff 0 2px,transparent 3px);
+}
+.welcome-copy{z-index:1}
+.pale{color:#658ba5}
+.welcome-copy h2{color:#344b66}
+.welcome-copy h2 em{color:#548aa8}
+.welcome-copy p{color:#637c96}
+.primary-button{
+  background:linear-gradient(105deg,#6ca9c5,#879bd0);color:#fff;
+  box-shadow:0 5px 14px rgba(100,145,184,.2);transition:transform .18s,filter .18s;
+}
+.primary-button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.mona-portrait{
+  width:clamp(150px,23%,240px);height:210px;margin:0 2% 0 18px;
+  flex:0 0 auto;position:relative;z-index:1;border-radius:22px;overflow:hidden;
+  border:4px solid rgba(255,255,255,.72);box-shadow:0 12px 30px rgba(74,100,139,.18);
+  background:#e5edf6;
+}
+.mona-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.mona-portrait figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:8px 6px;
+  text-align:center;font-size:8px;letter-spacing:1.3px;color:#fff;
+  background:linear-gradient(transparent,rgba(31,50,75,.65));
+}
+.section-heading h2,.page-intro h2{color:#344b66}
+.muted{color:#8494a8}
+.studio-grid{gap:13px}
+.studio-card{
+  background:linear-gradient(160deg,#fff,#f9fbff);border:1px solid #dce6f1;
+  box-shadow:0 5px 16px rgba(67,91,123,.055);transition:transform .2s,box-shadow .2s,border-color .2s;
+  overflow:hidden;
+}
+.studio-card:before{
+  content:"";position:absolute;inset:0 0 auto;height:3px;opacity:.72;
+  background:linear-gradient(90deg,#9ac7dc,#b5b9e3,#e3c8db);
+}
+.studio-card:hover{
+  border-color:#b9d1e4;transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(67,91,123,.11);
+}
+.studio-art-frame{
+  display:block;position:absolute;inset:3px 0 auto;height:66px;overflow:hidden;
+  opacity:.15;pointer-events:none;
+}
+.studio-art{width:100%;height:100%;object-fit:cover}
+.studio-card .card-icon{position:relative;z-index:1;width:35px;height:35px;margin-bottom:13px;border:1px solid #ffffffaa;box-shadow:0 3px 9px #647e9b20}
+.card-icon img{width:35px;height:35px;object-fit:contain}
+.violet{background:#eeeafb;color:#7e70b4}
+.blue{background:#e5f1f9;color:#5687aa}
+.pink{background:#f8eaf2;color:#b77b9c}
+.gold{background:#f8f0e1;color:#b18a4c}
+.studio-card b{color:#3d526d}
+.studio-card small{color:#8291a5}
+.card-arrow{color:#89a2ba}
+.text-button{color:#558ba9}
+.project-row,.workspace-card,.tool-card,.core-card,.diagnostic-row{
+  background:linear-gradient(150deg,#fff,#fbfcff);border-color:#dce6f1;
+  box-shadow:0 5px 16px rgba(67,91,123,.045);
+}
+.project-row b,.tool-card b,.core-card>b,.diagnostic-row b{color:#3c526c}
+.project-row small,.tool-card p,.core-card>small,.diagnostic-row small{color:#7c8da2}
+.small-button,.secondary-button,.danger-button{
+  background:#f4f8fc;border-color:#d4e1ed;color:#526f8d;
+}
+.small-button:hover,.secondary-button:hover{background:#eaf3fa;border-color:#b8d0e3}
+.delete-button{color:#bd6675}
+.empty-state{border-color:#ccdce9;color:#8796a9;background:#fbfdff}
+.notice{background:#edf5fa;border-left-color:#78a9c3}
+.notice b{color:#496984}
+.notice span{color:#71869a}
+.page-intro p{color:#7a8ba0}
+.workspace-card label,.field-label{color:#536b85}
+.workspace-card input,.workspace-card textarea,.workspace-card select,.library-toolbar input{
+  background:#fbfdff;border-color:#d7e3ee;color:#344b64;
+}
+.workspace-card input::placeholder,.workspace-card textarea::placeholder,.library-toolbar input::placeholder{color:#a0adbc}
+.workspace-card input:focus,.workspace-card textarea:focus,.workspace-card select:focus,.library-toolbar input:focus{
+  border-color:#8db8d1;box-shadow:0 0 0 3px #9bc5dc24;
+}
+.media-status,.audio-status{color:#568ba8}
+.voice-control,.canva-voice-panel{background:linear-gradient(145deg,#f5f9fd,#f0f4fa);border-color:#d9e5ef}
+.canva-voice-panel p{color:#6f8298}
+.canva-voice-panel .canva-steps{border-color:#dce6ef}
+.chat-layout{background:#fff;border-color:#dce6f1;box-shadow:0 8px 24px #607d9b0d}
+.chat-topline,.chat-composer{border-color:#e1eaf2}
+.chat-topline b{color:#3b526d}
+.chat-topline small,.chat-compose-bottom span,.chat-disclaimer{color:#8292a5}
+.chat-messages{background:#fbfdff}
+.chat-welcome,.chat-message.system{background:#f0f6fb;border-color:#dce7f0;color:#526b84}
+.chat-welcome p{color:#6f8398}
+.chat-avatar{background:linear-gradient(145deg,#d9eff8,#dcdcf5);color:#496987}
+.chat-message.user{background:#e5f0fa;border-color:#cbddeb;color:#3e5b78}
+.chat-message time{color:#8a9bad}
+.chat-composer{background:#f8fbfe}
+.chat-composer textarea{background:#fff;border-color:#d6e2ed;color:#344b64}
+.core-card>span{color:#7891aa}
+.core-card>em{color:#b58a4c}
+.core-card.core-ready>em,.ready{color:#399a79}
+.pending{color:#b58a4c}
+.diagnostic-state{color:#399a79}
+.diagnostic-state.diagnostic-pending{color:#b58a4c}
+.diagnostic-state.diagnostic-error{color:#c75d70}
+footer{color:#8797aa}
+footer span{color:#5a91ac}
+.toast{background:#eaf5fa;color:#35546e;box-shadow:0 8px 24px #526d8a22}
+@media(max-width:700px){
+  .sidebar{background:#fff;box-shadow:15px 0 35px rgba(52,75,103,.16)}
+  .main-content{background:transparent}
+  .welcome-panel{padding:23px 19px;min-height:245px}
+  .mona-portrait{position:absolute;right:12px;bottom:12px;width:112px;height:132px;margin:0;opacity:.86}
+  .welcome-copy{max-width:75%}
+  .welcome-copy p{max-width:270px}
+  .welcome-copy h2{font-size:clamp(22px,6vw,28px)}
+  .studio-card{background:#fff}
+}
+@media(max-width:420px){
+  .mona-portrait{width:88px;height:110px;right:8px;bottom:8px}
+  .welcome-copy{max-width:82%}
+  .welcome-copy p{max-width:220px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
