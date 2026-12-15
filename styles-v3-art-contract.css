@@ -1,6 +1,6 @@
-/* MONA AI STUDIO V3 — FULL PANEL ART CONTRACT
-   The seven supplied panel PNGs are rendered at their original pixel dimensions.
-   Existing app frame and application layout remain controlled by styles.css. */
+/* MONA AI STUDIO V3 — PANEL ARTWORK
+   Artwork is shown beside each page heading, not buried behind opaque cards.
+   The original application frame and its dimensions remain unchanged. */
 .page { position: relative; isolation: isolate; }
 .page::before {
   content: "";
@@ -8,28 +8,45 @@
   z-index: 0;
   top: 0;
   right: 0;
-  width: 375px;
-  height: 458px;
+  width: min(375px, 42%);
+  height: 220px;
   background-repeat: no-repeat;
   background-position: top right;
-  background-size: 100% 100%;
+  background-size: contain;
   pointer-events: none;
 }
 .page > * { position: relative; z-index: 1; }
-#page-dashboard::before { width:375px; height:458px; background-image:url("./assets/panels/v3/dashboard.png"); }
-#page-chat::before { width:375px; height:458px; background-image:url("./assets/panels/v3/mona-chat.png"); }
-#page-image::before { width:374px; height:458px; background-image:url("./assets/panels/v3/image-studio.png"); }
-#page-video::before { width:369px; height:458px; background-image:url("./assets/panels/v3/video-studio.png"); }
-#page-audio::before { width:491px; height:477px; background-image:url("./assets/panels/v3/audio-studio.png"); }
-#page-story::before { width:489px; height:477px; background-image:url("./assets/panels/v3/story-studio.png"); }
-#page-library::before { width:501px; height:477px; background-image:url("./assets/panels/v3/media-library.png"); }
-@media(max-width:700px) {
-  .page::before { max-width:100%; height:auto; aspect-ratio:375 / 458; background-size:contain; opacity:1; }
-  #page-audio::before { aspect-ratio:491 / 477; }
-  #page-story::before { aspect-ratio:489 / 477; }
-  #page-library::before { aspect-ratio:501 / 477; }
+.page-intro {
+  min-height: 220px;
+  box-sizing: border-box;
+  padding-right: min(42%, 390px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#page-dashboard::before { content: none; }
+#page-chat::before { background-image: url("./assets/panels/v3/mona-chat.png"); }
+#page-image::before { background-image: url("./assets/panels/v3/image-studio.png"); }
+#page-video::before { background-image: url("./assets/panels/v3/video-studio.png"); }
+#page-audio::before { background-image: url("./assets/panels/v3/audio-studio.png"); }
+#page-story::before { background-image: url("./assets/panels/v3/story-studio.png"); }
+#page-library::before { background-image: url("./assets/panels/v3/media-library.png"); }
+
+/* Dashboard uses its dedicated PNG inside the existing portrait slot. */
+#page-dashboard .mona-portrait img {
+  object-fit: contain;
+  background: transparent;
 }
 
-/* Dashboard V3: place the correct 375x458 panel artwork inside the existing portrait frame. */
-#page-dashboard::before { content: none; }
-#page-dashboard .mona-portrait img { object-fit: contain; background: transparent; }
+@media(max-width:700px) {
+  .page::before {
+    width: 38%;
+    height: 175px;
+    background-size: contain;
+    opacity: .95;
+  }
+  .page-intro {
+    min-height: 175px;
+    padding-right: 38%;
+  }
+}
