@@ -106,6 +106,12 @@
 #page-dashboard .welcome-panel {
   border: 1px solid #c6d9f3;
   background:
+    radial-gradient(ellipse 9px 17px at 13% 24%, rgba(236,157,190,.34) 0 65%, transparent 72%),
+    radial-gradient(ellipse 9px 17px at 17% 21%, rgba(236,157,190,.30) 0 65%, transparent 72%),
+    radial-gradient(ellipse 8px 15px at 21% 27%, rgba(236,157,190,.28) 0 65%, transparent 72%),
+    radial-gradient(ellipse 8px 15px at 72% 18%, rgba(236,157,190,.30) 0 65%, transparent 72%),
+    radial-gradient(ellipse 9px 17px at 76% 15%, rgba(236,157,190,.27) 0 65%, transparent 72%),
+    radial-gradient(ellipse 8px 15px at 80% 21%, rgba(236,157,190,.25) 0 65%, transparent 72%),
     radial-gradient(circle at 85% 16%, rgba(255,255,255,.94), transparent 30%),
     radial-gradient(circle at 76% 100%, rgba(222,203,255,.52), transparent 38%),
     radial-gradient(circle at 4% 2%, rgba(255,255,255,.72), transparent 28%),
