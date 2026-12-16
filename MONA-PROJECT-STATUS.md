@@ -290,3 +290,13 @@ This confirms Worker availability and bindings/configuration only. The owner has
 - GitHub Actions deployment workflow was triggered through the repository's existing Cloudflare Wrangler workflow. Deploy run 49103228851 completed successfully; the `Deploy Worker to Cloudflare` step passed.
 - Post-deployment read-only `GET /health` returned HTTP 200 with `ok:true`, `chatConfigured:true`, and `webSearch:true`.
 - Remaining: inspect the precise recovery error from a fresh consented OTP attempt; if Apps Script reports an email-send failure, diagnose its Web App deployment/authorization and Gmail execution. Live OTP receipt and verification remain unverified. Do not rotate or overwrite `RECOVERY_SERVICE_SECRET`, `MONA_SHARED_SECRET`, or `MONA_RECOVERY_EMAIL` during diagnosis.
+
+## Catatan jeda dan handover UI V4 — 2026-12-16
+
+- Pemilik menyatakan upgrade artwork V4 ke basis UI V3 sudah selesai secara garis besar, walaupun masih ada cacat visual kecil. Jangan membuka ulang pekerjaan upgrade gambar dari awal.
+- Background Sakura Dashboard telah di-merge ke `main` melalui PR #38, commit `8d61653cdd5115dc3d94341b85c196d163856831`. Deployment Vercel production untuk branch `main` berstatus READY.
+- Uji visual pemilik melalui Chrome Android menunjukkan gambar/portrait Hero Dashboard masih tampak terpotong/kecil dan belum sesuai frame yang diharapkan. Masalah ini sengaja DITUNDA atas keputusan pemilik; jangan mengubah portrait, ukuran frame, teks, tombol, atau layout saat ini.
+- Uji instalasi PWA melalui Chrome Android menampilkan opsi “Instal”, tetapi keterangan “Aplikasi ini tidak dapat diinstal.” Manifest, ikon, dan kode registrasi Service Worker ditemukan di `main`; semua file app-shell yang dirujuk Service Worker juga ada di tree repository. Pemeriksaan tersebut hanya pemeriksaan source, bukan bukti akar masalah instalasi. PWA device install tetap BELUM LULUS dan ditunda.
+- Keputusan pemilik: jeda pekerjaan sementara. Jangan membuat perubahan kode tambahan sampai pemilik meminta lanjut.
+- Pelajaran workflow: untuk integrasi/penempatan gambar dan update UI, gunakan alur GitHub + Vercel yang sudah terhubung; hindari jalur remote desktop yang lambat atau langkah manual berulang jika tidak diperlukan. Ambil berkas yang diperlukan, pertahankan kontrak/frame V3, lakukan perubahan sekecil mungkin, deploy preview/production sesuai persetujuan, lalu verifikasi tampilan aktual sebelum menyatakan selesai.
+- Saat dilanjutkan, mulai dari status ini dan tangani satu isu per tahap. Jangan mengulang perubahan Hero yang sebelumnya bolak-balik antara `object-fit: contain` dan `cover`; minta/lihat bukti hasil terbaru sebelum mengubahnya.
