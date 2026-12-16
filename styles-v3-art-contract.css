@@ -1,6 +1,6 @@
 /* MONA AI STUDIO V3 — PANEL ARTWORK
-   Artwork is shown beside each page heading, not buried behind opaque cards.
-   The original application frame and its dimensions remain unchanged. */
+   Seven full-size PNG assets are assigned to their existing visual slots.
+   Existing navigation buttons, frame dimensions, and app behavior stay intact. */
 .page { position: relative; isolation: isolate; }
 .page::before {
   content: "";
@@ -32,11 +32,38 @@
 #page-story::before { background-image: url("./assets/panels/v3/story-studio.png"); }
 #page-library::before { background-image: url("./assets/panels/v3/media-library.png"); }
 
-/* Dashboard uses its dedicated PNG inside the existing portrait slot. */
+/* Dashboard keeps its original portrait frame; the dedicated PNG fills it. */
 #page-dashboard .mona-portrait img {
   object-fit: contain;
   background: transparent;
 }
+
+/* Dashboard quick-access cards now show the matching full V3 artwork.
+   The existing button remains the click target; only its visual layer changes. */
+.studio-card {
+  overflow: hidden;
+  padding-right: 108px;
+}
+.studio-card::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 10px;
+  right: 8px;
+  bottom: 10px;
+  width: 92px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+}
+.studio-card > * { position: relative; z-index: 1; }
+.studio-card-chat::after { background-image: url("./assets/panels/v3/mona-chat.png"); }
+.studio-card-image::after { background-image: url("./assets/panels/v3/image-studio.png"); }
+.studio-card-video::after { background-image: url("./assets/panels/v3/video-studio.png"); }
+.studio-card-audio::after { background-image: url("./assets/panels/v3/audio-studio.png"); }
+.studio-card-story::after { background-image: url("./assets/panels/v3/story-studio.png"); }
+.studio-card-library::after { background-image: url("./assets/panels/v3/media-library.png"); }
 
 @media(max-width:700px) {
   .page::before {
@@ -48,5 +75,14 @@
   .page-intro {
     min-height: 175px;
     padding-right: 38%;
+  }
+  .studio-card {
+    padding-right: 96px;
+  }
+  .studio-card::after {
+    width: 82px;
+    top: 8px;
+    right: 6px;
+    bottom: 8px;
   }
 }
