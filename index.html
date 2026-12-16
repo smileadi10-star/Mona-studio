@@ -13,8 +13,8 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="styles-v2-dashboard.css">
-  <link rel="stylesheet" href="sakura-room-backgrounds.css">
+  <link rel="stylesheet" href="styles-v3.css">
+  <link rel="stylesheet" href="styles-v3-art-contract.css">
 </head>
 <body>
   <div class="app-shell">
@@ -28,13 +28,13 @@
         <button class="mode-switch" id="mode-toggle" type="button">Ganti ke Offline</button>
       </div>
       <nav class="main-nav" aria-label="Menu utama">
-        <button class="nav-item active" data-page="dashboard" aria-current="page"><span>⌂</span> Dashboard</button>
-        <button class="nav-item" data-page="chat"><span>✦</span> Mona Chat</button>
-        <button class="nav-item" data-page="image"><span>▧</span> Image Studio</button>
-        <button class="nav-item" data-page="video"><span>▶</span> Video Studio</button>
-        <button class="nav-item" data-page="audio"><span>♫</span> Audio Studio</button>
-        <button class="nav-item" data-page="story"><span>▤</span> Story Studio</button>
-        <button class="nav-item" data-page="library"><span>▣</span> Media Library</button>
+        <button class="nav-item active" data-page="dashboard" aria-current="page"><span><img src="./assets/icons/v3/01_Dashboard.png" width="25" height="25" alt="" aria-hidden="true" decoding="async"></span> Dashboard</button>
+        <button class="nav-item" data-page="chat"><span><img src="./assets/icons/v3/02_Mona_Chat.png" width="25" height="25" alt="" aria-hidden="true" decoding="async"></span> Mona Chat</button>
+        <button class="nav-item" data-page="image"><span><img src="./assets/icons/v3/03_Image_Studio.png" width="25" height="25" alt="" aria-hidden="true" decoding="async"></span> Image Studio</button>
+        <button class="nav-item" data-page="video"><span><img src="./assets/icons/v3/04_Video_Studio.png" width="25" height="25" alt="" aria-hidden="true" decoding="async"></span> Video Studio</button>
+        <button class="nav-item" data-page="audio"><span><img src="./assets/icons/v3/05_Audio_Studio.png" width="25" height="25" alt="" aria-hidden="true" decoding="async"></span> Audio Studio</button>
+        <button class="nav-item" data-page="story"><span><img src="./assets/icons/v3/06_Story_Studio.png" width="25" height="25" alt="" aria-hidden="true" decoding="async"></span> Story Studio</button>
+        <button class="nav-item" data-page="library"><span><img src="./assets/icons/v3/07_Media_Library.png" width="25" height="25" alt="" aria-hidden="true" decoding="async"></span> Media Library</button>
         <button class="nav-item" data-page="tools"><span>⚙</span> SDK & Tools</button>
         <button class="nav-item" data-page="settings"><span>☷</span> Pengaturan</button>
         <button class="nav-item" data-page="admin"><span>⌑</span> Admin Panel</button>
@@ -58,7 +58,7 @@
             <button class="primary-button" data-go="story" type="button">Mulai proyek baru <span>→</span></button>
           </div>
           <figure class="mona-portrait">
-            <img src="./Studio%20AI%20Mona%20dengan%20Nuansa%20Sakura.png"
+            <img src="./assets/panels/v3/dashboard.png"
                  alt="Mona, karakter utama Mona AI Studio dalam suasana Sakura"
                  loading="eager" decoding="async">
             <figcaption>MONA · CREATIVE COMPANION</figcaption>
@@ -70,12 +70,12 @@
           <span class="muted">Pilih ruang kerja</span>
         </div>
         <div class="studio-grid">
-          <button class="studio-card studio-card-chat" data-go="chat" type="button"><span class="studio-art-frame"><img class="studio-art" src="./assets/rooms/chat.png" alt="" loading="lazy" decoding="async" fetchpriority="low"></span><span class="card-icon blue">✦</span><b>Mona Chat</b><small>Tanya dan diskusikan ide.</small><span class="card-arrow">→</span></button>
-          <button class="studio-card studio-card-image" data-go="image" type="button"><span class="studio-art-frame"><img class="studio-art" src="./assets/rooms/image.png" alt="" loading="lazy" decoding="async" fetchpriority="low"></span><span class="card-icon violet">▧</span><b>Image Studio</b><small>Buat dan kelola gambar.</small><span class="card-arrow">→</span></button>
-          <button class="studio-card studio-card-video" data-go="video" type="button"><span class="studio-art-frame"><img class="studio-art" src="./assets/rooms/video.png" alt="" loading="lazy" decoding="async" fetchpriority="low"></span><span class="card-icon blue">▶</span><b>Video Studio</b><small>Susun adegan dan produksi.</small><span class="card-arrow">→</span></button>
-          <button class="studio-card studio-card-audio" data-go="audio" type="button"><span class="studio-art-frame"><img class="studio-art" src="./assets/rooms/audio.png" alt="" loading="lazy" decoding="async" fetchpriority="low"></span><span class="card-icon pink">♫</span><b>Audio Studio</b><small>Kelola dialog dan suara.</small><span class="card-arrow">→</span></button>
-          <button class="studio-card studio-card-story" data-go="story" type="button"><span class="studio-art-frame"><img class="studio-art" src="./assets/rooms/story.png" alt="" loading="lazy" decoding="async" fetchpriority="low"></span><span class="card-icon gold">▤</span><b>Story Studio</b><small>Kembangkan cerita dan naskah.</small><span class="card-arrow">→</span></button>
-          <button class="studio-card studio-card-library" data-go="library" type="button"><span class="studio-art-frame"><img class="studio-art" src="./assets/rooms/library.png" alt="" loading="lazy" decoding="async" fetchpriority="low"></span><span class="card-icon violet">▣</span><b>Media Library</b><small>Temukan karya dan file Anda.</small><span class="card-arrow">→</span></button>
+          <button class="studio-card studio-card-chat" data-go="chat" type="button"><span class="card-icon blue"><img src="./assets/icons/v3/02_Mona_Chat.png" width="35" height="35" alt="" aria-hidden="true" decoding="async"></span><b>Mona Chat</b><small>Tanya dan diskusikan ide.</small><span class="card-arrow">→</span></button>
+          <button class="studio-card studio-card-image" data-go="image" type="button"><span class="card-icon violet"><img src="./assets/icons/v3/03_Image_Studio.png" width="35" height="35" alt="" aria-hidden="true" decoding="async"></span><b>Image Studio</b><small>Buat dan kelola gambar.</small><span class="card-arrow">→</span></button>
+          <button class="studio-card studio-card-video" data-go="video" type="button"><span class="card-icon blue"><img src="./assets/icons/v3/04_Video_Studio.png" width="35" height="35" alt="" aria-hidden="true" decoding="async"></span><b>Video Studio</b><small>Susun adegan dan produksi.</small><span class="card-arrow">→</span></button>
+          <button class="studio-card studio-card-audio" data-go="audio" type="button"><span class="card-icon pink"><img src="./assets/icons/v3/05_Audio_Studio.png" width="35" height="35" alt="" aria-hidden="true" decoding="async"></span><b>Audio Studio</b><small>Kelola dialog dan suara.</small><span class="card-arrow">→</span></button>
+          <button class="studio-card studio-card-story" data-go="story" type="button"><span class="card-icon gold"><img src="./assets/icons/v3/06_Story_Studio.png" width="35" height="35" alt="" aria-hidden="true" decoding="async"></span><b>Story Studio</b><small>Kembangkan cerita dan naskah.</small><span class="card-arrow">→</span></button>
+          <button class="studio-card studio-card-library" data-go="library" type="button"><span class="card-icon violet"><img src="./assets/icons/v3/07_Media_Library.png" width="35" height="35" alt="" aria-hidden="true" decoding="async"></span><b>Media Library</b><small>Temukan karya dan file Anda.</small><span class="card-arrow">→</span></button>
         </div>
 
         <div class="section-heading">
