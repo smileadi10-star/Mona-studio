@@ -38,26 +38,34 @@
   background: transparent;
 }
 
-/* Dashboard quick-access cards now show the matching full V3 artwork.
-   The existing button remains the click target; only its visual layer changes. */
+/* V4 dashboard artwork fills the existing card frame.
+   Native card copy remains accessible and the original button stays clickable. */
 .studio-card {
+  position: relative;
   overflow: hidden;
-  padding-right: 108px;
+  padding-right: 0;
 }
 .studio-card::after {
   content: "";
   position: absolute;
   z-index: 0;
-  top: 10px;
-  right: 8px;
-  bottom: 10px;
-  width: 92px;
+  inset: 0;
+  width: auto;
   background-repeat: no-repeat;
   background-position: center;
-  background-size: contain;
+  background-size: 100% 100%;
   pointer-events: none;
 }
 .studio-card > * { position: relative; z-index: 1; }
+.studio-card b,
+.studio-card small,
+.studio-card .card-arrow {
+  opacity: 0;
+}
+.studio-card::before {
+  z-index: 2;
+  pointer-events: none;
+}
 .studio-card-chat::after { background-image: url("./assets/panels/v3/mona-chat.png"); }
 .studio-card-image::after { background-image: url("./assets/panels/v3/image-studio.png"); }
 .studio-card-video::after { background-image: url("./assets/panels/v3/video-studio.png"); }
@@ -77,13 +85,11 @@
     padding-right: 38%;
   }
   .studio-card {
-    padding-right: 96px;
+    padding-right: 0;
   }
   .studio-card::after {
-    width: 82px;
-    top: 8px;
-    right: 6px;
-    bottom: 8px;
+    inset: 0;
+    width: auto;
   }
 }
 
