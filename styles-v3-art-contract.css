@@ -32,32 +32,41 @@
 #page-story::before { background-image: url("./assets/panels/v3/story-studio.png"); }
 #page-library::before { background-image: url("./assets/panels/v3/media-library.png"); }
 
-/* Dashboard keeps its original portrait frame; the dedicated PNG fills it. */
+/* Dashboard Hero: fill the existing V3 portrait frame, matching the original V3 image rule. */
 #page-dashboard .mona-portrait img {
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   background: transparent;
 }
 
-/* Dashboard quick-access cards now show the matching full V3 artwork.
-   The existing button remains the click target; only its visual layer changes. */
+/* V4 dashboard artwork fills the existing card frame.
+   Native card copy remains accessible and the original button stays clickable. */
 .studio-card {
+  position: relative;
   overflow: hidden;
-  padding-right: 108px;
+  padding-right: 0;
 }
 .studio-card::after {
   content: "";
   position: absolute;
   z-index: 0;
-  top: 10px;
-  right: 8px;
-  bottom: 10px;
-  width: 92px;
+  inset: 0;
+  width: auto;
   background-repeat: no-repeat;
   background-position: center;
-  background-size: contain;
+  background-size: 100% 100%;
   pointer-events: none;
 }
 .studio-card > * { position: relative; z-index: 1; }
+.studio-card b,
+.studio-card small,
+.studio-card .card-arrow {
+  opacity: 0;
+}
+.studio-card::before {
+  z-index: 2;
+  pointer-events: none;
+}
 .studio-card-chat::after { background-image: url("./assets/panels/v3/mona-chat.png"); }
 .studio-card-image::after { background-image: url("./assets/panels/v3/image-studio.png"); }
 .studio-card-video::after { background-image: url("./assets/panels/v3/video-studio.png"); }
@@ -77,17 +86,166 @@
     padding-right: 38%;
   }
   .studio-card {
-    padding-right: 96px;
+    padding-right: 0;
   }
   .studio-card::after {
-    width: 82px;
-    top: 8px;
-    right: 6px;
-    bottom: 8px;
+    inset: 0;
+    width: auto;
   }
 }
 
 /* V4 CARD CLEANUP — artwork replaces the small decorative icon. */
 .studio-card .card-icon {
   display: none !important;
+}
+
+
+/* HERO BACKGROUND — Sakura Technology finish.
+   Background-only change: keep the approved Hero copy, portrait frame,
+   dimensions, spacing, image rules and all interactions untouched. */
+#page-dashboard .welcome-panel {
+  border: 1px solid #c6d9f3;
+  background:
+    radial-gradient(ellipse 9px 17px at 13% 24%, rgba(236,157,190,.34) 0 65%, transparent 72%),
+    radial-gradient(ellipse 9px 17px at 17% 21%, rgba(236,157,190,.30) 0 65%, transparent 72%),
+    radial-gradient(ellipse 8px 15px at 21% 27%, rgba(236,157,190,.28) 0 65%, transparent 72%),
+    radial-gradient(ellipse 8px 15px at 72% 18%, rgba(236,157,190,.30) 0 65%, transparent 72%),
+    radial-gradient(ellipse 9px 17px at 76% 15%, rgba(236,157,190,.27) 0 65%, transparent 72%),
+    radial-gradient(ellipse 8px 15px at 80% 21%, rgba(236,157,190,.25) 0 65%, transparent 72%),
+    radial-gradient(circle at 85% 16%, rgba(255,255,255,.94), transparent 30%),
+    radial-gradient(circle at 76% 100%, rgba(222,203,255,.52), transparent 38%),
+    radial-gradient(circle at 4% 2%, rgba(255,255,255,.72), transparent 28%),
+    linear-gradient(112deg, #dceeff 0%, #f7f1ff 54%, #fff0f7 100%);
+  box-shadow: 0 14px 34px rgba(48,86,150,.12);
+}
+
+/* V4 VISUAL FINISH — room backgrounds and readable dashboard card labels.
+   Presentation only: preserve card/frame geometry, navigation and click targets. */
+#page-dashboard {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(199,226,247,.36), transparent 36%),
+    linear-gradient(145deg, rgba(239,247,255,.62), rgba(246,241,252,.58));
+  border-radius: 22px;
+}
+#page-chat {
+  background: linear-gradient(145deg, #eaf2ff 0%, #f1edff 58%, #edf6ff 100%);
+  border: 1px solid #d3ddf2;
+  border-radius: 20px;
+}
+#page-image {
+  background: linear-gradient(145deg, #f0eaff 0%, #fbf2ff 56%, #edf4ff 100%);
+  border: 1px solid #ded3f1;
+  border-radius: 20px;
+}
+#page-video {
+  background: linear-gradient(145deg, #e7f2ff 0%, #eff6ff 56%, #e9f8fb 100%);
+  border: 1px solid #d0e0f1;
+  border-radius: 20px;
+}
+#page-audio {
+  background: linear-gradient(145deg, #e8f8f1 0%, #f0f7ff 58%, #f5efff 100%);
+  border: 1px solid #d0e8df;
+  border-radius: 20px;
+}
+#page-story {
+  background: linear-gradient(145deg, #fff0f7 0%, #fff8fc 56%, #f1edff 100%);
+  border: 1px solid #efd8e7;
+  border-radius: 20px;
+}
+#page-library {
+  background: linear-gradient(145deg, #fff9e9 0%, #f3f8ff 58%, #edf8f3 100%);
+  border: 1px solid #e8e0cb;
+  border-radius: 20px;
+}
+
+/* Clear labels sit on a calm footer strip over the approved full-card artwork. */
+.studio-card b {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 7px 42px 7px 12px;
+  color: #17365f !important;
+  background: rgba(255,255,255,.96);
+  border-top: 1px solid rgba(190,210,232,.9);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-shadow: none;
+  opacity: 1;
+}
+.studio-card small {
+  display: none !important;
+}
+.studio-card .card-arrow {
+  z-index: 4;
+  right: 10px;
+  bottom: 6px;
+  top: auto;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff !important;
+  background: #315f9a;
+  opacity: 1;
+}
+
+/* Higher-contrast button text and boundaries without changing button behavior. */
+.primary-button {
+  color: #fff !important;
+  background: linear-gradient(105deg, #1769a8, #465fba);
+  border: 1px solid #174d85;
+  font-weight: 800;
+  text-shadow: 0 1px 1px rgba(12,35,68,.18);
+}
+.secondary-button, .small-button, .danger-button, .text-button,
+.mode-switch, .chat-shortcut, .icon-button {
+  font-weight: 750;
+  text-shadow: none;
+}
+.secondary-button, .small-button {
+  color: #234b78 !important;
+  background: #fff;
+  border: 1px solid #9bb8d5;
+}
+.danger-button {
+  color: #9f3347 !important;
+  background: #fff4f5;
+  border: 1px solid #dfabb4;
+}
+.text-button {
+  color: #155b91 !important;
+  background: #fff;
+  border: 1px solid #b8cfe3;
+}
+.mode-switch {
+  color: #234b78 !important;
+  background: #fff;
+  border: 1px solid #9bb8d5;
+}
+button:disabled {
+  color: #66758a !important;
+  opacity: .72;
+}
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #d18b24;
+  outline-offset: 3px;
+}
+
+@media(max-width:700px) {
+  #page-dashboard, #page-chat, #page-image, #page-video,
+  #page-audio, #page-story, #page-library {
+    border-radius: 16px;
+  }
+  .studio-card b {
+    min-height: 34px;
+    padding-left: 10px;
+    font-size: 12px;
+  }
 }
