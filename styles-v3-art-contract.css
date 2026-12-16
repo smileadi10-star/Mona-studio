@@ -32,9 +32,9 @@
 #page-story::before { background-image: url("./assets/panels/v3/story-studio.png"); }
 #page-library::before { background-image: url("./assets/panels/v3/media-library.png"); }
 
-/* Dashboard hero: restore the original full-frame crop without changing frame geometry. */
+/* Dashboard Hero: keep the original full portrait visible inside its existing frame. */
 #page-dashboard .mona-portrait img {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   background: transparent;
 }
