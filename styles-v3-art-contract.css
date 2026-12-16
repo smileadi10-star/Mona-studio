@@ -86,3 +86,8 @@
     bottom: 8px;
   }
 }
+
+/* V4 CARD CLEANUP — artwork replaces the small decorative icon. */
+.studio-card .card-icon {
+  display: none !important;
+}
