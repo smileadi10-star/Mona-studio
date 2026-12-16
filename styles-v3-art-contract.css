@@ -249,3 +249,14 @@ button:focus-visible, a:focus-visible {
     font-size: 12px;
   }
 }
+
+
+/* PREVIEW FIX — show the complete Dashboard Hero artwork without cropping.
+   Preserve the existing V3 portrait frame dimensions and all interactions. */
+#page-dashboard .mona-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #e5edf6;
+}
