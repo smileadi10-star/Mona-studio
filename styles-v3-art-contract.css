@@ -296,3 +296,46 @@ button:focus-visible, a:focus-visible {
   object-position: center;
   background: transparent;
 }
+
+
+/* V4 COVER FRAME FULL — use the complete welcome-panel as the image frame.
+   The portrait figure is only the image holder; it must not impose a smaller box.
+   Keep the welcome copy above the artwork and preserve the panel's dimensions. */
+#page-dashboard .welcome-panel {
+  position: relative;
+  overflow: hidden;
+}
+#page-dashboard .mona-portrait {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  flex: none;
+  z-index: 0;
+  border: 0;
+  border-radius: inherit;
+  box-shadow: none;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+}
+#page-dashboard .mona-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
+}
+#page-dashboard .mona-portrait figcaption {
+  display: none;
+}
+#page-dashboard .welcome-panel::after {
+  z-index: 0;
+}
+#page-dashboard .welcome-copy {
+  position: relative;
+  z-index: 1;
+}
